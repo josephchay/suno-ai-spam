@@ -689,8 +689,8 @@ body {
     transform: translateY(0);
 }
 
-/* ========== TECHNICAL NOTE STYLES ========== */
-.technical-note {
+/* ========== PERFORMANCE NOTE STYLES ========== */
+.performance-note {
     background: #e8f2ff !important;
     padding: 1rem !important;
     border-radius: 8px !important;
@@ -700,14 +700,14 @@ body {
     cursor: pointer !important;
 }
 
-.technical-note:hover {
+.performance-note:hover {
     background: #d6ebff !important;
     border-left-width: 6px !important;
     transform: translateX(5px) !important;
     box-shadow: 0 4px 15px rgba(66, 133, 244, 0.2) !important;
 }
 
-.technical-note p {
+.performance-note p {
     margin: 0 !important;
     color: #1a73e8 !important;
     font-size: 0.9rem !important;
@@ -715,17 +715,17 @@ body {
     transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.technical-note:hover p {
+.performance-note:hover p {
     color: #1557b0 !important;
 }
 
-.technical-note strong {
+.performance-note strong {
     color: #1a73e8 !important;
     font-weight: 600 !important;
     transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.technical-note:hover strong {
+.performance-note:hover strong {
     color: #1557b0 !important;
 }
 
