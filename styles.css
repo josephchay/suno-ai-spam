@@ -477,11 +477,33 @@ body {
 
 .lyrics-content.show {
     display: block;
+    max-height: 300px;
+    overflow-y: auto;
     animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .lyrics-content.hide {
     animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Custom scrollbar styling for lyrics content */
+.lyrics-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lyrics-content::-webkit-scrollbar-track {
+    background: #edf2f7;
+    border-radius: 4px;
+}
+
+.lyrics-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.lyrics-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2, #f093fb);
 }
 
 @keyframes slideDown {
@@ -493,7 +515,7 @@ body {
     to {
         opacity: 1;
         transform: translateY(0);
-        max-height: 1000px;
+        max-height: 300px;
     }
 }
 
@@ -501,7 +523,7 @@ body {
     from {
         opacity: 1;
         transform: translateY(0);
-        max-height: 1000px;
+        max-height: 300px;
     }
     to {
         opacity: 0;
