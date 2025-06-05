@@ -9,16 +9,37 @@ document.addEventListener('DOMContentLoaded', function() {
             const chevron = this.querySelector('.chevron-icon');
 
             if (lyricsContent) {
-                lyricsContent.classList.toggle('show');
-                chevron.classList.toggle('rotated');
-                this.classList.toggle('active');
+                const isShowing = lyricsContent.classList.contains('show');
 
-                // Update button text
-                const span = this.querySelector('span');
-                if (lyricsContent.classList.contains('show')) {
-                    span.innerHTML = '<i class="fas fa-file-text"></i>&nbsp;&nbsp;Hide Lyrics';
-                } else {
+                if (isShowing) {
+                    // Hide with slide up animation
+                    lyricsContent.classList.remove('show');
+                    lyricsContent.classList.add('hide');
+                    chevron.classList.remove('rotated');
+                    this.classList.remove('active');
+
+                    // Update button text
+                    const span = this.querySelector('span');
                     span.innerHTML = '<i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics';
+
+                    // After animation completes, hide the element
+                    setTimeout(() => {
+                        if (lyricsContent.classList.contains('hide')) {
+                            lyricsContent.style.display = 'none';
+                            lyricsContent.classList.remove('hide');
+                        }
+                    }, 400);
+
+                } else {
+                    // Show with slide down animation
+                    lyricsContent.style.display = 'block';
+                    lyricsContent.classList.add('show');
+                    chevron.classList.add('rotated');
+                    this.classList.add('active');
+
+                    // Update button text
+                    const span = this.querySelector('span');
+                    span.innerHTML = '<i class="fas fa-file-text"></i>&nbsp;&nbsp;Hide Lyrics';
                 }
             }
         });
