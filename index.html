@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soundsation - Joseph Chay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fafafa;
+    }
+
+    /* ========== HEADER SECTION ========== */
+    .hero-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+              radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+              radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 1px, transparent 1px),
+              radial-gradient(circle at 40% 40%, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+      background-size: 100px 100px, 80px 80px, 120px 120px;
+      animation: float-pattern 20s ease-in-out infinite;
+    }
+
+    @keyframes float-pattern {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+
+    .main-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+      text-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      letter-spacing: -0.02em;
+      background: linear-gradient(45deg, #ffffff, #e6f3ff, #ffffff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 4s ease-in-out infinite, float-title 6s ease-in-out infinite, glow-pulse 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes float-title {
+      0%, 100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-8px) scale(1.02) rotate(1.5deg);
+      }
+      50% {
+        transform: translateY(-12px) scale(1.03) rotate(0deg);
+      }
+      75% {
+        transform: translateY(-8px) scale(1.02) rotate(-1.5deg);
+      }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% {
+        text-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.1);
+      }
+      50% {
+        text-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.3), 0 0 40px rgba(102, 126, 234, 0.2);
+      }
+    }
+
+    .subtitle {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+      animation: float-subtitle 8s ease-in-out infinite, fade-breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes float-subtitle {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      25% {
+        transform: translateY(-6px) translateX(2px);
+      }
+      50% {
+        transform: translateY(-10px) translateX(0px);
+      }
+      75% {
+        transform: translateY(-6px) translateX(-2px);
+      }
+    }
+
+    @keyframes fade-breathe {
+      0%, 100% {
+        opacity: 0.9;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .hero-divider {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+      margin: 2rem auto;
+      border-radius: 2px;
+      animation: pulse-glow 3s ease-in-out infinite, float-divider 5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        opacity: 0.8;
+        transform: scaleX(1);
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleX(1.1);
+        box-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 30px rgba(102, 126, 234, 0.4);
+      }
+    }
+
+    @keyframes float-divider {
+      0%, 100% {
+        transform: translateY(0px) scaleX(1);
+      }
+      50% {
+        transform: translateY(-4px) scaleX(1.1);
+      }
+    }
+
+    .wave-bottom {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1200,224,1248,192,1296,165.3C1344,139,1392,117,1440,122.7C1488,128,1536,160,1584,165.3C1632,171,1680,149,1728,133.3C1776,117,1824,107,1872,112C1920,117,1968,139,2016,154.7C2064,171,2112,181,2160,170.7C2208,160,2256,128,2304,122.7C2352,117,2400,139,2448,149.3C2496,160,2544,160,2592,149.3C2640,139,2688,117,2736,117.3C2784,117,2832,139,2880,138.7C2928,139,2976,117,3024,117.3C3072,117,3120,139,3168,133.3C3216,128,3264,96,3312,90.7C3360,85,3408,107,3432,117.3L3456,128L3456,300L3408,300C3360,300,3264,300,3168,300C3072,300,2976,300,2880,300C2784,300,2688,300,2592,300C2496,300,2400,300,2304,300C2208,300,2112,300,2016,300C1920,300,1824,300,1728,300C1632,300,1536,300,1440,300C1344,300,1248,300,1152,300C1056,300,960,300,864,300C768,300,672,300,576,300C480,300,384,300,288,300C192,300,96,300,48,300L0,300Z" fill="%23fafafa"></path></svg>');
+      background-size: 100% 100%;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      background: #fafafa;
+      position: relative;
+      z-index: 5;
+    }
+
+    .section-spacing {
+      padding: 4rem 0;
+    }
+
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #2c3e50;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    /* ========== ABSTRACT SECTION ========== */
+    .abstract-section {
+      background: white;
+      padding: 4rem 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+
+    .abstract-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .abstract-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #4a5568;
+      text-align: justify;
+      margin-bottom: 2rem;
+    }
+
+    .model-diagram {
+      text-align: center;
+      margin: 3rem 0;
+      padding: 2rem;
+      background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .diagram-placeholder {
+      width: 100%;
+      max-width: 600px;
+      height: 300px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0 auto;
+    }
+
+    /* ========== EXAMPLES SECTION ========== */
+    .examples-section {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    .music-showcase {
+      display: grid;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .music-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .music-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    .music-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .music-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 0;
+    }
+
+    .genre-tag {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .music-description {
+      color: #718096;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .audio-player {
+      width: 100%;
+      height: 54px;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .audio-player::-webkit-media-controls-panel {
+      background-color: #f7fafc;
+      border-radius: 8px;
+    }
+
+    .lyrics-section {
+      margin-top: 1.5rem;
+    }
+
+    .lyrics-toggle {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #f7fafc, #edf2f7);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #4a5568;
+      transition: all 0.3s ease;
+    }
+
+    .lyrics-toggle:hover {
+      background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+      transform: translateY(-1px);
+    }
+
+    .lyrics-toggle.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .chevron-icon {
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .chevron-icon.rotated {
+      transform: rotate(180deg);
+    }
+
+    .lyrics-content {
+      margin-top: 1rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #4a5568;
+      white-space: pre-line;
+      display: none;
+    }
+
+    .lyrics-content.show {
+      display: block;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========== ADVANCED TECHNIQUES SECTION ========== */
+    .techniques-section {
+      padding: 4rem 0;
+      background: white;
+    }
+
+    .techniques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .technique-card {
+      background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .technique-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.15);
+    }
+
+    .technique-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .technique-icon {
+      color: #667eea;
+      font-size: 1.2rem;
+    }
+
+    .technique-description {
+      color: #718096;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ========== RESPONSIVE DESIGN ========== */
+    @media (max-width: 768px) {
+      .hero-header {
+        min-height: 60vh;
+        padding: 2rem 0;
+      }
+
+      .music-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-spacing {
+        padding: 2rem 0;
+      }
+
+      .container-custom {
+        padding: 0 1rem;
+      }
+
+      .music-card {
+        padding: 1.5rem;
+      }
+
+      .techniques-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 2.5rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .wave-bottom {
+        height: 80px;
+      }
+    }
+
+    /* ========== TECHNICAL NOTE STYLES ========== */
+    .technical-note {
+      background: #e8f2ff !important;
+      padding: 1rem !important;
+      border-radius: 8px !important;
+      margin: 1rem 0 !important;
+      border-left: 4px solid #4285f4 !important;
+    }
+
+    .technical-note p {
+      margin: 0 !important;
+      color: #1a73e8 !important;
+      font-size: 0.9rem !important;
+      line-height: 1.5 !important;
+    }
+
+    .technical-note strong {
+      color: #1a73e8 !important;
+      font-weight: 600 !important;
+    }
+
+    .researchers-section {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    /* ========== UTILITIES ========== */
+    .text-gradient {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<!-- Hero Header -->
+<header class="hero-header">
+  <div class="hero-content fade-in">
+    <h1 class="main-title">Soundsation</h1>
+    <div class="hero-divider"></div>
+    <p class="subtitle">Scalable Long-Form Text-to-Music and
+      Lyrics-to-Song Synthesis with Latent Diffusion</p>
+  </div>
+  <div class="wave-bottom"></div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Abstract Section -->
+  <section class="abstract-section">
+    <div class="container-custom">
+      <h2 class="section-title">Abstract</h2>
+      <div class="abstract-content">
+        <p class="abstract-text">
+          This project introduces <strong>Soundsation</strong>, a novel diffusion-based framework that addresses
+          fundamental challenges in full-length music generation, particularly the complex task of lyrics-to-song
+          synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
+          organization over extended durations, Soundsation generates complete stereo musical compositions up to
+          5 minutes and 10 seconds at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
+        </p>
+        <p class="abstract-text">
+          Our architecture comprises two key innovations: (1) a <strong>Variational Autoencoder (VAE)</strong> that
+          compresses high-dimensional audio into compact latent representations with a 2048× compression factor,
+          and (2) a <strong>Diffusion Transformer (DiT)</strong> with LSTM-based style processing that generates
+          songs through iterative denoising in the learned latent space. This design enables efficient generation
+          while maintaining exceptional audio quality through our novel sentence-level alignment mechanism that
+          handles discontinuous vocal content and accompaniment interference.
+        </p>
+        <div class="model-diagram">
+          <div class="diagram-placeholder">
+            <i class="fas fa-waveform-path"></i>&nbsp;&nbsp;Soundsation Architecture: VAE + DiT + LSTM
+          </div>
+        </div>
+        <p class="abstract-text">
+          Through comprehensive evaluation with professional musicians from Yamaha Corporation and Bentley Music
+          Academy, Soundsation demonstrates <strong>superior performance</strong> across multiple dimensions: achieving
+          the lowest KL divergence (0.372) for distributional matching, highest CLaMP 3 score (0.240) for semantic
+          alignment, and exceptional Word Error Rate as low as 7.2% with our Adjusted Base Frequency conditioning.
+          The system successfully generates musically coherent compositions across 10 genres while maintaining
+          precise lyrical alignment and structural consistency throughout extended durations.
+        </p>
+        <p class="abstract-text">
+          <strong>Industry partnerships</strong> have validated Soundsation's practical applications, with Yamaha Music
+          School adopting the framework as a composition tool for developing student creativity. This collaboration
+          provides market validation and establishes a pathway for real-world deployment in educational settings.
+          We are currently pursuing <strong>patent protection</strong> for both our innovative data pipeline and the
+          core Soundsation model architecture, securing intellectual property rights for our novel contributions to
+          AI-assisted music generation. Future commercialization opportunities include subscription services for
+          independent musicians, plugin integration for professional music production software, and API development
+          for third-party applications, positioning Soundsation at the forefront of AI-assisted music creation technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples Section -->
+  <section class="examples-section section-spacing">
+    <div class="container-custom">
+      <h2 class="section-title">Music Examples</h2>
+
+      <div class="music-showcase">
+        <!-- Metal Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Step Back</h3>
+            <span class="genre-tag">Metal</span>
+          </div>
+          <p class="music-description">
+            Demonstrates aggressive vocals and complex guitar riffs characteristic of metalcore and thrash metal genres.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/step_back.metal.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-metal">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-metal">Generate music from the given lyrics segment by segment.
+
+              [Genre] Bass Metalcore Thrash Metal Furious bright vocal male Angry aggressive vocal Guitar
+
+              [verse]
+              Step back cause I'll ignite
+              Won't quit without a fight
+              No escape, gear up, it's a fierce fight
+              Brace up, raise your hands up and light
+              Fear the might. Step back cause I'll ignite
+              Won't back down without a fight
+              It keeps going and going, the heat is on
+
+              [chorus]
+              Hot flame. Hot flame.
+              Still here, still holding aim
+              I don't care if I'm bright or dim: nah
+              I've made it clear, I'll make it again
+              All I want is my crew and my gain
+              I'm feeling wild, got a bit of rebel style
+              Locked inside my mind, hot flame
+
+              [outro]
+              Hot blaze. Hot blaze.
+              Still here, still holding aim</div>
+          </div>
+        </div>
+
+        <!-- Jazz Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Quiet Evening</h3>
+            <span class="genre-tag">Jazz</span>
+          </div>
+          <p class="music-description">
+            Smooth jazz composition featuring romantic themes with piano and guitar accompaniment.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/quiet_evening_jazz.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-jazz">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-jazz">Generate music from the given lyrics segment by segment.
+
+              [Genre] female blues airy vocal bright vocal piano sad romantic guitar jazz
+
+              [verse]
+              In the quiet of the evening, shadows start to fall
+              Whispers of the night wind echo through the hall
+              Lost within the silence, I hear your gentle voice
+              Guiding me back homeward, making my heart rejoice
+
+              [chorus]
+              Don't let this moment fade, hold me close tonight
+              With you here beside me, everything's alright
+              Can't imagine life alone, don't want to let you go
+              Stay with me forever, let our love just flow
+
+              [verse]
+              Moonlight paints a picture upon your lovely face
+              Every glance between us fills the empty space
+              Time stands still around us when you're in my arms
+              Nothing else can matter, safe from any harm
+
+              [chorus]
+              Don't let this moment fade, hold me close tonight
+              With you here beside me, everything's alright
+              Can't imagine life alone, don't want to let you go
+              Stay with me forever, let our love just flow
+
+              [bridge]
+              Every touch ignites a fire, burning deep within
+              Every smile you give to me makes my head spin
+              Promise me you'll stay awhile, don't ever say goodbye
+              Together we'll chase every star across the sky
+
+              [chorus]
+              Don't let this moment fade, hold me close tonight
+              With you here beside me, everything's alright
+              Can't imagine life alone, don't want to let you go
+              Stay with me forever, let our love just flow
+
+              [outro]
+              Stay with me forever, let our love just flow</div>
+          </div>
+        </div>
+
+        <!-- Rap Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">This is My Life</h3>
+            <span class="genre-tag">Hip-Hop</span>
+          </div>
+          <p class="music-description">
+            Urban rap composition with strong beats and motivational lyrics about perseverance and success.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/this_is_my_life_rap.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rap">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rap">Generate music from the given lyrics segment by segment.
+
+              [Genre] rap piano street tough piercing vocal hip-hop synthesizer clear vocal male
+
+              [verse]
+              Woke up in the morning, sun is shining bright
+              Chasing all my dreams, gotta get my mind right
+              City lights are fading, but my vision's clear
+              Got my team beside me, no room for fear
+              Walking through the streets, beats inside my head
+              Every step I take, closer to the bread
+              People passing by, they don't understand
+              Building up my future with my own two hands
+
+              [chorus]
+              This is my life, and I'm aiming for the top
+              Never gonna quit, no, I'm never gonna stop
+              Through the highs and lows, I'mma keep it real
+              Living out my dreams with this mic and a deal
+
+              [verse]
+              Late nights grinding, writing down these rhymes
+              Clock is ticking fast, can't afford to waste time
+              Haters gonna hate, but I brush it off
+              Turn the negativity into something strong
+              Mama working hard, wanna make her proud
+              Echoes of her prayers cutting through the crowd
+              Friends turned strangers, but it's all good
+              Focused on my path like I always knew I would
+
+              [chorus]
+              This is my journey, and I'm running this race
+              Heart full of fire, you can see it in my face
+              Obstacles ahead, but I got no fear
+              Victory is close, yeah, it's almost here
+
+              [bridge]
+              They said I couldn't do it, said I'd never rise
+              But now I'm soaring high, reaching for the skies
+              Lessons that I learned made me who I am
+              Standing tall now, I don't give a damn
+
+              [verse]
+              Echoes in the alley, music's getting loud
+              Feeling the adrenaline pumping through the crowd
+              Spotlights on me, it's my time to shine
+              Living in the moment, everything's aligned
+              Looking back now at the roads I've crossed
+              Every single battle, every line I've tossed
+              Made me stronger, wiser, ready for what's next
+              Writing my own story, turning pages of the text
+
+              [chorus]
+              This is my song, and I'm singing it proud
+              Voices united, hear us shout out loud
+              From the underground straight into the stars
+              Carving out my name, leaving all these scars
+
+              [outro]
+              Yeah, this is for the dreamers, the ones who never quit
+              Keep your head up high, and don't you ever submit
+              Life is what you make it, so make it something great
+              Step into your purpose, go and seize your fate</div>
+          </div>
+        </div>
+
+        <!-- Siren Calling Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Siren Calling</h3>
+            <span class="genre-tag">Pop / Acoustic</span>
+          </div>
+          <p class="music-description">
+            Dual-version demonstration: Pop (female) and Acoustic (male) versions of the same composition,
+            showcasing different vocal styles and arrangements.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+<!--                                    <i class="fas fa-female"></i> -->
+                                  Pop Version
+                                </span>
+              <span style="color: #718096; font-size: 0.9rem;">Female vocals with sustained high notes</span>
+            </div>
+            <audio controls class="audio-player">
+              <source src="music/siren_calling.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+<!--                                    <i class="fas fa-male"></i> -->
+                                  Acoustic Version
+                                </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals with acoustic arrangement</span>
+            </div>
+            <audio controls class="audio-player">
+              <source src="music/siren_calling_male.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="technical-note">
+            <p>
+              <strong>Technical Note:</strong> The Pop version demonstrates exceptional breath control with
+              sustained high-pitch vocals throughout, featuring only one audible breath at 0:11 timestamp.
+              This showcases the model's ability to generate different vocal techniques for the same composition.
+            </p>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-siren">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-siren">Generate music from the given lyrics segment by segment.
+
+              [Genre] pop
+
+              [verse]
+              I'm finding it harder to get by
+              Finding it harder to try
+              Can't tell me why
+              Can't give me a reason
+
+              [chorus]
+              Ooooooh
+              Why lie?
+              Ehhhhhhhh
+              Why try?
+              Ohhhhhhh
+              So hard….
+
+              [verse]
+              Can't get you out of here
+              Every day it's a fight
+              Trying to light my way back home
+              I'm so alone, but your with me inside
+              ooooooooh
+              ohhhhhhhh
+
+              [chorus]
+              You're a lighthouse
+              You're seeing me
+              You're lighting me
+              You're guiding my way home
+              I know the siren calling
+              I'm alone
+
+              [bridge]
+              But I still try
+              Sailors sail by
+              I can't say goodbye
+              Without a sight to see
+
+              [chorus]
+              Can't get you out of here
+              Every day it's another year
+              I hold back a tear
+              ehhhhhhhh
+              Trying to light my way back home
+              I'm so alone, but your with me inside
+              ooooooooh
+
+              [outro]
+              ohhhhhhhh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Techniques Section -->
+  <section class="techniques-section section-spacing">
+    <div class="container-custom">
+      <h2 class="section-title">Advanced Vocal Techniques</h2>
+      <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 2rem;">
+        Showcasing sophisticated vocal performances that demonstrate years of professional training
+      </p>
+
+      <div class="techniques-grid">
+        <div class="technique-card fade-in">
+          <h3 class="technique-title">
+            <i class="fas fa-microphone technique-icon"></i>
+            Scatting
+          </h3>
+          <p class="technique-description">
+            Vocal jazz improvisation using wordless vocables and nonsense syllables,
+            demonstrating the model's ability to generate complex melodic variations.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/quiet_evening.scat.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="technique-card fade-in">
+          <h3 class="technique-title">
+            <i class="fas fa-users technique-icon"></i>
+            A Cappella
+          </h3>
+          <p class="technique-description">
+            Vocal-only arrangements showcasing harmonic complexity and rhythmic precision
+            without instrumental accompaniment.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/hamilton.acappella.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="technique-card fade-in">
+          <h3 class="technique-title">
+            <i class="fas fa-fire technique-icon"></i>
+            Death Growl
+          </h3>
+          <p class="technique-description">
+            Extreme metal vocal technique featuring low-frequency, distorted vocals
+            while maintaining lyrical intelligibility.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/moon.death_metal.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="technique-card fade-in">
+          <h3 class="technique-title">
+            <i class="fas fa-chart-line technique-icon"></i>
+            Riffs & Runs
+          </h3>
+          <p class="technique-description">
+            Complex melodic embellishments and vocal agility demonstrations,
+            featuring rapid note progressions and sustained powerful belting.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/dawn2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Team Section -->
+  <section class="researchers-section section-spacing fade-in">
+    <div class="container-custom">
+      <h2 class="section-title fade-in">Researchers</h2>
+      <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 2rem;" class="fade-in">
+        Collaborative research between the supervisor and supervisee of Final Year Dissertation
+      </p>
+
+      <div class="techniques-grid">
+        <!-- Supervisor -->
+        <div class="technique-card fade-in">
+          <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-user-tie technique-icon" style="font-size: 2rem; color: white;"></i>
+          </div>
+          <h3 class="technique-title" style="justify-content: center;">
+            Professor Dr. Tan Chye Cheah
+          </h3>
+          <p style="color: #667eea; font-weight: 600; margin-bottom: 1rem; font-size: 1rem; text-align: center;">Project Supervisor</p>
+          <p class="technique-description" style="text-align: center;">
+            School of Computer Science, Faculty of Science and Engineering, University of Nottingham Malaysia.
+            Providing academic guidance and research supervision for this innovative AI music generation project.
+          </p>
+        </div>
+
+        <!-- Researcher -->
+        <div class="technique-card fade-in">
+          <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-user-graduate technique-icon" style="font-size: 2rem; color: white;"></i>
+          </div>
+          <h3 class="technique-title" style="justify-content: center;">
+            Joseph Emmanuel Chay Huan Qin
+          </h3>
+          <p style="color: #667eea; font-weight: 600; margin-bottom: 1rem; font-size: 1rem; text-align: center;">Principal Researcher</p>
+          <p class="technique-description" style="text-align: center;">
+            Bachelor of Science in Computer Science with Artificial Intelligence (Hons), University of Nottingham Malaysia.
+            Leading the development and implementation of the Soundsation framework.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Lyrics toggle functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggleButtons = document.querySelectorAll('.lyrics-toggle');
+
+    toggleButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const lyricsContent = document.getElementById(targetId);
+        const chevron = this.querySelector('.chevron-icon');
+
+        if (lyricsContent) {
+          lyricsContent.classList.toggle('show');
+          chevron.classList.toggle('rotated');
+          this.classList.toggle('active');
+
+          // Update button text
+          const span = this.querySelector('span');
+          if (lyricsContent.classList.contains('show')) {
+            span.innerHTML = '<i class="fas fa-file-text"></i>&nbsp;&nbsp;Hide Lyrics';
+          } else {
+            span.innerHTML = '<i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics';
+          }
+        }
+      });
+    });
+  });
+
+  // Smooth scrolling for better UX
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-in animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  // Observe all fade-in elements
+  document.querySelectorAll('.fade-in').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
