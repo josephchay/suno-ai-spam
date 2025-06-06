@@ -35,17 +35,35 @@
           5 minutes and 10 seconds at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
         <p class="abstract-text">
-          Our architecture comprises two key innovations: (1) a <strong>Variational Autoencoder (VAE)</strong> that
-          compresses high-dimensional audio into compact latent representations with a 2048× compression factor,
-          and (2) a <strong>Diffusion Transformer (DiT)</strong> with LSTM-based style processing that generates
-          songs through iterative denoising in the learned latent space. This design enables efficient generation
-          while maintaining exceptional audio quality through our novel sentence-level alignment mechanism that
-          handles discontinuous vocal content and accompaniment interference.
+          We introduce <strong>Soundsation</strong>, a novel diffusion-based framework that addresses
+          fundamental challenges in full-length music generation, particularly the complex task of lyrics-to-song
+          synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
+          organization over extended durations, Soundsation generates complete stereo musical compositions up to
+          5 minutes and 10 seconds at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
+
+        <p class="abstract-text">
+          We overcome these limitations through a rigorous latent diffusion approach operating in a carefully designed representation space. The architecture comprises two key components: a <strong>Variational Autoencoder (VAE)</strong> that compresses high-dimensional audio into compact latent representations with a 2048× compression factor, and a <strong>Diffusion Transformer (DiT)</strong> that generates songs through iterative denoising in the learned latent space.
+        </p>
+
+        <!-- INSERT FIGURE 4.1: Framework Pipeline Architecture HERE -->
         <div class="model-diagram">
           <div class="diagram-placeholder">
-            <i class="fas fa-waveform-path"></i>&nbsp;&nbsp;Soundsation Architecture: VAE + DiT + LSTM
+            <i class="fas fa-sitemap"></i>&nbsp;&nbsp;Framework Pipeline: VAE → DiT → Audio Generation
           </div>
+          <p class="diagram-caption">Core Architecture: VAE compresses audio to latent space, DiT generates through iterative denoising</p>
+        </div>
+
+        <p class="abstract-text">
+          The framework introduces several innovative elements that collectively enable precise alignment between textual descriptions and generated musical attributes: (1) a <strong>hierarchical VAE representation scheme</strong> that captures musical information at multiple temporal resolutions, (2) a <strong>novel sentence-level alignment mechanism</strong> that addresses the unique challenges of discontinuous vocal content in songs, (3) an <strong>LSTM-based style processing component</strong> that enhances global coherence by encoding temporal dependencies from reference audio segments, and (4) a <strong>comprehensive three-stream preprocessing pipeline</strong> that handles lyrics, style conditioning, and waveform processing simultaneously.
+        </p>
+
+        <!-- INSERT FIGURE 5.2: Data Cleaning Architecture Pipeline HERE -->
+        <div class="model-diagram">
+          <div class="diagram-placeholder">
+            <i class="fas fa-project-diagram"></i>&nbsp;&nbsp;Three-Stream Preprocessing: Lyrics + Style + Waveform Processing
+          </div>
+          <p class="diagram-caption">Data Pipeline: Parallel processing of lyrics (G2P), style (T5), and waveform (VAE) streams</p>
         </div>
         <p class="abstract-text">
           Through comprehensive evaluation with professional musicians from Yamaha Corporation and Bentley Music
