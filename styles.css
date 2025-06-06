@@ -1,3 +1,11 @@
+.bg-white {
+    background: white;
+}
+
+.bg-grey {
+    background: #f8f9fa;
+}
+
 /* ========== UNIVERSAL RESET ========== */
 * {
     margin: 0;
@@ -263,7 +271,6 @@ body {
 
 /* ========== ABSTRACT SECTION ========== */
 .abstract-section {
-    background: white;
     padding: 4rem 0;
     box-shadow: 0 2px 20px rgba(0,0,0,0.05);
 }
@@ -447,7 +454,6 @@ body {
 /* ========== EXAMPLES SECTION ========== */
 .examples-section {
     padding: 4rem 0;
-    background: #f8f9fa;
 }
 
 .music-showcase {
@@ -812,7 +818,6 @@ body {
 /* ========== ADVANCED TECHNIQUES SECTION ========== */
 .techniques-section {
     padding: 4rem 0;
-    background: white;
 }
 
 .techniques-grid {
@@ -981,7 +986,6 @@ body {
 /* ========== RESEARCHERS SECTION ========== */
 .researchers-section {
     padding: 4rem 0;
-    background: #f8f9fa;
 }
 
 /* ========== RESPONSIVE DESIGN ========== */
