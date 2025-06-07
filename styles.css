@@ -572,7 +572,7 @@ body {
 }
 
 .genre-tag.main-style::before {
-    content: 'Main Style';
+    content: 'Genre';
     position: absolute;
     top: -8px;
     right: -8px;

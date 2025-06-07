@@ -14,8 +14,7 @@
   <div class="hero-content fade-in">
     <h1 class="main-title">Soundsation</h1>
     <div class="hero-divider"></div>
-    <p class="subtitle">Scalable Long-Form Text-to-Music and
-      Lyrics-to-Song Synthesis with Latent Diffusion</p>
+    <p class="subtitle">Scalable Long-Form Text-to-Music and Lyrics-to-Song Synthesis with Latent Diffusion</p>
   </div>
   <div class="wave-bottom"></div>
 </header>
@@ -29,21 +28,18 @@
       <div class="abstract-content">
         <p class="abstract-text">
           We introduce <strong>Soundsation</strong>, a novel diffusion-based framework that addresses
-          fundamental challenges in full-length music generation, particularly the complex task of lyrics-to-song
+          fundamental challenges in full-length music and song generation, particularly the complex task of lyrics-to-song
           synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
           organization over extended durations, Soundsation generates complete stereo musical compositions up to
-          5 minutes and 10 seconds at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
-        </p>
-        <p class="abstract-text">
-          We introduce <strong>Soundsation</strong>, a novel diffusion-based framework that addresses
-          fundamental challenges in full-length music generation, particularly the complex task of lyrics-to-song
-          synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
-          organization over extended durations, Soundsation generates complete stereo musical compositions up to
-          5 minutes and 10 seconds at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
+          a typical max length of 5 minutes and 10 seconds (with an outlier of 5 minutes and 59 seconds)
+          at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
 
         <p class="abstract-text">
-          We overcome these limitations through a rigorous latent diffusion approach operating in a carefully designed representation space. The architecture comprises two key components: a <strong>Variational Autoencoder (VAE)</strong> that compresses high-dimensional audio into compact latent representations with a 2048× compression factor, and a <strong>Diffusion Transformer (DiT)</strong> that generates songs through iterative denoising in the learned latent space.
+          We overcome these limitations through a rigorous latent diffusion approach operating in a carefully designed representation space.
+          The architecture comprises two key components: a <strong>Variational Autoencoder (VAE)</strong> that compresses high-dimensional
+          audio into compact latent representations with a 2048× compression factor, and a <strong>Diffusion Transformer (DiT)</strong>
+          that generates songs through iterative denoising in the learned latent space.
         </p>
 
         <!-- INSERT FIGURE 4.1: Framework Pipeline Architecture HERE -->
@@ -55,7 +51,12 @@
         </div>
 
         <p class="abstract-text">
-          The framework introduces several innovative elements that collectively enable precise alignment between textual descriptions and generated musical attributes: (1) a <strong>hierarchical VAE representation scheme</strong> that captures musical information at multiple temporal resolutions, (2) a <strong>novel sentence-level alignment mechanism</strong> that addresses the unique challenges of discontinuous vocal content in songs, (3) an <strong>LSTM-based style processing component</strong> that enhances global coherence by encoding temporal dependencies from reference audio segments, and (4) a <strong>comprehensive three-stream preprocessing pipeline</strong> that handles lyrics, style conditioning, and waveform processing simultaneously.
+          The framework introduces several innovative elements that collectively enable precise alignment between textual descriptions
+          and generated musical attributes: (1) a <strong>hierarchical VAE representation scheme</strong> that captures musical
+          information at multiple temporal resolutions, (2) a <strong>novel sentence-level alignment mechanism</strong>
+          that addresses the unique challenges of discontinuous vocal content in songs, (3) an <strong>LSTM-based style processing component</strong>
+          that enhances global coherence by encoding temporal dependencies from reference audio segments, and (4) a <strong>comprehensive
+          three-stream preprocessing pipeline</strong> that handles lyrics, style conditioning, and waveform processing simultaneously.
         </p>
 
         <!-- INSERT FIGURE 5.2: Data Cleaning Architecture Pipeline HERE -->
@@ -104,6 +105,154 @@
       <h2 class="section-title">Text-to-Music Generation</h2>
 
       <div class="music-showcase">
+        <!-- Classical Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Seeing Your Grandma</h3>
+            <span class="genre-tag main-style">Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating classical styles (specifically in this case, a romantic-era Chopin-like waltz) with strong piano accompaniment.
+            <br> - We can hear strong Chopin-like piano accompaniment with a waltz rhythm from the start to end.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/seeing_your_grandma.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Relaxing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples Section -->
+  <section class="examples-section section-spacing bg-white">
+    <div class="container-custom">
+      <h2 class="section-title">Lyrics-to-Song Generation</h2>
+
+      <div class="music-showcase">
+        <!-- Country Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Carolina</h3>
+            <span class="genre-tag main-style">Country</span>
+          </div>
+          <p class="music-description">
+             Demonstrates warm, mellow country pop with sentimental, bittersweet lyrics and heartfelt vocals expressing love, longing, and pastoral themes.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/carolina.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Country</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-country">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-country">
+              <div class="lyrics-text">
+                [verse]
+                Carolina, five foot five
+                Bright blue hair and big brown eyes
+                Sleepin neath the neon signs
+                Of some old two street town tonight
+
+                We don’t need to talk things through
+                Or you can cry the whole way too
+                Whatever feels alright to you
+                Cause you got baggage, I got
+                room baby
+
+                [chorus]
+                Singing Carolina oh
+                It’s a long and winding road
+                Ou but if you’re ever lonely
+                You don’t have to ride alone
+                Sayin Carolina child
+                You been walkin now for miles
+                Put your head down on my shoulder
+                Carolina
+                Let me drive ya
+                For a while
+
+                [verse]
+                I been down the road before
+                You seen trouble, I seen more
+                I burned the bridge, I closed the door
+                Yeah I been rich and I been poor
+
+                So we don’t have to go too fast
+                Lemme make this highway last
+                Don’t need time, we don’t need cash
+                Just let them city lights go past
+
+                [bridge]
+                Stars are out and the moon's so bright
+                Let's chase our dreams through this endless night
+                Roll the windows down, feel the breeze
+                In this moment, we’re wild and free
+
+                [chorus]
+                Singing Carolina oh
+                It’s a long and winding road
+                Ou but if you’re ever lonely
+                You don’t have to ride alone
+                Sayin Carolina child
+                You been walkin now for miles
+                Put your head down on my shoulder
+                Carolina
+
+                [bridge]
+                And when the sunrise paints the sky
+                We'll find peace as we say goodbye
+                Carolina, you'll always know
+                You’ve got a friend wherever you go
+
+                [chorus]
+                Singing Carolina oh
+                It’s a long and winding road
+                Ou but if you’re ever lonely
+                You don’t have to ride alone
+                Sayin Carolina child
+                You been walkin now for miles
+                Put your head down on my shoulder
+                Carolina
+                Let me drive ya
+                For a while
+
+                [bridge]
+                The dawn breaks but our hearts stay light
+                On this journey, we hit our stride
+                Feel the warmth of the rising sun
+                In this car, we’re still on the run
+
+                [chorus]
+                Singing Carolina oh
+                It’s a long and winding road
+
+                [chorus]
+                Ou but if you’re ever lonely
+                You don’t have to ride alone
+                Sayin Carolina child
+                You been walkin now for miles
+                Put your head down on my shoulder
+                Carolina
+
+                [outro]
+                (instrumental)
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Metal Example -->
         <div class="music-card fade-in">
           <div class="music-header">
@@ -118,7 +267,7 @@
             Your browser does not support the audio element.
           </audio>
           <div class="genre-tags-section">
-            <span class="genre-label">Genre:</span>
+            <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Bass</span>
             <span class="genre-tag-small">Metalcore</span>
             <span class="genre-tag-small">Thrash Metal</span>
@@ -161,35 +310,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Examples Section -->
-  <section class="examples-section section-spacing bg-white">
-    <div class="container-custom">
-      <h2 class="section-title">Lyrics-to-Song Generation</h2>
-
-      <div class="music-showcase">
-        <!-- Classical Example -->
-        <div class="music-card fade-in">
-          <div class="music-header">
-            <h3 class="music-title">Seeing Your Grandma</h3>
-            <span class="genre-tag main-style">Classical</span>
-          </div>
-          <p class="music-description">
-            Demonstrates aggressive vocals and complex guitar riffs characteristic of metalcore and thrash metal genres.
-          </p>
-          <audio controls class="audio-player">
-            <source src="music/seeing_your_grandma.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-          <div class="genre-tags-section">
-            <span class="genre-label">Genre:</span>
-            <span class="genre-tag-small">Classical</span>
-            <span class="genre-tag-small">Relaxing</span>
-          </div>
-        </div>
 
         <!-- Jazz Example -->
         <div class="music-card fade-in">
@@ -205,7 +325,7 @@
             Your browser does not support the audio element.
           </audio>
           <div class="genre-tags-section">
-            <span class="genre-label">Genre:</span>
+            <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Female</span>
             <span class="genre-tag-small">Blues</span>
             <span class="genre-tag-small">Airy Vocal</span>
@@ -280,7 +400,7 @@
             Your browser does not support the audio element.
           </audio>
           <div class="genre-tags-section">
-            <span class="genre-label">Genre:</span>
+            <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Rap</span>
             <span class="genre-tag-small">Piano</span>
             <span class="genre-tag-small">Street</span>
@@ -404,7 +524,7 @@
             </p>
           </div>
           <div class="genre-tags-section">
-            <span class="genre-label">Genre:</span>
+            <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Pop</span>
           </div>
           <div class="lyrics-section">
