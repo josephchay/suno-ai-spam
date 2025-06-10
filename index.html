@@ -27,12 +27,12 @@
       <h2 class="section-title">Abstract</h2>
       <div class="abstract-content">
         <p class="abstract-text">
-          We introduce <strong>Soundsation</strong>, a novel diffusion-based framework that addresses
-          fundamental challenges in full-length music and song generation, particularly the complex task of lyrics-to-song
-          synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
-          organization over extended durations, Soundsation generates complete stereo musical compositions up to
-          a typical max length of 5 minutes and 10 seconds (with an outlier of 5 minutes and 59 seconds),
-          depending on the length of the lyrics, at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
+          We introduce Soundsation, a novel diffusion-based framework that addresses fundamental challenges in full-length music and song generation,
+          particularly the complex task of lyrics-to-song synthesis.
+          Unlike existing approaches that struggle with maintaining rhythmic coherence and structural organization over extended durations,
+          Soundsation generates complete stereo musical compositions up to 5 minutes and 10 seconds (with a maximum observed length of 5 minutes and 59 seconds) -
+          compared to the average duration of all songs at 3 minutes 30 seconds -
+          depending on the length of the lyrics, at a 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
 
         <p class="abstract-text">
@@ -126,6 +126,34 @@
             <span class="genre-tag-small">Trumpet</span>
             <span class="genre-tag-small">Piano Arpeggios</span>
             <span class="genre-tag-small">Chopin-style</span>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Flying Balloons</h3>
+            <span class="genre-tag main-style">Classical / Relaxing</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length instrumental music with both clarity and resonance.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/flying_balloons.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="performance-note">
+            <p>
+              <strong>Pedal Articulation:</strong> We can hear strong mechanism noises on the Sustain / Damper pedal (Pedal Changing)
+              continuously at synchronized intervals throughout the piece,
+              mimicking the sound of a piano pedal being pressed and released, demonstrating realistic piano performance.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Relaxing</span>
+            <span class="genre-tag-small">Piano</span>
           </div>
         </div>
 
@@ -537,7 +565,7 @@
 
         <div class="music-card fade-in">
           <div class="music-header">
-            <h3 class="music-title">Waves on the Ocean</h3>
+            <h3 class="music-title">Losing our Minds</h3>
             <span class="genre-tag main-style">Electronic / Pop</span>
           </div>
           <p class="music-description">
@@ -605,9 +633,113 @@
           </div>
         </div>
 
+        <!-- Pop / Acoustic Example -->
         <div class="music-card fade-in">
           <div class="music-header">
-            <h3 class="music-title">Give Me Back My Piano</h3>
+            <h3 class="music-title">Siren Calling</h3>
+            <span class="genre-tag main-style">Pop / Acoustic</span>
+          </div>
+          <p class="music-description">
+            Dual-version demonstration: Pop (female) and Acoustic (male) versions of the same composition,
+            showcasing different vocal styles and arrangements.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Pop Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Female vocals with sustained high notes</span>
+            </div>
+            <audio controls class="audio-player">
+              <source src="music/siren_calling.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Acoustic Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals with acoustic arrangement</span>
+            </div>
+            <audio controls class="audio-player">
+              <source src="music/siren_calling_male.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Vocal Sustenance:</strong> The Pop version demonstrates exceptional breath control with
+              sustained high-pitch vocals throughout, featuring only obvious audible breath changes at 0:11, 1:35 timestamps.
+              This showcases the model's ability to generate different vocal techniques for the same composition.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Pop</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-siren">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-siren">
+              <div class="lyrics-text">
+                [Verse]
+                I'm finding it harder to get by
+                Finding it harder to try
+                Can't tell me why
+                Can't give me a reason
+
+                [Chorus]
+                Ooooooh
+                Why lie?
+                Ehhhhhhhh
+                Why try?
+                Ohhhhhhh
+                So hard...
+
+                [Verse]
+                Can't get you out of here
+                Every day it's a fight
+                Trying to light my way back home
+                I'm so alone, but your with me inside
+                ooooooooh
+                ohhhhhhhh
+
+                [Chorus]
+                You're a lighthouse
+                You're seeing me
+                You're lighting me
+                You're guiding my way home
+                I know the siren calling
+                I'm alone
+
+                [Bridge]
+                But I still try
+                Sailors sail by
+                I can't say goodbye
+                Without a sight to see
+
+                [Chorus]
+                Can't get you out of here
+                Every day it's another year
+                I hold back a tear
+                ehhhhhhhh
+                Trying to light my way back home
+                I'm so alone, but your with me inside
+                ooooooooh
+
+                [Outro]
+                ohhhhhhhh
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">My Piano</h3>
             <span class="genre-tag main-style">Pop / Classical</span>
           </div>
           <p class="music-description">
@@ -618,15 +750,16 @@
           </audio>
           <div class="performance-note">
             <p>
-              <strong>Speech:</strong> We can hear speech talking beginning at 3:15 to 3:47 as a custom touch to the mood of the song,
-              demonstrating the singer's seriousness in her mourning and longing for piano.
+              <strong>Classical Blending:</strong> From 0:00 to 1:02, we hear a strong clarity of an
+              adaptation of the accompaniment found in Beethoven's Piano Sonata No. 14 (Moonlight Sonata),
+              with gradual intersection of violin, drums, guitars as time progresses.
+              During the speech at the end, we can also see the piano harmonizing the speech at the right tunes.
             </p>
           </div>
           <div class="performance-note-2">
             <p>
-              <strong>Classical Blending:</strong> From 0:00 to 1:02, we hear a strong clarity of an
-              adaptation of the accompaniment found in Beethoven's Piano Sonata No. 14 (Moonlight Sonata),
-              with gradual intersection of violin, drums, guitars.
+              <strong>Speech:</strong> We can hear a monologue taking place beginning at 3:15 to 3:47 as a custom touch to the mood of the song,
+              demonstrating the singer's seriousness in her mourning and longing for the singer's piano.
             </p>
           </div>
           <div class="genre-tags-section">
@@ -634,6 +767,8 @@
             <span class="genre-tag-small">Electronic</span>
             <span class="genre-tag-small">Pop</span>
             <span class="genre-tag-small">Beethoven Accompaniment</span>
+            <span class="genre-tag-small">Speech</span>
+            <span class="genre-tag-small">Instrumental</span>
           </div>
           <div class="lyrics-section">
             <button class="lyrics-toggle" data-target="lyrics-pop">
@@ -642,101 +777,70 @@
             </button>
             <div class="lyrics-content" id="lyrics-pop">
               <div class="lyrics-text">
-                [Intro]
-                Oh baby, cry for me
-                Ah baby, cry for me
-                Baby, baby, cry with me
-                One last time, baby cry with me
+                Tired eyes, another day,
+                Same old mask, a different way.
+                Smiles I wear, they look so real,
+                But underneath, I barely feel.
 
-                [Verse 1]
-                I feel so lonely,
-                Don’t even know the reason
-                Maybe ‘cause you’re gone
-                When I need you the most
-                City lights are blurry
-                Like tears I never showed
-                Your voice is static
-                In the headphones of my broken soul
+                They say I'm strong, they say I'm light,
+                But they don't see my silent fight.
+                Each morning breaks me piece by piece,
+                I play the part, I find no peace.
 
-                [Pre-Chorus]
-                Oohh baby, cry for me
-                Ahhh baby, cry for me
-                If I fall, then fall with me
-                Don’t let them bury me
+                And all these trophies on my shelf
+                Can’t tell the truth I hide from self.
 
-                [Chorus]
-                Cry with me
-                One last time, cry with me
-                Don’t pretend it’s fine
-                Let the pain become your biggest melody
-                Cry with me
-                Stay with me
-                Don’t just fade into memory
-                One last time, baby, baby cry with me
+                Please… give me my piano,
+                Just a room and the rain outside.
+                Let me breathe with every note,
+                Let these tears no longer hide.
+                I am tired of the masks I’ve worn,
+                Let me be the one I’ve mourned.
+                Give me silence, give me space—
+                Let me find my real face.
 
-                [Verse 2]
-                I miss your breathing
-                Like a song stuck in rewind
-                We danced in shadows
-                Now I can’t find mine
-                Run with me -
-                Through these empty streets
-                Drink with me -
-                'Til the night repeats
+                They clap and call me “beautiful,”
+                But I just feel so small, so full
+                Of aching truths I’ve never said,
+                Of dreams that cry inside my head.
 
-                [Bridge]
-                Never let me go
-                Oh baby
-                You don’t even know
+                I write these songs to save my soul,
+                But every chord still takes its toll.
+                My fingers know the keys by heart—
+                A symphony of broken parts.
 
-                But baby, please
-                Never let me go
-                I will never let
-                You
-                Go
+                I’m not afraid of tears no more,
+                They’re all that’s real behind this door.
 
-                Cry with me
-                Drink with me
-                But never let me go
+                Please… give me my piano,
+                Let the music make me whole.
+                Let me fall into the sound,
+                Let it echo through my soul.
+                I am tired of the roles I play,
+                Let me cry, let me stay—
+                Just a girl with her melody,
+                Drowning masks in harmony.
 
-                [Breakdown]
-                ahhh baby...
-                ahhh baby... cry... with... me... with... me...
+                I don’t need applause tonight,
+                Just a dim and quiet light.
+                Let me play La Valse again,
+                Feel the freedom in the rain.
+                Let the keys breathe out my name—
+                Not for glory, not for fame.
 
-                [Verse 3]
-                I carved your name in these last lines,
-                songs you’ll never recognize but maybe,
-                just maybe, baby,
-                you’ll cry with me — one last time, and maybe even right now
-                through lyrics left unsaid,
-                through chords I’ve never played,
-                hold me, baby,
-                like shadows hold the night
-                i don’t wanna go..
-                don’t let me be just echo
-                cry with me,
-                in the static between our calls baby, please...
-                can you hear me now?
-                can you hear me, please?
+                Can you hear me?
+                I hear you…
+                No more masks, just something true.
+                Love…
+                You.
 
-                [Final Chorus]
-                Cry for me
-                Scream with me
-                Dream with me
-
-                Be
-                With
-                Me
-
-                Fucking
-                Be
-                With
-                Me
-
-                Be
-                Me
-                Baby
-                Cry with me...
+                My piano has seen more honesty
+                than the people who see me every day.
+                Please, give me back my piano.
+                Give me back myself.
+                I’ve played enough.
+                Now, please—
+                just give me back my piano.
               </div>
             </div>
           </div>
@@ -745,7 +849,7 @@
         <!-- Classical Example -->
         <div class="music-card fade-in">
           <div class="music-header">
-            <h3 class="music-title">Whispers of Time</h3>
+            <h3 class="music-title">What Once Has Been</h3>
             <span class="genre-tag main-style">Classical</span>
           </div>
           <p class="music-description">
@@ -1037,105 +1141,87 @@
           </div>
         </div>
 
-        <!-- Pop / Acoustic Example -->
+        <!-- Jazz Examples -->
         <div class="music-card fade-in">
           <div class="music-header">
-            <h3 class="music-title">Siren Calling</h3>
-            <span class="genre-tag main-style">Pop / Acoustic</span>
+            <h3 class="music-title">Back In The Day</h3>
+            <span class="genre-tag main-style">Jazz</span>
           </div>
           <p class="music-description">
-            Dual-version demonstration: Pop (female) and Acoustic (male) versions of the same composition,
-            showcasing different vocal styles and arrangements.
+            Demonstrates strong Jazz style piece with a playful and humorous tone among piano and multiple brass instruments.
           </p>
-          <div style="margin-bottom: 1rem;">
-            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
-                Pop Version
-              </span>
-              <span style="color: #718096; font-size: 0.9rem;">Female vocals with sustained high notes</span>
-            </div>
-            <audio controls class="audio-player">
-              <source src="music/siren_calling.mp3" type="audio/mpeg">
-              Your browser does not support the audio element.
-            </audio>
-          </div>
-          <div style="margin-bottom: 1rem;">
-            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
-                Acoustic Version
-              </span>
-              <span style="color: #718096; font-size: 0.9rem;">Male vocals with acoustic arrangement</span>
-            </div>
-            <audio controls class="audio-player">
-              <source src="music/siren_calling_male.mp3" type="audio/mpeg">
-              Your browser does not support the audio element.
-            </audio>
-          </div>
+          <audio controls class="audio-player">
+            <source src="music/back_in_the_day.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
           <div class="performance-note">
             <p>
-              <strong>Vocal Sustenance:</strong> The Pop version demonstrates exceptional breath control with
-              sustained high-pitch vocals throughout, featuring only obvious audible breath changes at 0:11, 1:35 timestamps.
-              This showcases the model's ability to generate different vocal techniques for the same composition.
+              <strong>Lyrics Comprehension:</strong> Almost at the end of every lyrics phrase, we can hear
+              short yet quick tunes by various instruments that complements the lyrics in an "affirming" manner,
+              demonstrating the model's ability to not only catch the rhythm and tone of the instruments,
+              but also when does a phrase ends.
             </p>
           </div>
           <div class="genre-tags-section">
             <span class="genre-label">Style Tagging:</span>
-            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Jazz</span>
+            <span class="genre-tag-small">Lo-fi</span>
+            <span class="genre-tag-small">Melodic</span>
           </div>
           <div class="lyrics-section">
-            <button class="lyrics-toggle" data-target="lyrics-siren">
+            <button class="lyrics-toggle" data-target="lyrics-jazz2">
               <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
               <i class="fas fa-chevron-down chevron-icon"></i>
             </button>
-            <div class="lyrics-content" id="lyrics-siren">
+            <div class="lyrics-content" id="lyrics-jazz2">
               <div class="lyrics-text">
-                [Verse]
-                I'm finding it harder to get by
-                Finding it harder to try
-                Can't tell me why
-                Can't give me a reason
+                [Instrumental]
+                [Verse 1]
+                Back in the day, when jazz was just a baby,
+                Trumpets blared and trombones got a little crazy.
+                Piano keys were tickled, drums began to chatter,
+                Everybody wondered, "Is this music or just a clatter?"
 
                 [Chorus]
-                Ooooooh
-                Why lie?
-                Ehhhhhhhh
-                Why try?
-                Ohhhhhhh
-                So hard...
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
 
-                [Verse]
-                Can't get you out of here
-                Every day it's a fight
-                Trying to light my way back home
-                I'm so alone, but your with me inside
-                ooooooooh
-                ohhhhhhhh
+                [Verse 2]
+                Cats in bow ties, with hair slicked back,
+                Dancing to rhythms that didn’t quite keep track.
+                Saxophones wailing, making folks grin,
+                That jazzy noise was a brand-new sin!
 
                 [Chorus]
-                You're a lighthouse
-                You're seeing me
-                You're lighting me
-                You're guiding my way home
-                I know the siren calling
-                I'm alone
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
 
+                [Instrumental]
                 [Bridge]
-                But I still try
-                Sailors sail by
-                I can't say goodbye
-                Without a sight to see
+                They said, "What’s that racket? Sounds like a fight!"
+                But soon everyone was groovin' all night.
+                From New Orleans streets to Harlem’s bright lights,
+                Jazz took flight on those crazy nights.
 
                 [Chorus]
-                Can't get you out of here
-                Every day it's another year
-                I hold back a tear
-                ehhhhhhhh
-                Trying to light my way back home
-                I'm so alone, but your with me inside
-                ooooooooh
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
 
+                [Instrumental]
                 [Outro]
-                ohhhhhhhh
+                So here’s to jazz, that rambunctious kid,
+                Making music from chaos, like it always did.
+                Keep on swingin’, keep it snappy,
+                Jazz is the sound that makes life happy!
+                [Instrumental]
+                [Fade]
+                [End]
               </div>
             </div>
           </div>
