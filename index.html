@@ -31,8 +31,8 @@
           fundamental challenges in full-length music and song generation, particularly the complex task of lyrics-to-song
           synthesis. Unlike existing approaches that struggle with maintaining rhythmic coherence and structural
           organization over extended durations, Soundsation generates complete stereo musical compositions up to
-          a typical max length of 5 minutes and 10 seconds (with an outlier of 5 minutes and 59 seconds)
-          at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
+          a typical max length of 5 minutes and 10 seconds (with an outlier of 5 minutes and 59 seconds),
+          depending on the length of the lyrics, at 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
 
         <p class="abstract-text">
@@ -86,9 +86,9 @@
           proprietary commercial solutions while maintaining superior transparency and reproducibility.
         </p>
         <p class="abstract-text">
-          <strong>Industry partnerships</strong> have validated Soundsation's practical applications, with Yamaha Music
-          School adopting the framework as a composition tool for developing student creativity. This collaboration
-          provides market validation and establishes a pathway for real-world deployment in educational settings.
+          <strong>Industry partnerships</strong> have validated Soundsation's practical applications, with <strong>Yamaha Music
+          School</strong> adopting the framework as a composition tool for developing student creativity. This <strong>commercialization</strong>
+          provides market validation and establishes a pathway for real-world deployment in business and educational settings.
           We are currently pursuing <strong>patent protection</strong> with Yamaha Music School for both our innovative data pipeline and the
           core Soundsation model architecture, securing intellectual property rights for our novel contributions to
           AI-assisted music generation. Future commercialization opportunities include subscription services for
@@ -108,7 +108,7 @@
         <!-- Classical Example -->
         <div class="music-card fade-in">
           <div class="music-header">
-            <h3 class="music-title">Seeing Your Grandma</h3>
+            <h3 class="music-title">Visiting Your Grandma</h3>
             <span class="genre-tag main-style">Classical</span>
           </div>
           <p class="music-description">
@@ -122,7 +122,30 @@
           <div class="genre-tags-section">
             <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Waltz</span>
+            <span class="genre-tag-small">Trumpet</span>
+            <span class="genre-tag-small">Piano Arpeggios</span>
+            <span class="genre-tag-small">Chopin-style</span>
+          </div>
+        </div>
+
+        <!-- Relaxing Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Chinatown</h3>
+            <span class="genre-tag main-style">Relaxing / Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating relaxing style with a blend of 80s-90s classical chinese style.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/chinatown.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
             <span class="genre-tag-small">Relaxing</span>
+            <span class="genre-tag-small">Classical</span>
           </div>
         </div>
       </div>
@@ -159,7 +182,7 @@
             </button>
             <div class="lyrics-content" id="lyrics-country">
               <div class="lyrics-text">
-                [verse]
+                [Verse]
                 Carolina, five foot five
                 Bright blue hair and big brown eyes
                 Sleepin neath the neon signs
@@ -171,7 +194,7 @@
                 Cause you got baggage, I got
                 room baby
 
-                [chorus]
+                [Chorus]
                 Singing Carolina oh
                 It’s a long and winding road
                 Ou but if you’re ever lonely
@@ -183,7 +206,7 @@
                 Let me drive ya
                 For a while
 
-                [verse]
+                [Verse]
                 I been down the road before
                 You seen trouble, I seen more
                 I burned the bridge, I closed the door
@@ -194,13 +217,13 @@
                 Don’t need time, we don’t need cash
                 Just let them city lights go past
 
-                [bridge]
+                [Bridge]
                 Stars are out and the moon's so bright
                 Let's chase our dreams through this endless night
                 Roll the windows down, feel the breeze
                 In this moment, we’re wild and free
 
-                [chorus]
+                [Chorus]
                 Singing Carolina oh
                 It’s a long and winding road
                 Ou but if you’re ever lonely
@@ -210,13 +233,13 @@
                 Put your head down on my shoulder
                 Carolina
 
-                [bridge]
+                [Bridge]
                 And when the sunrise paints the sky
                 We'll find peace as we say goodbye
                 Carolina, you'll always know
                 You’ve got a friend wherever you go
 
-                [chorus]
+                [Chorus]
                 Singing Carolina oh
                 It’s a long and winding road
                 Ou but if you’re ever lonely
@@ -228,17 +251,17 @@
                 Let me drive ya
                 For a while
 
-                [bridge]
+                [Bridge]
                 The dawn breaks but our hearts stay light
                 On this journey, we hit our stride
                 Feel the warmth of the rising sun
                 In this car, we’re still on the run
 
-                [chorus]
+                [Chorus]
                 Singing Carolina oh
                 It’s a long and winding road
 
-                [chorus]
+                [Chorus]
                 Ou but if you’re ever lonely
                 You don’t have to ride alone
                 Sayin Carolina child
@@ -246,7 +269,7 @@
                 Put your head down on my shoulder
                 Carolina
 
-                [outro]
+                [Outro]
                 (instrumental)
               </div>
             </div>
@@ -285,7 +308,7 @@
             </button>
             <div class="lyrics-content" id="lyrics-metal">
               <div class="lyrics-text">
-                [verse]
+                [Verse]
                 Step back cause I'll ignite
                 Won't quit without a fight
                 No escape, gear up, it's a fierce fight
@@ -294,7 +317,7 @@
                 Won't back down without a fight
                 It keeps going and going, the heat is on
 
-                [chorus]
+                [Chorus]
                 Hot flame. Hot flame.
                 Still here, still holding aim
                 I don't care if I'm bright or dim: nah
@@ -303,7 +326,7 @@
                 I'm feeling wild, got a bit of rebel style
                 Locked inside my mind, hot flame
 
-                [outro]
+                [Outro]
                 Hot blaze. Hot blaze.
                 Still here, still holding aim
               </div>
@@ -386,11 +409,449 @@
           </div>
         </div>
 
+        <!-- Electronic Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Cry with Me</h3>
+            <span class="genre-tag main-style">Electronic / Pop</span>
+          </div>
+          <p class="music-description">
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/cry_for_me.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Electronic</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Syncopated</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-electronic">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-electronic">
+              <div class="lyrics-text">
+                [Intro]
+                Oh baby, cry for me
+                Ah baby, cry for me
+                Baby, baby, cry with me
+                One last time, baby cry with me
+
+                [Verse 1]
+                I feel so lonely,
+                Don’t even know the reason
+                Maybe ‘cause you’re gone
+                When I need you the most
+                City lights are blurry
+                Like tears I never showed
+                Your voice is static
+                In the headphones of my broken soul
+
+                [Pre-Chorus]
+                Oohh baby, cry for me
+                Ahhh baby, cry for me
+                If I fall, then fall with me
+                Don’t let them bury me
+
+                [Chorus]
+                Cry with me
+                One last time, cry with me
+                Don’t pretend it’s fine
+                Let the pain become your biggest melody
+                Cry with me
+                Stay with me
+                Don’t just fade into memory
+                One last time, baby, baby cry with me
+
+                [Verse 2]
+                I miss your breathing
+                Like a song stuck in rewind
+                We danced in shadows
+                Now I can’t find mine
+                Run with me -
+                Through these empty streets
+                Drink with me -
+                'Til the night repeats
+
+                [Bridge]
+                Never let me go
+                Oh baby
+                You don’t even know
+
+                But baby, please
+                Never let me go
+                I will never let
+                You
+                Go
+
+                Cry with me
+                Drink with me
+                But never let me go
+
+                [Breakdown]
+                ahhh baby...
+                ahhh baby... cry... with... me... with... me...
+
+                [Verse 3]
+                I carved your name in these last lines,
+                songs you’ll never recognize but maybe,
+                just maybe, baby,
+                you’ll cry with me — one last time, and maybe even right now
+                through lyrics left unsaid,
+                through chords I’ve never played,
+                hold me, baby,
+                like shadows hold the night
+                i don’t wanna go..
+                don’t let me be just echo
+                cry with me,
+                in the static between our calls baby, please...
+                can you hear me now?
+                can you hear me, please?
+
+                [Final Chorus]
+                Cry for me
+                Scream with me
+                Dream with me
+
+                Be
+                With
+                Me
+
+                Fucking
+                Be
+                With
+                Me
+
+                Be
+                Me
+                Baby
+                Cry with me...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Waves on the Ocean</h3>
+            <span class="genre-tag main-style">Electronic / Pop</span>
+          </div>
+          <p class="music-description">
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/waves_on_the_ocean.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Electronic</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Synthwave</span>
+            <span class="genre-tag-small">lo-fi</span>
+            <span class="genre-tag-small">disco</span>
+            <span class="genre-tag-small">phonk beat</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-electronic2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-electronic2">
+              <div class="lyrics-text">
+                [Verse 1]
+                We’re dancing again, no care, no direction
+                Staring again in the coldest reflection
+                Your kiss heals the pain I don’t let them see
+                You’re all that I need — you’re the air that I breathe
+
+                [Chorus]
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We lit a spark, now nothing can stop us
+                Our love’s on fire — no way to drop us
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We burned too bright, no need for caution
+                Our love’s a flame, too wild to wash in
+
+                [Verse 2]
+                I’d run through the night, tear my shoes to the bone
+                They tried to save me, but I felt alone
+                Then you came around — the only one real
+                Only your fire could teach me to feel
+
+                [Chorus]
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We lit a spark, now nothing can stop us
+                Our love’s on fire — no way to drop us
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We burned too bright, no need for caution
+                Our love’s a flame, too wild to wash in
+
+                [Bridge]
+                We’re dancing again, through winter and silence
+                Staring like strangers, but hearts full of violence
+                Your touch is my light, when I’m lost in the night
+                You’re all that I need, when nothing feels right
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Give Me Back My Piano</h3>
+            <span class="genre-tag main-style">Pop / Classical</span>
+          </div>
+          <p class="music-description">
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/give_me_back_my_piano.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="performance-note">
+            <p>
+              <strong>Speech:</strong> We can hear speech talking beginning at 3:15 to 3:47 as a custom touch to the mood of the song,
+              demonstrating the singer's seriousness in her mourning and longing for piano.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Classical Blending:</strong> From 0:00 to 1:02, we hear a strong clarity of an
+              adaptation of the accompaniment found in Beethoven's Piano Sonata No. 14 (Moonlight Sonata),
+              with gradual intersection of violin, drums, guitars.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Electronic</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Beethoven Accompaniment</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-pop">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-pop">
+              <div class="lyrics-text">
+                [Intro]
+                Oh baby, cry for me
+                Ah baby, cry for me
+                Baby, baby, cry with me
+                One last time, baby cry with me
+
+                [Verse 1]
+                I feel so lonely,
+                Don’t even know the reason
+                Maybe ‘cause you’re gone
+                When I need you the most
+                City lights are blurry
+                Like tears I never showed
+                Your voice is static
+                In the headphones of my broken soul
+
+                [Pre-Chorus]
+                Oohh baby, cry for me
+                Ahhh baby, cry for me
+                If I fall, then fall with me
+                Don’t let them bury me
+
+                [Chorus]
+                Cry with me
+                One last time, cry with me
+                Don’t pretend it’s fine
+                Let the pain become your biggest melody
+                Cry with me
+                Stay with me
+                Don’t just fade into memory
+                One last time, baby, baby cry with me
+
+                [Verse 2]
+                I miss your breathing
+                Like a song stuck in rewind
+                We danced in shadows
+                Now I can’t find mine
+                Run with me -
+                Through these empty streets
+                Drink with me -
+                'Til the night repeats
+
+                [Bridge]
+                Never let me go
+                Oh baby
+                You don’t even know
+
+                But baby, please
+                Never let me go
+                I will never let
+                You
+                Go
+
+                Cry with me
+                Drink with me
+                But never let me go
+
+                [Breakdown]
+                ahhh baby...
+                ahhh baby... cry... with... me... with... me...
+
+                [Verse 3]
+                I carved your name in these last lines,
+                songs you’ll never recognize but maybe,
+                just maybe, baby,
+                you’ll cry with me — one last time, and maybe even right now
+                through lyrics left unsaid,
+                through chords I’ve never played,
+                hold me, baby,
+                like shadows hold the night
+                i don’t wanna go..
+                don’t let me be just echo
+                cry with me,
+                in the static between our calls baby, please...
+                can you hear me now?
+                can you hear me, please?
+
+                [Final Chorus]
+                Cry for me
+                Scream with me
+                Dream with me
+
+                Be
+                With
+                Me
+
+                Fucking
+                Be
+                With
+                Me
+
+                Be
+                Me
+                Baby
+                Cry with me...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classical Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Whispers of Time</h3>
+            <span class="genre-tag main-style">Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates a soft and romantic story show lore between a couple.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/whispers_of_time.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="performance-note">
+            <p>
+              <strong>Instruments:</strong> The piece begins with clear and dynamic piano melodies, with incrementing volumes of
+              harmonies from strings instruments, creating a rich orchestral texture.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Rhythm Phrasing:</strong> We can hear a build up of the first instrumental section from 0:00 to 0:59.
+              With a slight pause between 0:59 to 1:00, the piece then continues with a repeating section from 1:01 to 1:20,
+              which then prepares for the lyrics to commence at 1:21.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Romance</span>
+            <span class="genre-tag-small">Emotional</span>
+            <span class="genre-tag-small">Mournful</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-pop2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-pop2">
+              <div class="lyrics-text">
+                [Intro]
+                [Instrumental]
+
+                [Verse 1]
+                Crystal moments caught in light
+                Like dewdrops on a spider's thread
+                Too beautiful to hold for long
+                Yet precious beyond compare
+
+                In your eyes I saw forever
+                In your smile, my heart found home
+                Though the world kept turning faster
+                We carved our space in time
+
+                [Chorus]
+                Some memories burn like stars
+                Long after the light has gone
+                Some love endures the dark
+                When everything else is done
+
+                Like whispers carried on the wind
+                Like echoes of a song
+                The beauty of what once has been
+                In silence carries on
+
+                [Verse 2]
+                I gave you all I had to give
+                My future and my past
+                A sacrifice that felt like flight
+                A letting go that felt like gain
+
+                The path we walked has disappeared
+                Beneath the shifting sands
+                But in these hands I hold the warmth
+                Of moments that remain
+
+                [Bridge]
+                If I could capture just one day
+                And live within its bounds
+                I'd choose the one where you and I
+                Found truth in simpler sounds
+
+                But time flows on, relentless tide
+                It asks not what we need
+                So I release what cannot stay
+                And keep what never leaves
+
+                [Final Chorus]
+                Some memories burn like stars
+                Long after the light has gone
+                Some love endures the dark
+                When everything else is done
+
+                Like whispers carried on the wind
+                Like echoes of a song
+                The beauty of what once has been
+                Forever carries on
+
+                [Outro]
+                In silence... carries on
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Rap Example -->
         <div class="music-card fade-in">
           <div class="music-header">
             <h3 class="music-title">This is My Life</h3>
-            <span class="genre-tag main-style">Hip-Hop</span>
+            <span class="genre-tag main-style">Rap</span>
           </div>
           <p class="music-description">
             Urban rap composition with strong beats and motivational lyrics about perseverance and success.
@@ -418,7 +879,7 @@
             </button>
             <div class="lyrics-content" id="lyrics-rap">
               <div class="lyrics-text">
-                [verse]
+                [Verse]
                 Woke up in the morning, sun is shining bright
                 Chasing all my dreams, gotta get my mind right
                 City lights are fading, but my vision's clear
@@ -428,13 +889,13 @@
                 People passing by, they don't understand
                 Building up my future with my own two hands
 
-                [chorus]
+                [Chorus]
                 This is my life, and I'm aiming for the top
                 Never gonna quit, no, I'm never gonna stop
                 Through the highs and lows, I'mma keep it real
                 Living out my dreams with this mic and a deal
 
-                [verse]
+                [Verse]
                 Late nights grinding, writing down these rhymes
                 Clock is ticking fast, can't afford to waste time
                 Haters gonna hate, but I brush it off
@@ -444,19 +905,19 @@
                 Friends turned strangers, but it's all good
                 Focused on my path like I always knew I would
 
-                [chorus]
+                [Chorus]
                 This is my journey, and I'm running this race
                 Heart full of fire, you can see it in my face
                 Obstacles ahead, but I got no fear
                 Victory is close, yeah, it's almost here
 
-                [bridge]
+                [Bridge]
                 They said I couldn't do it, said I'd never rise
                 But now I'm soaring high, reaching for the skies
                 Lessons that I learned made me who I am
                 Standing tall now, I don't give a damn
 
-                [verse]
+                [Verse]
                 Echoes in the alley, music's getting loud
                 Feeling the adrenaline pumping through the crowd
                 Spotlights on me, it's my time to shine
@@ -466,17 +927,111 @@
                 Made me stronger, wiser, ready for what's next
                 Writing my own story, turning pages of the text
 
-                [chorus]
+                [Chorus]
                 This is my song, and I'm singing it proud
                 Voices united, hear us shout out loud
                 From the underground straight into the stars
                 Carving out my name, leaving all these scars
 
-                [outro]
+                [Outro]
                 Yeah, this is for the dreamers, the ones who never quit
                 Keep your head up high, and don't you ever submit
                 Life is what you make it, so make it something great
                 Step into your purpose, go and seize your fate
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Last Love</h3>
+            <span class="genre-tag main-style">Rap / Hip-Hop</span>
+          </div>
+          <p class="music-description">
+            Urban rap composition with strong beats and motivational lyrics about perseverance and success.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/last_love.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rap</span>
+            <span class="genre-tag-small">2000s</span>
+            <span class="genre-tag-small">Hip-Hop</span>
+            <span class="genre-tag-small">Boom Bap</span>
+            <span class="genre-tag-small">Detroit Rap</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rap2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rap2">
+              <div class="lyrics-text">
+                [Intro]
+                You’re crying again, smoke on your lips,
+                Waited for me, drunk, stumbling in at six.
+                Swore I'd love you till I die — what a lie,
+                I'm a rapper, babe, my words ain't worth a dime.
+
+                [Verse 1]
+                I’m a cheater, a liar, a toxic piece,
+                A gaslighter, abuser — yeah, that’s me.
+                Your mama hates me? Well, I don’t give a f***,
+                How many chances you gon’ hand me? That’s enough.
+
+                We ain't built for love, just for war and nights,
+                Ashes on the sheets, baby, kill the lights.
+                Throw my shit out the window, say goodbye,
+                This ain’t love, it’s just the last time we try.
+
+                [Chorus]
+                Last love, ashes in the bed
+                Take my things, throw ‘em out instead
+                Last love, tears I just ignore
+                You won’t believe in love anymore
+
+                Gave back gifts, blocked me on the ‘Gram
+                Same old script, yeah, I know the scam
+                Last love, now you're dead inside
+                And you’ll never trust another guy
+
+                facts.
+                don’t care.
+                next bitch.
+
+                [Verse 2]
+                You did that classic breakup thing,
+                Actin’ like that heals anything.
+                I’ll leave you scarred, girl, mark my word,
+                You just wanted a man like your father — absurd.
+
+                Tell your friends I'm trash, I know that line,
+                But ask ‘em why they all still text mine.
+                Girls love bad boys, that’s the rule,
+                But I ain't bad — I'm just cruel.
+
+                Tried to change, but I’m built this way,
+                Born a fuck-up, ain't no love to stay.
+                So... sorry.
+
+                [Chorus]
+                Last love, ashes in the bed
+                Take my things, throw ‘em out instead
+                Last love, tears I just ignore
+                You won’t believe in love anymore
+
+                Last love
+                You won’t believe in love anymore
+                Last love
+                You won’t believe in love anymore
+                Last love
+                Last love
+
+                [Outro]
+                last love
               </div>
             </div>
           </div>
@@ -518,8 +1073,8 @@
           </div>
           <div class="performance-note">
             <p>
-              <strong>Performance Note:</strong> The Pop version demonstrates exceptional breath control with
-              sustained high-pitch vocals throughout, featuring only one audible breath at 0:11 timestamp.
+              <strong>Vocal Sustenance:</strong> The Pop version demonstrates exceptional breath control with
+              sustained high-pitch vocals throughout, featuring only obvious audible breath changes at 0:11, 1:35 timestamps.
               This showcases the model's ability to generate different vocal techniques for the same composition.
             </p>
           </div>
@@ -534,13 +1089,13 @@
             </button>
             <div class="lyrics-content" id="lyrics-siren">
               <div class="lyrics-text">
-                [verse]
+                [Verse]
                 I'm finding it harder to get by
                 Finding it harder to try
                 Can't tell me why
                 Can't give me a reason
 
-                [chorus]
+                [Chorus]
                 Ooooooh
                 Why lie?
                 Ehhhhhhhh
@@ -548,7 +1103,7 @@
                 Ohhhhhhh
                 So hard...
 
-                [verse]
+                [Verse]
                 Can't get you out of here
                 Every day it's a fight
                 Trying to light my way back home
@@ -556,7 +1111,7 @@
                 ooooooooh
                 ohhhhhhhh
 
-                [chorus]
+                [Chorus]
                 You're a lighthouse
                 You're seeing me
                 You're lighting me
@@ -564,13 +1119,13 @@
                 I know the siren calling
                 I'm alone
 
-                [bridge]
+                [Bridge]
                 But I still try
                 Sailors sail by
                 I can't say goodbye
                 Without a sight to see
 
-                [chorus]
+                [Chorus]
                 Can't get you out of here
                 Every day it's another year
                 I hold back a tear
@@ -579,7 +1134,7 @@
                 I'm so alone, but your with me inside
                 ooooooooh
 
-                [outro]
+                [Outro]
                 ohhhhhhhh
               </div>
             </div>
@@ -592,7 +1147,7 @@
   <!-- Advanced Techniques Section -->
   <section class="techniques-section section-spacing bg-grey">
     <div class="container-custom">
-      <h2 class="section-title">Advanced Vocal Techniques</h2>
+      <h2 class="section-title">Advanced Vocals</h2>
       <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 2rem;">
         Showcasing sophisticated vocal performances that demonstrate years of professional training
       </p>

@@ -980,6 +980,86 @@ body {
     color: #1557b0 !important;
 }
 
+/* ========== PERFORMANCE NOTE 2 STYLES ========== */
+.performance-note-2 {
+    background: #e8f5e8 !important;
+    padding: 1rem !important;
+    border-radius: 8px !important;
+    margin: 1rem 0 !important;
+    border-left: 4px solid #34a853 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+}
+
+.performance-note-2:hover {
+    background: #d4edda !important;
+    border-left-width: 6px !important;
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(52, 168, 83, 0.2) !important;
+}
+
+.performance-note-2 p {
+    margin: 0 !important;
+    color: #137333 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-2:hover p {
+    color: #0d5025 !important;
+}
+
+.performance-note-2 strong {
+    color: #137333 !important;
+    font-weight: 600 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-2:hover strong {
+    color: #0d5025 !important;
+}
+
+/* ========== PERFORMANCE NOTE 3 STYLES ========== */
+.performance-note-3 {
+    background: #fef7e0 !important;
+    padding: 1rem !important;
+    border-radius: 8px !important;
+    margin: 1rem 0 !important;
+    border-left: 4px solid #fbbc04 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+}
+
+.performance-note-3:hover {
+    background: #fef0c7 !important;
+    border-left-width: 6px !important;
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(251, 188, 4, 0.2) !important;
+}
+
+.performance-note-3 p {
+    margin: 0 !important;
+    color: #b7700a !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-3:hover p {
+    color: #945208 !important;
+}
+
+.performance-note-3 strong {
+    color: #b7700a !important;
+    font-weight: 600 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-3:hover strong {
+    color: #945208 !important;
+}
+
 /* ========== RESEARCHERS SECTION ========== */
 .researchers-section {
     padding: 4rem 0;
