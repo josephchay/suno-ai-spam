@@ -1078,29 +1078,24 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-image:
-            radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.03) 2px, transparent 2px),
-            radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px);
-    background-size: 100px 100px, 150px 150px;
-    animation: float-background 30s ease-in-out infinite;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.02), rgba(118, 75, 162, 0.02));
     pointer-events: none;
 }
 
 .collaboration-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-    gap: 2.5rem;
-    margin-bottom: 4rem;
+    gap: 2rem;
+    margin-bottom: 3rem;
 }
 
 .collaboration-card {
-    background: linear-gradient(135deg, #ffffff, #f8f9ff);
-    border-radius: 20px;
-    padding: 2.5rem;
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid #e2e8f0;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    transform: translateY(0) scale(1);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     position: relative;
     overflow: hidden;
 }
@@ -1112,7 +1107,6 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 20px;
     background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -1123,92 +1117,105 @@ body {
     opacity: 1;
 }
 
-.collaboration-card > * {
-    position: relative;
-    z-index: 2;
-}
-
 .collaboration-card:hover {
-    transform: translateY(-15px) scale(1.02);
-    box-shadow: 0 25px 60px rgba(102, 126, 234, 0.15);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
     border-color: rgba(102, 126, 234, 0.3);
 }
 
 .collaboration-header {
-    text-align: center;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
     margin-bottom: 2rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
 }
 
-.collaboration-card:hover .collaboration-header {
-    transform: translateY(-5px);
-}
-
-.partner-logo {
+.institution-logo {
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    margin: 0 auto 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-}
-
-.yamaha-logo {
-    background: linear-gradient(135deg, #c41e3a, #e6002d);
-    box-shadow: 0 8px 25px rgba(196, 30, 58, 0.3);
-}
-
-.bentley-logo {
-    background: linear-gradient(135deg, #1a4480, #2563eb);
-    box-shadow: 0 8px 25px rgba(26, 68, 128, 0.3);
-}
-
-.collaboration-card:hover .partner-logo {
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
-}
-
-.collaboration-icon {
+    font-size: 2rem;
     color: white;
-    font-size: 2.5rem;
-    transition: all 0.3s ease;
-}
-
-.collaboration-card:hover .collaboration-icon {
-    transform: scale(1.2);
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-}
-
-.collaboration-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #2d3748;
-    margin-bottom: 0.5rem;
+    flex-shrink: 0;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.collaboration-card:hover .collaboration-title {
+.yamaha-logo {
+    background: linear-gradient(135deg, #d32f2f, #f44336);
+}
+
+.evaluation-logo {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.collaboration-card:hover .institution-logo {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.institution-info {
+    flex: 1;
+}
+
+.institution-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 0.5rem 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collaboration-card:hover .institution-name {
     color: #667eea;
 }
 
-.collaboration-role {
-    color: #667eea;
+.institution-location {
+    color: #718096;
+    margin: 0 0 1rem 0;
+    font-size: 0.95rem;
+}
+
+.partnership-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
     font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.partnership-badge.commercial {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    color: white;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.partnership-badge.evaluation {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.collaboration-card:hover .partnership-badge {
+    transform: scale(1.05);
 }
 
 .collaboration-content {
-    text-align: left;
+    position: relative;
+    z-index: 2;
 }
 
-.collaboration-content h4 {
-    color: #2d3748;
+.collaboration-role {
     font-size: 1.2rem;
     font-weight: 600;
+    color: #2d3748;
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -1216,261 +1223,737 @@ body {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.collaboration-card:hover .collaboration-content h4 {
+.collaboration-card:hover .collaboration-role {
     color: #667eea;
     transform: translateX(5px);
 }
 
-.collaboration-content h4 i {
+.collaboration-role i {
     color: #667eea;
-    transition: all 0.3s ease;
+    font-size: 1.1rem;
 }
 
-.collaboration-card:hover .collaboration-content h4 i {
-    transform: scale(1.1);
-}
-
-.collaboration-content p {
+.collaboration-description {
     color: #4a5568;
-    line-height: 1.7;
+    line-height: 1.6;
     margin-bottom: 1.5rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.collaboration-card:hover .collaboration-content p {
+.collaboration-card:hover .collaboration-description {
     color: #2d3748;
 }
 
-.evaluation-details,
-.collaboration-highlight,
-.research-contribution,
-.lay-evaluation {
-    background: rgba(102, 126, 234, 0.05);
-    padding: 1.5rem;
-    border-radius: 12px;
-    margin-bottom: 1.5rem;
-    border-left: 4px solid #667eea;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.collaboration-card:hover .evaluation-details,
-.collaboration-card:hover .collaboration-highlight,
-.collaboration-card:hover .research-contribution,
-.collaboration-card:hover .lay-evaluation {
-    background: rgba(102, 126, 234, 0.08);
-    transform: translateX(5px);
-    border-left-width: 6px;
-}
-
-.collaboration-highlight {
-    background: rgba(52, 168, 83, 0.05);
-    border-left-color: #34a853;
-}
-
-.collaboration-card:hover .collaboration-highlight {
-    background: rgba(52, 168, 83, 0.08);
-}
-
-.evaluation-metrics {
-    display: grid;
+.partnership-highlights {
+    display: flex;
+    flex-direction: column;
     gap: 0.8rem;
-    margin-top: 1rem;
 }
 
-.metric-item {
+.highlight-item {
     display: flex;
     align-items: center;
     gap: 0.8rem;
     padding: 0.8rem;
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(102, 126, 234, 0.05);
     border-radius: 8px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.metric-item:hover {
-    background: rgba(255, 255, 255, 0.9);
-    transform: translateX(3px);
+.highlight-item:hover {
+    background: rgba(102, 126, 234, 0.1);
+    transform: translateX(5px);
 }
 
-.metric-icon {
-    color: #667eea;
+.highlight-item i {
+    color: #4caf50;
     font-size: 1.1rem;
-    width: 20px;
-    text-align: center;
 }
 
-/* ========== EVALUATION SUMMARY ========== */
-.evaluation-summary {
-    background: linear-gradient(135deg, #f0f4ff, #e8f2ff);
-    border-radius: 20px;
-    padding: 3rem;
-    margin-bottom: 3rem;
-    border: 1px solid rgba(102, 126, 234, 0.2);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.evaluation-summary:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.1);
-}
-
-.summary-title {
-    text-align: center;
-    font-size: 2rem;
-    font-weight: 700;
+.highlight-item span {
+    font-weight: 500;
     color: #2d3748;
-    margin-bottom: 3rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.evaluation-summary:hover .summary-title {
-    color: #667eea;
-}
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-}
-
-.summary-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 16px;
-    text-align: center;
-    border: 1px solid #e2e8f0;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
-
-.summary-card:hover {
-    transform: translateY(-8px) scale(1.03);
-    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
-    border-color: rgba(102, 126, 234, 0.3);
-}
-
-.summary-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    margin: 0 auto 1.5rem;
+.evaluation-breakdown {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.professional-icon {
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
-    color: white;
-}
-
-.community-icon {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-}
-
-.commercial-icon {
-    background: linear-gradient(135deg, #34a853, #0f9d58);
-    color: white;
-}
-
-.summary-card:hover .summary-icon {
-    transform: scale(1.15) rotate(10deg);
-}
-
-.summary-icon i {
-    font-size: 1.8rem;
-}
-
-.summary-card h4 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #2d3748;
-    margin-bottom: 0.5rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.summary-card:hover h4 {
-    color: #667eea;
-}
-
-.summary-number {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #667eea;
-    margin-bottom: 1rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.summary-card:hover .summary-number {
-    transform: scale(1.1);
-    color: #5a67d8;
-}
-
-.summary-detail {
-    color: #718096;
-    line-height: 1.6;
-    margin: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.summary-card:hover .summary-detail {
-    color: #4a5568;
-}
-
-/* ========== GRANT ACKNOWLEDGMENT ========== */
-.grant-acknowledgment {
-    background: linear-gradient(135deg, #fff7ed, #fef3e2);
-    border-radius: 16px;
-    padding: 2rem;
-    border-left: 6px solid #f59e0b;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.grant-acknowledgment:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);
-    border-left-width: 8px;
-}
-
-.grant-content {
-    display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 1.5rem;
 }
 
-.grant-icon {
+.eval-institution {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eval-institution:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateY(-2px);
+}
+
+.eval-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.yamaha-color {
+    background: linear-gradient(135deg, #d32f2f, #f44336);
+}
+
+.bentley-color {
+    background: linear-gradient(135deg, #2196f3, #03a9f4);
+}
+
+.eval-details h5 {
+    margin: 0 0 0.3rem 0;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.eval-details p {
+    margin: 0 0 0.5rem 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.eval-focus {
+    font-size: 0.8rem;
+    color: #667eea;
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* ========== EVALUATION PROCESS ========== */
+.evaluation-process {
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin: 3rem 0;
+    border: 1px solid #e2e8f0;
+}
+
+.process-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 2rem;
+}
+
+.process-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item:hover {
+    transform: translateX(10px);
+}
+
+.timeline-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item:hover .timeline-icon {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.timeline-content h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 0.5rem 0;
+}
+
+.timeline-content p {
+    color: #4a5568;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ========== COMMERCIAL IMPACT ========== */
+.commercial-impact {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.impact-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.impact-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 0.5rem 0;
+}
+
+.impact-subtitle {
+    color: #718096;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e2e8f0;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.stat-number {
     font-size: 2.5rem;
-    color: #f59e0b;
-    transition: all 0.3s ease;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
 }
 
-.grant-acknowledgment:hover .grant-icon {
-    transform: scale(1.1) rotate(5deg);
+.stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.3rem;
 }
 
-.grant-text h4 {
-    color: #92400e;
+.stat-description {
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+/* ========== COLLABORATION HIGHLIGHT IN ABSTRACT ========== */
+.collaboration-highlight {
+    margin: 2rem 0;
+    padding: 0;
+}
+
+.partnership-banner {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: white;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.partnership-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    pointer-events: none;
+}
+
+.partnership-banner:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+}
+
+.partnership-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+}
+
+.partnership-banner:hover .partnership-icon {
+    transform: scale(1.1) rotate(10deg);
+    background: rgba(255,255,255,0.3);
+}
+
+.partnership-content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.partnership-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    color: white;
+}
+
+.partnership-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    color: rgba(255,255,255,0.95);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .collaboration-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .collaboration-card {
+        padding: 1.5rem;
+    }
+
+    .collaboration-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .partnership-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .process-timeline {
+        gap: 1.5rem;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .impact-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .collaboration-card {
+        padding: 1.2rem;
+    }
+
+    .evaluation-process,
+    .commercial-impact {
+        padding: 1.5rem;
+    }
+
+    .impact-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .partnership-banner {
+        padding: 1.2rem;
+    }
+
+    .partnership-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== EVALUATION BREAKDOWN SECTION ========== */
+.evaluation-breakdown-section {
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin: 3rem 0;
+    border: 1px solid #e2e8f0;
+}
+
+.breakdown-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 2.5rem;
+}
+
+.evaluation-institutions {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.eval-institution-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eval-institution-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.eval-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.eval-category-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.eval-category-icon.professional {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.eval-category-icon.lay {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+}
+
+.eval-category-info h4 {
     font-size: 1.3rem;
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #2d3748;
+    margin: 0 0 0.3rem 0;
 }
 
-.grant-acknowledgment:hover .grant-text h4 {
-    color: #78350f;
-}
-
-.grant-text p {
-    color: #a16207;
-    line-height: 1.7;
+.eval-subtitle {
+    color: #718096;
     margin: 0;
+    font-size: 0.95rem;
+}
+
+.institution-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.institution-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.grant-acknowledgment:hover .grant-text p {
-    color: #92400e;
+.institution-detail:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateX(5px);
+}
+
+.institution-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.institution-stats h5 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1.1rem;
+}
+
+.participant-count {
+    margin: 0 0 1rem 0;
+    color: #667eea;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.evaluation-focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.focus-tag {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ========== LAY EVALUATION STYLES ========== */
+.lay-eval-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.lay-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.lay-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lay-stat-item:hover {
+    background: rgba(76, 175, 80, 0.05);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.stat-info h6 {
+    margin: 0 0 0.2rem 0;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.9rem;
+}
+
+.stat-info p {
+    margin: 0;
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+.lay-focus-areas h6 {
+    margin: 0 0 0.8rem 0;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1rem;
+}
+
+.lay-focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lay-focus-tag {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ========== EVALUATION SUMMARY STYLES ========== */
+.evaluation-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.eval-tier {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eval-tier.professional {
+    background: rgba(102, 126, 234, 0.05);
+    border-left: 4px solid #667eea;
+}
+
+.eval-tier.lay {
+    background: rgba(76, 175, 80, 0.05);
+    border-left: 4px solid #4caf50;
+}
+
+.eval-tier:hover {
+    transform: translateX(5px);
+}
+
+.tier-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.eval-tier.professional .tier-icon {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.eval-tier.lay .tier-icon {
+    background: linear-gradient(135deg, #4caf50, #66bb6a);
+}
+
+.tier-info h5 {
+    margin: 0 0 0.3rem 0;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1.1rem;
+}
+
+.tier-count {
+    margin: 0 0 0.5rem 0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.eval-tier.professional .tier-count {
+    color: #667eea;
+}
+
+.eval-tier.lay .tier-count {
+    color: #4caf50;
+}
+
+.tier-focus {
+    margin: 0;
+    color: #718096;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ========== RESPONSIVE UPDATES ========== */
+@media (max-width: 768px) {
+    .evaluation-institutions {
+        gap: 1.5rem;
+    }
+
+    .eval-institution-card {
+        padding: 1.5rem;
+    }
+
+    .institution-breakdown {
+        gap: 1rem;
+    }
+
+    .lay-stats {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .eval-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .evaluation-breakdown-section {
+        padding: 1.5rem;
+    }
+
+    .eval-institution-card {
+        padding: 1.2rem;
+    }
+
+    .institution-detail {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+
+    .lay-stat-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
 }
 
 /* ========== RESPONSIVE DESIGN FOR COLLABORATION ========== */
