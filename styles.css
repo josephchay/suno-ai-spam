@@ -448,6 +448,81 @@ body {
     color: #5a67d8;
 }
 
+/* ========== COLLABORATION HIGHLIGHT IN ABSTRACT ========== */
+.collaboration-highlight {
+    margin: 2rem 0;
+    padding: 0;
+}
+
+.partnership-banner {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: white;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.partnership-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    pointer-events: none;
+}
+
+.partnership-banner:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+}
+
+.partnership-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+}
+
+.partnership-banner:hover .partnership-icon {
+    transform: scale(1.1) rotate(10deg);
+    background: rgba(255,255,255,0.3);
+}
+
+.partnership-content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.partnership-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    color: white;
+}
+
+.partnership-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    color: rgba(255,255,255,0.95);
+}
+
 /* ========== EXAMPLES SECTION ========== */
 .examples-section {
     padding: 4rem 0;
@@ -1069,6 +1144,7 @@ body {
 .collaboration-section {
     padding: 4rem 0;
     position: relative;
+    overflow: hidden;
 }
 
 .collaboration-section::before {
@@ -1078,141 +1154,237 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.02), rgba(118, 75, 162, 0.02));
+    background:
+            radial-gradient(circle at 15% 25%, rgba(102, 126, 234, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 85% 75%, rgba(118, 75, 162, 0.03) 0%, transparent 50%);
     pointer-events: none;
 }
 
-.collaboration-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
-}
-
-.collaboration-card {
-    background: white;
-    border-radius: 16px;
+/* ========== EVALUATION BANNER ========== */
+.evaluation-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px;
     padding: 2rem;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid #e2e8f0;
+    margin-bottom: 3rem;
+    color: white;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
     position: relative;
     overflow: hidden;
 }
 
-.collaboration-card::before {
+.evaluation-banner::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: float-glow 8s ease-in-out infinite;
 }
 
-.collaboration-card:hover::before {
-    opacity: 1;
+@keyframes float-glow {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-20px, -20px) rotate(180deg); }
 }
 
-.collaboration-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
-    border-color: rgba(102, 126, 234, 0.3);
-}
-
-.collaboration-header {
+.banner-content {
     display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+    align-items: center;
+    gap: 2rem;
     position: relative;
     z-index: 2;
+    flex-wrap: wrap;
 }
 
-.institution-logo {
+.banner-icon {
     width: 80px;
     height: 80px;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.banner-icon i {
     font-size: 2rem;
     color: white;
-    flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+.banner-text h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.banner-text p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.banner-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 80px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========== INSTITUTIONS CONTAINER ========== */
+.institutions-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.institution-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 1px solid #e2e8f0;
+}
+
+.institution-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+}
+
+/* Yamaha Specific Styling */
+.yamaha-card {
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+}
+
+.yamaha-card:hover {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f2ff 100%);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.yamaha-badge {
+    background: linear-gradient(135deg, #667eea, #764ba2);
 }
 
 .yamaha-logo {
-    background: linear-gradient(135deg, #d32f2f, #f44336);
+    background: linear-gradient(135deg, #667eea, #5a67d8);
 }
 
-.evaluation-logo {
-    background: linear-gradient(135deg, #667eea, #764ba2);
+/* Bentley Specific Styling */
+.bentley-card {
+    background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
 }
 
-.collaboration-card:hover .institution-logo {
+.bentley-card:hover {
+    background: linear-gradient(135deg, #e6fffa 0%, #d4edda 100%);
+    border-color: rgba(52, 168, 83, 0.3);
+}
+
+.bentley-badge {
+    background: linear-gradient(135deg, #34a853, #28a745);
+}
+
+.bentley-logo {
+    background: linear-gradient(135deg, #34a853, #20c997);
+}
+
+/* ========== CARD COMPONENTS ========== */
+.card-header {
+    padding: 2rem 2rem 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.institution-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.institution-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.institution-card:hover .institution-logo {
     transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
 }
 
-.institution-info {
-    flex: 1;
+.institution-logo i {
+    font-size: 1.5rem;
+}
+
+.card-body {
+    padding: 0 2rem 2rem 2rem;
 }
 
 .institution-name {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: #2d3748;
-    margin: 0 0 0.5rem 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 0.5rem;
 }
 
-.collaboration-card:hover .institution-name {
-    color: #667eea;
-}
-
-.institution-location {
+.institution-subtitle {
     color: #718096;
-    margin: 0 0 1rem 0;
-    font-size: 0.95rem;
-}
-
-.partnership-badge {
-    display: inline-block;
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 2rem;
+    font-size: 1rem;
 }
 
-.partnership-badge.commercial {
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
-    color: white;
-    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+/* ========== EVALUATION FOCUS ========== */
+.evaluation-focus {
+    margin-bottom: 2rem;
 }
 
-.partnership-badge.evaluation {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-}
-
-.collaboration-card:hover .partnership-badge {
-    transform: scale(1.05);
-}
-
-.collaboration-content {
-    position: relative;
-    z-index: 2;
-}
-
-.collaboration-role {
+.focus-title {
     font-size: 1.2rem;
     font-weight: 600;
     color: #2d3748;
@@ -1220,156 +1392,157 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.collaboration-card:hover .collaboration-role {
-    color: #667eea;
-    transform: translateX(5px);
+.focus-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 2px;
 }
 
-.collaboration-role i {
-    color: #667eea;
-    font-size: 1.1rem;
+.focus-grid {
+    display: grid;
+    gap: 1rem;
 }
 
-.collaboration-description {
-    color: #4a5568;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.collaboration-card:hover .collaboration-description {
-    color: #2d3748;
-}
-
-.partnership-highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-}
-
-.highlight-item {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.8rem;
-    background: rgba(102, 126, 234, 0.05);
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.highlight-item:hover {
-    background: rgba(102, 126, 234, 0.1);
-    transform: translateX(5px);
-}
-
-.highlight-item i {
-    color: #4caf50;
-    font-size: 1.1rem;
-}
-
-.highlight-item span {
-    font-weight: 500;
-    color: #2d3748;
-}
-
-.evaluation-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.eval-institution {
+.focus-item {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    background: rgba(248, 249, 250, 0.8);
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    border-left: 3px solid #667eea;
+    transition: all 0.3s ease;
 }
 
-.eval-institution:hover {
-    background: rgba(102, 126, 234, 0.05);
-    transform: translateY(-2px);
+.bentley-card .focus-item {
+    border-left-color: #34a853;
 }
 
-.eval-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.3rem;
+.focus-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.focus-item i {
+    color: #667eea;
+    font-size: 1.2rem;
+    margin-top: 0.1rem;
     flex-shrink: 0;
 }
 
-.yamaha-color {
-    background: linear-gradient(135deg, #d32f2f, #f44336);
+.bentley-card .focus-item i {
+    color: #34a853;
 }
 
-.bentley-color {
-    background: linear-gradient(135deg, #2196f3, #03a9f4);
+.focus-item span {
+    color: #4a5568;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
-.eval-details h5 {
-    margin: 0 0 0.3rem 0;
-    font-weight: 600;
-    color: #2d3748;
+/* ========== METHODOLOGY HIGHLIGHT ========== */
+.methodology-highlight {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    position: relative;
 }
 
-.eval-details p {
-    margin: 0 0 0.5rem 0;
-    color: #718096;
-    font-size: 0.9rem;
+.bentley-card .methodology-highlight {
+    background: linear-gradient(135deg, rgba(52, 168, 83, 0.1), rgba(40, 167, 69, 0.1));
+    border-color: rgba(52, 168, 83, 0.2);
 }
 
-.eval-focus {
-    font-size: 0.8rem;
+.methodology-highlight::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-size: 3rem;
     color: #667eea;
-    font-weight: 500;
+    opacity: 0.3;
+    font-family: serif;
+}
+
+.bentley-card .methodology-highlight::before {
+    color: #34a853;
+}
+
+.methodology-highlight p {
+    margin: 0;
+    color: #2d3748;
+    font-size: 0.95rem;
+    line-height: 1.6;
     font-style: italic;
 }
 
-/* ========== EVALUATION PROCESS ========== */
-.evaluation-process {
+/* ========== FRAMEWORK SECTION ========== */
+.framework-section {
     background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
-    padding: 2.5rem;
-    border-radius: 16px;
-    margin: 3rem 0;
+    border-radius: 20px;
+    padding: 3rem;
     border: 1px solid #e2e8f0;
+    position: relative;
 }
 
-.process-title {
+.framework-title {
     text-align: center;
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-weight: 700;
     color: #2d3748;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
+.framework-description {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.framework-description p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ========== PROCESS TIMELINE ========== */
 .process-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    position: relative;
+}
+
+.process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #667eea, #764ba2, #f093fb);
+    transform: translateX(-50%);
 }
 
 .timeline-item {
     display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
 }
 
-.timeline-item:hover {
-    transform: translateX(10px);
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
 }
 
-.timeline-icon {
+.timeline-item:nth-child(even) .timeline-content {
+    text-align: right;
+}
+
+.timeline-marker {
     width: 60px;
     height: 60px;
     background: linear-gradient(135deg, #667eea, #764ba2);
@@ -1378,641 +1551,309 @@ body {
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    position: relative;
+    z-index: 2;
+    margin: 0 2rem;
     flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.timeline-item:hover .timeline-icon {
-    transform: scale(1.1);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+.timeline-content {
+    flex: 1;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
 }
 
 .timeline-content h4 {
     font-size: 1.2rem;
     font-weight: 600;
     color: #2d3748;
-    margin: 0 0 0.5rem 0;
+    margin-bottom: 0.5rem;
 }
 
 .timeline-content p {
     color: #4a5568;
-    line-height: 1.6;
     margin: 0;
-}
-
-/* ========== COMMERCIAL IMPACT ========== */
-.commercial-impact {
-    background: white;
-    padding: 2.5rem;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    border: 1px solid #e2e8f0;
-}
-
-.impact-header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-}
-
-.impact-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #2d3748;
-    margin: 0 0 0.5rem 0;
-}
-
-.impact-subtitle {
-    color: #718096;
-    font-size: 1.1rem;
-    margin: 0;
-}
-
-.impact-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-}
-
-.stat-item {
-    text-align: center;
-    padding: 1.5rem;
-    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
-    border-radius: 12px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid #e2e8f0;
-}
-
-.stat-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
-    border-color: rgba(102, 126, 234, 0.3);
-}
-
-.stat-number {
-    font-size: 2.5rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.5rem;
-}
-
-.stat-label {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #2d3748;
-    margin-bottom: 0.3rem;
-}
-
-.stat-description {
-    font-size: 0.85rem;
-    color: #718096;
-}
-
-/* ========== COLLABORATION HIGHLIGHT IN ABSTRACT ========== */
-.collaboration-highlight {
-    margin: 2rem 0;
-    padding: 0;
-}
-
-.partnership-banner {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    border-radius: 16px;
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    color: white;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.partnership-banner::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-    pointer-events: none;
-}
-
-.partnership-banner:hover {
-    transform: translateY(-3px) scale(1.01);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
-}
-
-.partnership-icon {
-    width: 80px;
-    height: 80px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    z-index: 2;
-}
-
-.partnership-banner:hover .partnership-icon {
-    transform: scale(1.1) rotate(10deg);
-    background: rgba(255,255,255,0.3);
-}
-
-.partnership-content {
-    flex: 1;
-    position: relative;
-    z-index: 2;
-}
-
-.partnership-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0 0 1rem 0;
-    color: white;
-}
-
-.partnership-text {
-    font-size: 1rem;
-    line-height: 1.6;
-    margin: 0;
-    color: rgba(255,255,255,0.95);
+    line-height: 1.5;
 }
 
 /* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 768px) {
-    .collaboration-grid {
-        grid-template-columns: 1fr;
+    .banner-content {
+        flex-direction: column;
+        text-align: center;
         gap: 1.5rem;
     }
 
-    .collaboration-card {
-        padding: 1.5rem;
-    }
-
-    .collaboration-header {
-        flex-direction: column;
-        text-align: center;
+    .banner-stats {
+        justify-content: center;
         gap: 1rem;
     }
 
-    .partnership-banner {
+    .card-header {
         flex-direction: column;
+        gap: 1rem;
+        align-items: center;
         text-align: center;
-        padding: 1.5rem;
     }
 
-    .process-timeline {
-        gap: 1.5rem;
+    .process-timeline::before {
+        left: 30px;
     }
 
     .timeline-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
+        flex-direction: row !important;
+        padding-left: 80px;
     }
 
-    .impact-stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
+    .timeline-item .timeline-content {
+        text-align: left !important;
     }
 
-    .stat-number {
-        font-size: 2rem;
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        margin: 0;
+    }
+
+    .framework-section {
+        padding: 2rem;
     }
 }
 
 @media (max-width: 480px) {
-    .collaboration-card {
-        padding: 1.2rem;
-    }
-
-    .evaluation-process,
-    .commercial-impact {
+    .evaluation-banner {
         padding: 1.5rem;
     }
 
-    .impact-stats {
-        grid-template-columns: 1fr;
+    .card-body {
+        padding: 0 1.5rem 1.5rem 1.5rem;
     }
 
-    .partnership-banner {
-        padding: 1.2rem;
+    .framework-section {
+        padding: 1.5rem;
     }
 
-    .partnership-icon {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
+    .timeline-content {
+        padding: 1rem;
     }
 }
 
-/* ========== EVALUATION BREAKDOWN SECTION ========== */
-.evaluation-breakdown-section {
-    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
-    padding: 2.5rem;
-    border-radius: 16px;
-    margin: 3rem 0;
-    border: 1px solid #e2e8f0;
-}
-
-.breakdown-title {
-    text-align: center;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #2d3748;
-    margin-bottom: 2.5rem;
-}
-
-.evaluation-institutions {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.eval-institution-card {
-    background: white;
+/* ========== PARTICIPANT STATISTICS ========== */
+.participant-stats {
+    background: rgba(255, 255, 255, 0.8);
     border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    backdrop-filter: blur(10px);
 }
 
-.eval-institution-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.eval-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.eval-category-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.5rem;
-    flex-shrink: 0;
-}
-
-.eval-category-icon.professional {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-}
-
-.eval-category-icon.lay {
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
-}
-
-.eval-category-info h4 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #2d3748;
-    margin: 0 0 0.3rem 0;
-}
-
-.eval-subtitle {
-    color: #718096;
-    margin: 0;
-    font-size: 0.95rem;
-}
-
-.institution-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.institution-detail {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.2rem;
-    background: rgba(248, 249, 250, 0.8);
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.institution-detail:hover {
-    background: rgba(102, 126, 234, 0.05);
-    transform: translateX(5px);
-}
-
-.institution-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-}
-
-.institution-stats h5 {
-    margin: 0 0 0.5rem 0;
-    font-weight: 600;
-    color: #2d3748;
-    font-size: 1.1rem;
-}
-
-.participant-count {
-    margin: 0 0 1rem 0;
-    color: #667eea;
-    font-weight: 500;
-    font-size: 0.95rem;
-}
-
-.evaluation-focus {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.focus-tag {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    padding: 0.3rem 0.7rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-/* ========== LAY EVALUATION STYLES ========== */
-.lay-eval-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.lay-stats {
+.stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
+    margin-bottom: 1rem;
 }
 
-.lay-stat-item {
+.stat-box {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 1rem;
     padding: 1rem;
-    background: rgba(248, 249, 250, 0.8);
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
-.lay-stat-item:hover {
-    background: rgba(76, 175, 80, 0.05);
+.stat-box.professional {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.stat-box.lay {
+    background: linear-gradient(135deg, rgba(52, 168, 83, 0.1), rgba(40, 167, 69, 0.1));
+    border: 1px solid rgba(52, 168, 83, 0.2);
+}
+
+.bentley-card .stat-box.professional {
+    background: linear-gradient(135deg, rgba(52, 168, 83, 0.1), rgba(40, 167, 69, 0.1));
+    border: 1px solid rgba(52, 168, 83, 0.2);
+}
+
+.bentley-card .stat-box.lay {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.stat-box:hover {
     transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .stat-icon {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
     color: white;
-    font-size: 1rem;
     flex-shrink: 0;
 }
 
-.stat-info h6 {
-    margin: 0 0 0.2rem 0;
-    font-weight: 600;
-    color: #2d3748;
-    font-size: 0.9rem;
+.bentley-card .stat-icon {
+    background: linear-gradient(135deg, #34a853, #28a745);
 }
 
-.stat-info p {
-    margin: 0;
-    color: #718096;
-    font-size: 0.85rem;
-}
-
-.lay-focus-areas h6 {
-    margin: 0 0 0.8rem 0;
-    font-weight: 600;
-    color: #2d3748;
-    font-size: 1rem;
-}
-
-.lay-focus-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.lay-focus-tag {
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
-    color: white;
-    padding: 0.3rem 0.7rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-/* ========== EVALUATION SUMMARY STYLES ========== */
-.evaluation-summary {
+.stat-info {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
 }
 
-.eval-tier {
+.stat-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    line-height: 1;
+}
+
+.stat-type {
+    font-size: 0.85rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.evaluation-date {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.eval-tier.professional {
+    gap: 0.5rem;
+    color: #667eea;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem;
     background: rgba(102, 126, 234, 0.05);
-    border-left: 4px solid #667eea;
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
 }
 
-.eval-tier.lay {
-    background: rgba(76, 175, 80, 0.05);
-    border-left: 4px solid #4caf50;
+.bentley-card .evaluation-date {
+    color: #34a853;
+    background: rgba(52, 168, 83, 0.05);
+    border-left-color: #34a853;
 }
 
-.eval-tier:hover {
-    transform: translateX(5px);
+/* ========== EVALUATION SUMMARY ========== */
+.evaluation-summary {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(102, 126, 234, 0.1);
 }
 
-.tier-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.2rem;
-    flex-shrink: 0;
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
 }
 
-.eval-tier.professional .tier-icon {
-    background: linear-gradient(135deg, #667eea, #764ba2);
+.summary-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
 }
 
-.eval-tier.lay .tier-icon {
-    background: linear-gradient(135deg, #4caf50, #66bb6a);
+.summary-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
 }
 
-.tier-info h5 {
-    margin: 0 0 0.3rem 0;
+.summary-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #667eea;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.summary-label {
+    font-size: 1.1rem;
     font-weight: 600;
     color: #2d3748;
-    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
 }
 
-.tier-count {
-    margin: 0 0 0.5rem 0;
-    font-weight: 500;
+.summary-detail {
     font-size: 0.9rem;
+    color: #4a5568;
+    line-height: 1.4;
 }
 
-.eval-tier.professional .tier-count {
+/* ========== TIMELINE ENHANCEMENTS ========== */
+.timeline-date {
+    font-size: 0.8rem;
     color: #667eea;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+    display: inline-block;
 }
 
-.eval-tier.lay .tier-count {
-    color: #4caf50;
-}
-
-.tier-focus {
-    margin: 0;
-    color: #718096;
-    font-size: 0.85rem;
-    font-style: italic;
-}
-
-/* ========== RESPONSIVE UPDATES ========== */
+/* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 768px) {
-    .evaluation-institutions {
-        gap: 1.5rem;
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
     }
 
-    .eval-institution-card {
-        padding: 1.5rem;
-    }
-
-    .institution-breakdown {
+    .summary-stats {
+        grid-template-columns: 1fr;
         gap: 1rem;
     }
 
-    .lay-stats {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
+    .stat-box {
+        padding: 0.8rem;
     }
 
-    .eval-header {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.8rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .evaluation-breakdown-section {
-        padding: 1.5rem;
+    .stat-count {
+        font-size: 1.3rem;
     }
 
-    .eval-institution-card {
-        padding: 1.2rem;
-    }
-
-    .institution-detail {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.8rem;
-    }
-
-    .lay-stat-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.5rem;
-    }
-}
-
-/* ========== RESPONSIVE DESIGN FOR COLLABORATION ========== */
-@media (max-width: 768px) {
-    .collaboration-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .collaboration-card {
-        padding: 2rem;
-    }
-
-    .collaboration-card:hover {
-        transform: translateY(-8px) scale(1.02);
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .grant-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    .evaluation-summary {
-        padding: 2rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .collaboration-card {
-        padding: 1.5rem;
-    }
-
-    .collaboration-card:hover {
-        transform: translateY(-5px) scale(1.01);
-    }
-
-    .summary-card {
-        padding: 1.5rem;
-    }
-
-    .grant-acknowledgment {
-        padding: 1.5rem;
-    }
-
-    .partner-logo {
-        width: 60px;
-        height: 60px;
-    }
-
-    .collaboration-icon {
+    .summary-number {
         font-size: 2rem;
     }
 }
+
+@media (max-width: 480px) {
+    .participant-stats {
+        padding: 1rem;
+    }
+
+    .evaluation-summary {
+        padding: 1.5rem;
+    }
+
+    .summary-item {
+        padding: 1rem;
+    }
+}
+
 
 /* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 768px) {
