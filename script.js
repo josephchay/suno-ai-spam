@@ -1,5 +1,74 @@
 // Lyrics toggle functionality
 document.addEventListener('DOMContentLoaded', function() {
+    const collaborationHighlight = document.querySelector('.collaboration-highlight');
+
+    if (collaborationHighlight) {
+        // Add snow container
+        const partnershipBanner = collaborationHighlight.querySelector('.partnership-banner');
+        if (partnershipBanner && !partnershipBanner.querySelector('.snow-container')) {
+            const snowContainer = document.createElement('div');
+            snowContainer.className = 'snow-container';
+
+            // Create 20 snow particles
+            for (let i = 1; i <= 20; i++) {
+                const snowParticle = document.createElement('div');
+                snowParticle.className = 'snow-particle';
+                snowContainer.appendChild(snowParticle);
+            }
+
+            partnershipBanner.appendChild(snowContainer);
+        }
+
+        // Enhanced mouse tracking for subtle 3D effect (no tilting)
+        collaborationHighlight.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Very subtle movement without rotation
+            const moveX = (x - centerX) / 50;
+            const moveY = (y - centerY) / 50;
+
+            const banner = this.querySelector('.partnership-banner');
+            if (banner) {
+                banner.style.transform = `
+                    translateY(-5px) 
+                    translateX(${moveX}px)
+                    translateZ(${moveY}px)
+                    perspective(1000px)
+                `;
+            }
+        });
+
+        // Reset transform on mouse leave
+        collaborationHighlight.addEventListener('mouseleave', function() {
+            const banner = this.querySelector('.partnership-banner');
+            if (banner) {
+                banner.style.transform = '';
+            }
+        });
+
+        // Add click animation
+        collaborationHighlight.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+
+        // Add focus support for accessibility
+        collaborationHighlight.addEventListener('focus', function() {
+            this.style.outline = '3px solid rgba(102, 126, 234, 0.5)';
+            this.style.outlineOffset = '4px';
+        });
+
+        collaborationHighlight.addEventListener('blur', function() {
+            this.style.outline = 'none';
+        });
+    }
+
     const toggleButtons = document.querySelectorAll('.lyrics-toggle');
 
     toggleButtons.forEach(button => {

@@ -448,10 +448,19 @@ body {
     color: #5a67d8;
 }
 
-/* ========== COLLABORATION HIGHLIGHT IN ABSTRACT ========== */
+/* ========== ENHANCED COLLABORATION HIGHLIGHT (UPDATED) ========== */
+/* ========== ENHANCED COLLABORATION HIGHLIGHT (UPDATED) ========== */
 .collaboration-highlight {
     margin: 2rem 0;
     padding: 0;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.collaboration-highlight:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 20px 40px rgba(102, 126, 234, 0.25));
 }
 
 .partnership-banner {
@@ -465,6 +474,8 @@ body {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
+    border: 2px solid transparent;
+    background-clip: padding-box;
 }
 
 .partnership-banner::before {
@@ -476,11 +487,114 @@ body {
     bottom: 0;
     background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
     pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
 }
 
-.partnership-banner:hover {
-    transform: translateY(-3px) scale(1.01);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+.partnership-banner::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #667eea, #764ba2);
+    background-size: 300% 300%;
+    border-radius: 18px;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: gradient-rotate 3s ease-in-out infinite;
+}
+
+@keyframes gradient-rotate {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+}
+
+.collaboration-highlight:hover .partnership-banner {
+    transform: translateY(-5px);
+    box-shadow:
+            0 25px 50px rgba(102, 126, 234, 0.4),
+            0 0 30px rgba(102, 126, 234, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.collaboration-highlight:hover .partnership-banner::before {
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+    opacity: 1;
+}
+
+.collaboration-highlight:hover .partnership-banner::after {
+    opacity: 1;
+}
+
+/* Snow effect container */
+.partnership-banner .snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collaboration-highlight:hover .partnership-banner .snow-container {
+    opacity: 1;
+}
+
+/* Snow particles */
+.snow-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+.snow-particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-duration: 3s; animation-delay: 0s; }
+.snow-particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-duration: 4s; animation-delay: 0.5s; }
+.snow-particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-duration: 3.5s; animation-delay: 1s; }
+.snow-particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-duration: 4.5s; animation-delay: 0.2s; }
+.snow-particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-duration: 3.8s; animation-delay: 0.8s; }
+.snow-particle:nth-child(6) { width: 6px; height: 6px; left: 60%; animation-duration: 4.2s; animation-delay: 0.3s; }
+.snow-particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-duration: 3.2s; animation-delay: 1.2s; }
+.snow-particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-duration: 4.8s; animation-delay: 0.7s; }
+.snow-particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 3.6s; animation-delay: 0.1s; }
+.snow-particle:nth-child(10) { width: 6px; height: 6px; left: 15%; animation-duration: 4.1s; animation-delay: 1.5s; }
+.snow-particle:nth-child(11) { width: 3px; height: 3px; left: 25%; animation-duration: 3.3s; animation-delay: 0.9s; }
+.snow-particle:nth-child(12) { width: 5px; height: 5px; left: 35%; animation-duration: 4.6s; animation-delay: 0.4s; }
+.snow-particle:nth-child(13) { width: 4px; height: 4px; left: 45%; animation-duration: 3.9s; animation-delay: 1.1s; }
+.snow-particle:nth-child(14) { width: 6px; height: 6px; left: 55%; animation-duration: 4.3s; animation-delay: 0.6s; }
+.snow-particle:nth-child(15) { width: 3px; height: 3px; left: 65%; animation-duration: 3.4s; animation-delay: 1.3s; }
+.snow-particle:nth-child(16) { width: 5px; height: 5px; left: 75%; animation-duration: 4.7s; animation-delay: 0.8s; }
+.snow-particle:nth-child(17) { width: 4px; height: 4px; left: 85%; animation-duration: 3.7s; animation-delay: 0.2s; }
+.snow-particle:nth-child(18) { width: 6px; height: 6px; left: 95%; animation-duration: 4.4s; animation-delay: 1.4s; }
+.snow-particle:nth-child(19) { width: 3px; height: 3px; left: 5%; animation-duration: 3.1s; animation-delay: 0.5s; }
+.snow-particle:nth-child(20) { width: 5px; height: 5px; left: 12%; animation-duration: 4.9s; animation-delay: 1.6s; }
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-100px) translateX(0px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px) translateX(20px);
+        opacity: 0;
+    }
 }
 
 .partnership-icon {
@@ -493,20 +607,68 @@ body {
     justify-content: center;
     font-size: 2rem;
     flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     z-index: 2;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-.partnership-banner:hover .partnership-icon {
-    transform: scale(1.1) rotate(10deg);
+.partnership-icon::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: linear-gradient(45deg, #667eea, #764ba2, transparent, transparent);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: icon-glow 2s ease-in-out infinite;
+}
+
+@keyframes icon-glow {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.collaboration-highlight:hover .partnership-icon {
+    transform: scale(1.15);
     background: rgba(255,255,255,0.3);
+    box-shadow:
+            0 0 20px rgba(255, 255, 255, 0.5),
+            0 0 40px rgba(102, 126, 234, 0.3),
+            inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.collaboration-highlight:hover .partnership-icon::before {
+    opacity: 1;
+}
+
+/* EMOJI SLANT EFFECT - 45 degree rotation on hover */
+.partnership-icon i {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.collaboration-highlight:hover .partnership-icon i {
+    transform: scale(1.1) rotate(20deg);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
 .partnership-content {
     flex: 1;
     position: relative;
     z-index: 2;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collaboration-highlight:hover .partnership-content {
+    transform: translateX(10px);
 }
 
 .partnership-title {
@@ -514,6 +676,34 @@ body {
     font-weight: 700;
     margin: 0 0 1rem 0;
     color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.partnership-title::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 1px;
+}
+
+.collaboration-highlight:hover .partnership-title {
+    transform: translateY(-3px);
+    text-shadow:
+            0 4px 8px rgba(0, 0, 0, 0.4),
+            0 0 15px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.collaboration-highlight:hover .partnership-title::after {
+    width: 100%;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.6);
 }
 
 .partnership-text {
@@ -521,6 +711,105 @@ body {
     line-height: 1.6;
     margin: 0;
     color: rgba(255,255,255,0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.collaboration-highlight:hover .partnership-text {
+    color: rgba(255,255,255,1);
+    transform: translateY(-2px);
+    text-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.3),
+            0 0 8px rgba(255, 255, 255, 0.2);
+    line-height: 1.7;
+}
+
+/* Pulsing glow effect for the entire component */
+.collaboration-highlight::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent 70%);
+    border-radius: 26px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+    animation: pulse-glow-bg 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-bg {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.3;
+        transform: scale(1.02);
+    }
+}
+
+.collaboration-highlight:hover::before {
+    opacity: 0.5;
+    animation: pulse-glow-bg-active 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-bg-active {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1.02);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+/* Mobile responsiveness for enhanced effects */
+@media (max-width: 768px) {
+    .collaboration-highlight:hover {
+        transform: scale(1.01);
+    }
+
+    .collaboration-highlight:hover .partnership-banner {
+        transform: translateY(-3px);
+    }
+
+    .collaboration-highlight:hover .partnership-icon {
+        transform: scale(1.1);
+    }
+
+    .collaboration-highlight:hover .partnership-icon i {
+        transform: scale(1.05) rotate(30deg); /* Reduced rotation for mobile */
+    }
+
+    .collaboration-highlight:hover .partnership-content {
+        transform: translateX(5px);
+    }
+}
+
+@media (max-width: 480px) {
+    .collaboration-highlight:hover {
+        transform: scale(1.005);
+    }
+
+    .collaboration-highlight:hover .partnership-banner {
+        transform: translateY(-2px);
+    }
+
+    .collaboration-highlight:hover .partnership-icon {
+        transform: scale(1.05);
+    }
+
+    .collaboration-highlight:hover .partnership-icon i {
+        transform: scale(1.02) rotate(20deg); /* Further reduced rotation for small screens */
+    }
+
+    .collaboration-highlight:hover .partnership-content {
+        transform: translateX(3px);
+    }
 }
 
 /* ========== EXAMPLES SECTION ========== */
