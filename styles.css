@@ -448,8 +448,7 @@ body {
     color: #5a67d8;
 }
 
-/* ========== ENHANCED COLLABORATION HIGHLIGHT (UPDATED) ========== */
-/* ========== ENHANCED COLLABORATION HIGHLIGHT (UPDATED) ========== */
+/* ========== ENHANCED COLLABORATION HIGHLIGHT (COMPLETE) ========== */
 .collaboration-highlight {
     margin: 2rem 0;
     padding: 0;
@@ -491,6 +490,7 @@ body {
     opacity: 1;
 }
 
+/* Animated gradient border effect */
 .partnership-banner::after {
     content: '';
     position: absolute;
@@ -520,6 +520,7 @@ body {
             0 25px 50px rgba(102, 126, 234, 0.4),
             0 0 30px rgba(102, 126, 234, 0.3),
             inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    /* Keep the same gradient - no color change */
     background: linear-gradient(135deg, #667eea, #764ba2);
 }
 
@@ -684,13 +685,14 @@ body {
 .partnership-title::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -8px; /* Moved closer to text */
     left: 0;
     width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    height: 4px; /* Made thicker */
+    background: linear-gradient(90deg, #ff6b9d, #f093fb, #ffffff); /* Brighter colors */
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border-radius: 1px;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(255, 107, 157, 0.5); /* Added glow effect */
 }
 
 .collaboration-highlight:hover .partnership-title {
@@ -703,7 +705,11 @@ body {
 
 .collaboration-highlight:hover .partnership-title::after {
     width: 100%;
-    box-shadow: 0 0 10px rgba(102, 126, 234, 0.6);
+    box-shadow:
+            0 0 15px rgba(255, 107, 157, 0.8), /* Stronger glow */
+            0 0 25px rgba(240, 147, 251, 0.6),
+            0 2px 8px rgba(255, 255, 255, 0.4); /* Added white glow */
+    height: 5px; /* Even thicker on hover */
 }
 
 .partnership-text {
