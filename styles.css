@@ -836,7 +836,7 @@ body {
     padding: 1rem;
     margin: 2rem 0;
     /*text-align: center;*/
-    font-size: 0.9rem;
+    font-size: 1rem;
     /*color: #856404;*/
     font-style: italic;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

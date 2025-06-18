@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
 <!-- Hero Header -->
@@ -30,7 +32,7 @@
           We introduce Soundsation, a novel diffusion-based framework that addresses fundamental challenges in full-length music and song generation,
           particularly the complex task of lyrics-to-song synthesis.
           Unlike existing approaches that struggle with maintaining rhythmic coherence and structural organization over extended durations,
-          Soundsation generates complete stereo musical compositions up to 5 minutes and 10 seconds (with a maximum observed length of 5 minutes and 59 seconds) -
+          Soundsation generates complete stereo musical compositions up to 5 minutes and 10 seconds (with a maximum observed length of 6 minutes 45 seconds) -
           compared to the average duration of all songs at 3 minutes 30 seconds -
           depending on the length of the lyrics, at a 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
         </p>
@@ -115,7 +117,104 @@
     <div class="container-custom">
       <h2 class="section-title">Text-to-Music Generation</h2>
 
+      <div class="lyrics-disclaimer">
+        <i class="fas fa-info-circle"></i>
+        <strong>Disclaimer:</strong> All music displayed, performed, and sung below are strictly
+        generated for <strong>demonstration and research purposes ONLY</strong>.
+        They are created to showcase Soundsation's capability in Text-to-Music (TTM) synthesis.
+      </div>
+
       <div class="music-showcase">
+        <!-- Rock Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Nightstreets</h3>
+            <span class="genre-tag main-style">Rock / Electronic</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length rock music with various play styles of multiple electronic instruments with muffled texturing and chopping effects.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/nightstreets.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Rock Fidelity:</strong> This piece features loud, overdriven electric guitars,
+              with strong backbeats, and tight rhythms with a mixture of syncopated melodies
+              accompanied by unsyncopated bass from percussion.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Chopping:</strong> We can hear rave-like synchronized speed up chopping effects from 0:41 to 0:53
+              to produce the "build up" effect for a strong drop for the melody at 0:54. This is later heard again from 2:31 to 2:42.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Muffled Texturing:</strong> The piece introduces utilizes muffled audio effects to evoke emotional tension and narrative flow. -
+              featuring low-pass filtering and reduced high-frequency presence on instruments, repeating its harmony later with the actual volume,
+              as heard from 0:28 to 0:40 (compared to its counterpart from 0:41 to 0:53),
+              from 1:50 to 2:03 with crescendo (compared to its counterpart from 2:03 to 2:17).
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Breakbeat</span>
+            <span class="genre-tag-small">Electronica</span>
+            <span class="genre-tag-small">Distortion</span>
+            <span class="genre-tag-small">Panned Chops</span>
+            <span class="genre-tag-small">Rave</span>
+            <span class="genre-tag-small">Disco</span>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Flash Learns to Run</h3>
+            <span class="genre-tag main-style">Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating rock music that evokes imagery and storytelling of the first run of DC Comics character "The Flash".
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/flash.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Lightning Streaks:</strong> At key moments throughout the track, notably at 0:07, before the music starts (Flash starts running) at 0:11,
+              sharp, high-gain electric guitar stabs cut through the mix with sudden intensity. As Flash runs,
+              we hear clean strokes from 3:22 to 3:24, 3:29 to 3:31, 3:35 to 3:36, 3:37 to 3:43 (build up), 3:45 to  of guitar strums of similar effect with more intensified screeching with graduality blending into the melody.
+              These sonic bursts mimic the image of lightning cracking from the speed trail of Flash.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Story Telling:</strong>
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Lightning</span>
+            <span class="genre-tag-small">Flash</span>
+            <span class="genre-tag-small">Leak</span>
+            <span class="genre-tag-small">Drumming</span>
+            <span class="genre-tag-small">Laps</span>
+          </div>
+        </div>
+
         <!-- Classical Example -->
         <div class="music-card fade-in">
           <div class="music-header">
@@ -133,11 +232,18 @@
             <i class="fas fa-music"></i>
             Notable Performance Analysis
           </div>
-          <div class="performance-note border-curve">
+          <div class="performance-note">
             <p>
-              <strong>Waltz Rhythm:</strong> The piano accompaniment features a distinctive "bass–chord–chord" waltz pattern in 3/4 time,
+              <strong>Waltz Rhythm:</strong> The bass component of the piano features a distinctive "bass–chord–chord" waltz pattern in 3/4 time,
               with a strong downbeat followed by lighter harmonic pulses, creating a flowing,
               dance-like rhythm typical of Chopin's elegant style.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Instrument Sandwiching:</strong> In between the piano melody, and the bass, we can hear the violin
+              and trumpet playing accompaniment, filling up the void, while adding warmth and color
+              without clouding the musicality.
             </p>
           </div>
           <div class="genre-tags-section">
@@ -239,7 +345,7 @@
             <span class="genre-tag main-style">Country / Relaxing</span>
           </div>
           <p class="music-description">
-            Demonstrates capability of generating full-length instrumental and soothing folk music with a guitar-lead composition.
+            Demonstrates capability of generating full-length instrumental and soothing folk music on nature with a guitar-lead composition.
           </p>
           <audio controls class="audio-player">
             <source src="music/silent_valleys.mp3" type="audio/mpeg">
@@ -277,7 +383,7 @@
             <p>
               <strong>Marketing BGM:</strong> This composition evokes a modern, uplifting marketing vibe atmosphere, suitable and tailored
               for industries like housing and real estate showcases, emphasized through woodwind instruments 0:30 to 1:01 (melody),
-              from 1:47 to 2:02 (melody), from 2:18 to 2:33 (melody), from 2:49 to 3:18 (harmony), from 3:20 to 3:34 (melody).
+              from 1:47 to 2:02 (melody), from 2:18 to 2:33 (melody), from 2:49 to 3:18 (harmony), and from 3:20 to 3:34 (melody).
             </p>
           </div>
           <div class="genre-tags-section">
@@ -287,53 +393,6 @@
             <span class="genre-tag-small">Groove</span>
             <span class="genre-tag-small">Positive Instrumentals</span>
             <span class="genre-tag-small">High Energy</span>
-          </div>
-        </div>
-
-        <div class="music-card fade-in">
-          <div class="music-header">
-            <h3 class="music-title">Nightstreets</h3>
-            <span class="genre-tag main-style">Rock / Electronic</span>
-          </div>
-          <p class="music-description">
-            Demonstrates capability of generating full-length rock music with various play styles of multiple electronic instruments with muffled texturing and chopping effects.
-          </p>
-          <audio controls class="audio-player">
-            <source src="music/nightstreets.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-          <div class="notable-performance-header">
-            <i class="fas fa-music"></i>
-            Notable Performance Analysis
-          </div>
-          <div class="performance-note">
-            <p>
-              <strong>Rock Fidelity:</strong> This piece features loud, overdriven electric guitars,
-              with strong backbeats, and tight rhythms with a mixture of syncopated melodies and unsyncopated bass from percussion.
-            </p>
-          </div>
-          <div class="performance-note-2">
-            <p>
-              <strong>Chopping:</strong> We can hear rave-like synchronized speed up chopping effects from 0:41 to 0:53
-              to produce the "build up" effect for a strong drop for the melody at 0:54. This is later heard again from 2:31 to 2:42.
-            </p>
-          </div>
-          <div class="performance-note-3 border-curve">
-            <p>
-              <strong>Muffled Texturing:</strong> The piece introduces utilizes muffled audio effects to evoke emotional tension and narrative flow. -
-              featuring low-pass filtering and reduced high-frequency presence on instruments, repeating its harmony later with the actual volume,
-              as heard from 0:28 to 0:40 (compared to its counterpart from 0:41 to 0:53), from 1:50 to 2:03 with crescendo (compared to its counterpart from 2:03 to 2:17).
-            </p>
-          </div>
-          <div class="genre-tags-section">
-            <span class="genre-label">Style Tagging:</span>
-            <span class="genre-tag-small">Rock</span>
-            <span class="genre-tag-small">Breakbeat</span>
-            <span class="genre-tag-small">Electronica</span>
-            <span class="genre-tag-small">Distortion</span>
-            <span class="genre-tag-small">Panned Chops</span>
-            <span class="genre-tag-small">Rave</span>
-            <span class="genre-tag-small">Disco</span>
           </div>
         </div>
       </div>
@@ -347,11 +406,217 @@
 
       <div class="lyrics-disclaimer">
         <i class="fas fa-info-circle"></i>
-        <strong>Disclaimer:</strong> All lyrics displayed below are generated for <strong>demonstration and research purposes only</strong>.
-        They are created to showcase the AI model's capability in Lyrics-to-Song (L2S) synthesis.
+        <strong>Disclaimer:</strong> All music and lyrics displayed and played below are strictly
+        generated for <strong>demonstration and research purposes ONLY</strong>.
+        They are created to showcase Soundsation's capability in Lyrics-to-Song (L2S) synthesis.
       </div>
 
       <div class="music-showcase">
+        <!-- Rock Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Professor Dr. Tan Chye Cheah</h3>
+            <span class="genre-tag main-style">Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating rock music for a personal tribute to Professor Dr. Tan Chye Cheah,
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/tan_chye_cheah.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+<!--          <div class="notable-performance-header">-->
+<!--            <i class="fas fa-music"></i>-->
+<!--            Notable Performance Analysis-->
+<!--          </div>-->
+<!--          <div class="performance-note">-->
+<!--            <p>-->
+<!--              <strong>Theatrical Intro Flair:</strong> The track begins with a sultry,-->
+<!--              roleplayed voiceover from 0:04 - 0:16,-->
+<!--              echoing the provocative pre-race hype often heard in motorsport scenes.-->
+<!--              This spoken segment sets a bold, adrenaline-fueled tone before the music launches.-->
+<!--            </p>-->
+<!--          </div>-->
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Gritty Electronic</span>
+            <span class="genre-tag-small">Revving</span>
+            <span class="genre-tag-small">Slurs</span>
+            <span class="genre-tag-small">Theatrical</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rock3">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rock3">
+              <div class="lyrics-text">
+                [Verse 1]
+                In lecture halls where wisdom flows like streams,
+                You built the bridge between reality and dreams,
+                Professor Dr. Tan Chye Cheah,
+                You lit the path when I had lost my way.
+
+                [Chorus]
+                Professor Dr. Tan Chye Cheah,
+                Your teachings echo in everything I say,
+                From first hello to final goodbye,
+                You gave me wings to learn and fly.
+
+                [Verse 2]
+                When research felt like climbing mountains high,
+                You taught me how to reach beyond the sky,
+                Professor Dr. Tan Chye Cheah,
+                Your patience turned my struggles into might.
+
+                [Chorus]
+                Professor Dr. Tan Chye Cheah,
+                Your teachings echo in everything I say,
+                From first hello to final goodbye,
+                You gave me wings to learn and fly.
+
+                [Bridge]
+                Years from now when I'm standing tall,
+                I'll remember who believed through it all,
+                Professor Dr. Tan Chye Cheah,
+                The mentor who never let me fall.
+
+                [Final Chorus]
+                Professor Dr. Tan Chye Cheah,
+                Your legacy lives on each passing day,
+                A teacher, mentor, friend so true,
+                Professor, this one's all for you.
+
+                [Outro]
+                In the symphony of learning that you composed,
+                Professor Dr. Tan Chye Cheah,
+                Your name forever in my heart enclosed,
+                Professor Dr. Tan Chye Cheah...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Formula 1</h3>
+            <span class="genre-tag main-style">Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating rock music with a blend of gritty forceful tunes with certain
+            performance in revving sounds, alongside strong baselines and aggressive vocals.
+          </p>
+          <audio controls class="audio-player">
+            <source src="music/break_my_record.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+              <i class="fas fa-music"></i>
+              Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Theatrical Intro Flair:</strong> The track begins with a sultry,
+              roleplayed voiceover from 0:04 - 0:16,
+              echoing the provocative pre-race hype often heard in motorsport scenes.
+              This spoken segment sets a bold, adrenaline-fueled tone before the music launches.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Glissando Ornaments:</strong> Strong sliding pitch transitions are used, noticeable for the word "three" at 0:10,
+              the word "me" at 0:16, the word "vroom" at 0:18 - 0:19, 1:05, and 1:53, the word "not" at 0:20, 1:07, and 1:54 - 1:55, the word "bang" at 0:25, 1:12, 1:59,
+              and in between the word "domination" from 1:49 - 1:52,
+              with upward or downward glissandi emulating the screech and grip of tires on track.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>A Cappella Bursts:</strong> The vocals break free with solo, sustained
+              crescendos on single words ending their respective lines, from 0:29 to 0:31 ("lightning"), and from 2:04 to 2:07 ("one"),
+              as well as intentional lazy dragging on words from 0:15 to 0:17 ("me"), from 1:03 to 1:04 ("pain"),
+              both mimicking the throttle surges of a race car.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Gritty Electronic</span>
+            <span class="genre-tag-small">Revving</span>
+            <span class="genre-tag-small">Slurs</span>
+            <span class="genre-tag-small">Theatrical</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rock">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rock">
+              <div class="lyrics-text">
+                [Verse]
+                Gentlemen, please start your engines
+                We’ll go on the count of three
+                Buckle up, get ready for action
+                Do you think you can keep up with me?
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, sounds so frightening
+                I’m striking faster than Texas lightning
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Verse]
+                If you don’t like the heat, leave the kitchen
+                If you can’t keep the pace, switch lanes
+                I’m the leader of a no fail mission
+                Do you think you can handle the pain?
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, fire that pistol
+                I’m driving faster than Dale at Bristol
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Bridge]
+                Boy, you look dumbstruck
+                by my full scale invasion
+                Boy, this ain’t dumb luck
+                This is total domination
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, shoot that gun
+                One of us is losing and I ain’t the one
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Outro]
+                I said ain’t nobody gonna break my record
+              </div>
+            </div>
+          </div>
+          </div>
+
         <!-- Country Example -->
         <div class="music-card fade-in">
           <div class="music-header">
@@ -372,7 +637,7 @@
           </div>
           <div class="performance-note border-curve">
             <p>
-              <strong>Offbeat / Downbeat Development:</strong> The piece begins with the main instrumental tune introduced cleanly at 0:00 – 0:19,
+              <strong>Offbeat / Downbeat Development:</strong> The piece first begins with the main instrumental tune introduced cleanly at 0:00 – 0:19,
               setting the foundational motif in a stripped-back form. Following [Chorus 1] (0:47 – 0:58),
               offbeat rhythmic elements are subtly introduced, accompanied by light background vocals that gently reinforce the groove.
               After the [Chorus 2] (1:36 – 1:48), both the offbeat pattern and backing vocals become more prominent. By the [Chorus 3] (2:24 - 2:47),
@@ -901,6 +1166,7 @@
             <span class="genre-tag-small">Vocals</span>
             <span class="genre-tag-small">Legato</span>
             <span class="genre-tag-small">Progressive</span>
+            <span class="genre-tag-small">Soothing</span>
           </div>
           <div class="lyrics-section">
             <button class="lyrics-toggle" data-target="lyrics-siren">
