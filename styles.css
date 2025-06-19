@@ -829,7 +829,8 @@ body {
 }
 
 /* ========== LYRICS DISCLAIMER ========== */
-.lyrics-disclaimer {
+.lyrics-disclaimer ,
+.audio-disclaimer {
     /*background: linear-gradient(135deg, #fff3cd, #ffeaa7);*/
     /*border: 1px solid #ffeaa7;*/
     border-radius: 8px;
@@ -843,18 +844,29 @@ body {
     /*box-shadow: 0 2px 8px rgba(255, 193, 7, 0.1);*/
 }
 
-.lyrics-disclaimer:hover {
+.lyrics-disclaimer {
+    margin-bottom: 0;
+}
+
+.audio-disclaimer {
+    margin-top: 0;
+}
+
+.lyrics-disclaimer:hover ,
+.audio-disclaimer:hover  {
     /*background: linear-gradient(135deg, #ffeaa7, #fdcb6e);*/
     transform: translateY(-2px);
     /*box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);*/
 }
 
-.lyrics-disclaimer i {
+.lyrics-disclaimer i ,
+.audio-disclaimer i {
     margin-right: 0.5rem;
     color: #f39c12;
 }
 
-.lyrics-disclaimer strong {
+.lyrics-disclaimer strong  ,
+.audio-disclaimer strong {
     /*color: #d68910;*/
 }
 
