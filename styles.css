@@ -1470,7 +1470,7 @@ body {
     background: #fef7e0 !important;
     padding: 1rem !important;
     /*border-radius: 0 0 8px 8px !important;*/
-    margin: 0 0 1rem 0 !important;
+    margin: 0 !important;
     border-left: 4px solid #fbbc04 !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     cursor: pointer !important;
@@ -1503,6 +1503,45 @@ body {
 
 .performance-note-3:hover strong {
     color: #945208 !important;
+}
+
+.performance-note-4 {
+    background: #FFF0F5 !important;
+    padding: 1rem !important;
+    /*border-radius: 0 0 8px 8px !important;*/
+    margin: 0 !important;
+    border-left: 4px solid #FF69B4 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+}
+
+.performance-note-4:hover {
+    background: #FFE4F0 !important;
+    border-left-width: 6px !important;
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2) !important;
+}
+
+.performance-note-4 p {
+    margin: 0 !important;
+    color: #C71585 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-4:hover p {
+    color: #8B0A50 !important;
+}
+
+.performance-note-4 strong {
+    color: #C71585 !important;
+    font-weight: 600 !important;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.performance-note-4:hover strong {
+    color: #8B0A50 !important;
 }
 
 /* ========== RESEARCHERS SECTION ========== */
