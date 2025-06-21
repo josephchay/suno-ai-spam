@@ -1663,4 +1663,88 @@ body {
         image-rendering: -webkit-optimize-contrast;
         image-rendering: crisp-edges;
     }
+
+    /* Media query for screens below 1407px */
+    @media (max-width: 1406px) {
+        /* Reduce container widths */
+        .container-custom {
+            max-width: 90%;
+            padding: 0 2rem;
+        }
+
+        /* Add more horizontal padding to main sections */
+        .abstract-section,
+        .examples-section {
+            padding-left: 3rem;
+            padding-right: 3rem;
+        }
+
+        /* Reduce music card widths */
+        .music-card {
+            max-width: 85%;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Adjust hero content */
+        .hero-content {
+            padding: 0 2rem;
+        }
+
+        /* Reduce font sizes for better fit */
+        .main-title {
+            font-size: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        /* Adjust diagram containers */
+        .diagram-container {
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Add padding to performance notes */
+        .performance-note,
+        .performance-note-2,
+        .performance-note-3,
+        .performance-note-4 {
+            margin: 0 1rem;
+        }
+    }
+
+    /* For even smaller screens, you might want additional breakpoints */
+    @media (max-width: 1200px) {
+        .container-custom {
+            max-width: 95%;
+            padding: 0 1.5rem;
+        }
+
+        .music-card {
+            max-width: 95%;
+        }
+
+        .abstract-section,
+        .examples-section {
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container-custom {
+            padding: 0 1rem;
+        }
+
+        .abstract-section,
+        .examples-section {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .music-card {
+            max-width: 100%;
+        }
+    }
 }
