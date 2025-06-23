@@ -117,19 +117,27 @@
     <div class="container-custom">
       <h2 class="section-title">Text-to-Music Generation</h2>
 
-      <div class="lyrics-disclaimer">
-        <i class="fas fa-info-circle"></i>
-        <strong>Disclaimer:</strong> All music displayed, performed, and sung below are strictly
-        generated for <strong>demonstration and research purposes ONLY</strong>.
-        They are created to showcase Soundsation's capability in Text-to-Music (TTM) synthesis.
-      </div>
+      <section class="disclaimers-section">
+        <div class="disclaimers-container">
+          <div class="disclaimers-panel">
+            <div class="lyrics-disclaimer">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span class="disclaimer-title"><strong>Disclaimer:</strong></span>
+              <span class="disclaimer-text">All music displayed, performed, and sung below are strictly
+                generated for <strong>demonstration and research purposes ONLY</strong>.
+                They are created to showcase Soundsation's capability in Text-to-Music (TTM) synthesis.</span>
+            </div>
 
-      <div class="audio-disclaimer">
-        <i class="fas fa-volume-up"></i>
-        <strong>Audio Quality Notice:</strong> All generated songs are produced at <strong>44.1kHz</strong> sampling rate (Spotify and CD standard,
-        one step below cinema's 48kHz professional standard).
-        We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.
-      </div>
+            <div class="audio-disclaimer">
+              <i class="fas fa-volume-up"></i>
+              <span class="disclaimer-title"><strong>Audio Quality</strong>:</span>
+              <span class="disclaimer-text">All generated music are produced at <strong>44.1kHz</strong> sampling rate (Spotify and CD standard,
+                one step below cinema's 48kHz professional standard).
+                We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="music-showcase">
         <!-- Rock Example -->
@@ -560,19 +568,27 @@
     <div class="container-custom">
       <h2 class="section-title">Lyrics-to-Song Generation</h2>
 
-      <div class="lyrics-disclaimer">
-        <i class="fas fa-info-circle"></i>
-        <strong>Disclaimer:</strong> All music and lyrics displayed and played below are strictly
-        generated for <strong>demonstration and research purposes ONLY</strong>.
-        They are created to showcase Soundsation's capability in Lyrics-to-Song (L2S) synthesis.
-      </div>
+      <section class="disclaimers-section">
+        <div class="disclaimers-container">
+          <div class="disclaimers-panel">
+            <div class="lyrics-disclaimer">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span class="disclaimer-title"><strong>Disclaimer:</strong></span>
+              <span class="disclaimer-text">All songs displayed, performed, and sung below are strictly
+                generated for <strong>demonstration and research purposes ONLY</strong>.
+                They are created to showcase Soundsation's capability in Lyrics-to-Song (L2S) synthesis.</span>
+            </div>
 
-      <div class="audio-disclaimer">
-        <i class="fas fa-volume-up"></i>
-        <strong>Audio Quality Notice:</strong> All generated songs are produced at <strong>44.1kHz</strong> sampling rate (Spotify and CD standard,
-        one step below cinema's 48kHz professional standard).
-        We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.
-      </div>
+            <div class="audio-disclaimer">
+              <i class="fas fa-volume-up"></i>
+              <span class="disclaimer-title"><strong>Audio Quality</strong>:</span>
+              <span class="disclaimer-text">All generated songs are produced at <strong>44.1kHz</strong> sampling rate (Spotify and CD standard,
+                one step below cinema's 48kHz professional standard).
+                We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="music-showcase">
         <div class="music-card fade-in">
@@ -1363,14 +1379,14 @@
             <span class="genre-tag main-style">Hip-Hop / Rap</span>
           </div>
           <p class="music-description">
-            Demonstrates capability of generating multiple style arrangements for a ambient lo-fi hip-hop track.
+            Demonstrates capability of generating multiple style arrangements for a laidback hip-hop track.
           </p>
           <div style="margin-bottom: 1rem;">
             <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
               <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
                 Multi Gender Version
               </span>
-              <span style="color: #718096; font-size: 0.9rem;">Mixture of Female and Male vocals with ambient lo-fi beats</span>
+              <span style="color: #718096; font-size: 0.9rem;">Mixture of Female and Male vocals with relaxing ambient lo-fi beats</span>
             </div>
             <audio controls class="audio-player">
               <source src="music/peace_in_motion.mp3" type="audio/mpeg">
@@ -1418,6 +1434,7 @@
             <span class="genre-tag-small">Noir</span>
             <span class="genre-tag-small">Lo-Fi</span>
             <span class="genre-tag-small">Detroit Rap</span>
+            <span class="genre-tag-small">Laidback</span>
           </div>
           <div class="lyrics-section">
             <button class="lyrics-toggle" data-target="lyrics-hiphop">
@@ -1747,13 +1764,13 @@
             <i class="fas fa-music"></i>
             Notable Performance Analysis
           </div>
-          <div class="performance-note">
+          <div class="performance-note-3 border-curve">
             <p>
-              <strong>Vocal Sustenance:</strong> The Pop version demonstrates exceptional breath control with
-              sustained high-pitch vocals throughout, featuring only breath changes at 0:11, 1:35 timestamps.
-              <i>Most actual singers would even struggle to maintain such long vocals for even half the length without breaks -
-                with few exceptions, most notably Barbra Streisand’s live rendition of “My Man,”
-                which is regarded for the longest breath-held vocal phrase over multiple changing words in pop music performance history.</i>
+              <strong>Vocal Stamina:</strong> The Pop version demonstrates exceptional breath control with sustained high-pitch vocals throughout,
+              featuring breath changes at 0:11 (after ~11 seconds), 1:35 (after ~1 min 24 sec), 1:53 (after ~18 sec), 3:55 (after ~2 min 2 sec),
+              and 4:01 (after ~6 sec). showcasing the singer's impressive stamina. <i>Most actual singers would even struggle to maintain such long vocals for even half the length without breaks -
+              with few exceptions, most notably Barbra Streisand’s live rendition of “My Man,”
+              which is regarded for the longest breath-held vocal phrase over multiple changing words in pop music performance history.</i>
             </p>
           </div>
           <div class="performance-note-2 border-curve">
