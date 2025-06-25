@@ -1524,6 +1524,23 @@ body {
     padding: 4rem;
 }
 
+.researchers-section .university-name {
+    color: #718096;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.researchers-section .school-name {
+    color: #718096;
+    font-size: 0.85rem;
+    font-weight: 400;
+    display: block;
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+}
+
 /* ========== ACCESSIBILITY ========== */
 @media (prefers-reduced-motion: reduce) {
     *,
