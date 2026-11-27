@@ -1,0 +1,3243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5LC9MBPFMQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-5LC9MBPFMQ');
+    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soundsation - Joseph Chay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+<!-- Hero Header -->
+<header class="hero-header">
+  <div class="hero-content fade-in">
+    <h1 class="main-title">Soundsation</h1>
+    <div class="hero-divider"></div>
+    <p class="subtitle">Resonating the Soul</p>
+  </div>
+  <div class="wave-bottom"></div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Abstract Section -->
+  <!-- <section class="abstract-section bg-white">
+    <div class="container-custom">
+      <h2 class="section-title">Abstract</h2>
+      <div class="abstract-content">
+        <p class="abstract-text">
+          We introduce Soundsation, a novel diffusion-based framework that addresses fundamental challenges in full-length music and song generation,
+          particularly the complex task of lyrics-to-song synthesis.
+          Unlike existing approaches that struggle with maintaining rhythmic coherence and structural organization over extended durations,
+          Soundsation generates complete stereo musical compositions up to 5 minutes and 10 seconds (with a maximum observed length of 6 minutes 45 seconds) -
+          compared to the average duration of all songs at 3 minutes 30 seconds -
+          depending on the length of the lyrics, at a 44.1kHz sampling rate while preserving high musicality and lyrical intelligibility.
+        </p>
+
+        <p class="abstract-text">
+          We overcome these limitations through a rigorous latent diffusion approach operating in a carefully designed representation space.
+          The architecture comprises two key components: a <strong>Variational Autoencoder (VAE)</strong> that compresses high-dimensional
+          audio into compact latent representations with a 2048× compression factor, and a <strong>Diffusion Transformer (DiT)</strong>
+          that generates songs through iterative denoising in the learned latent space.
+        </p> -->
+
+        <!-- INSERT FIGURE 4.1: Framework Pipeline Architecture HERE -->
+<!--        <div class="model-diagram">-->
+<!--          <div class="diagram-container">-->
+<!--            <img src="images/pipeline.png" alt="Soundsation Framework Pipeline Architecture" class="abstract-diagram">-->
+<!--          </div>-->
+<!--          <p class="diagram-caption">Core Architecture: VAE compresses audio to latent space, DiT generates through iterative denoising</p>-->
+<!--        </div>-->
+
+        <!-- <p class="abstract-text">
+          The framework introduces several innovative elements that collectively enable precise alignment between textual descriptions
+          and generated musical attributes: (1) a <strong>hierarchical VAE representation scheme</strong> that captures musical
+          information at multiple temporal resolutions, (2) a <strong>novel sentence-level alignment mechanism</strong>
+          that addresses the unique challenges of discontinuous vocal content in songs, (3) an <strong>LSTM-based style processing component</strong>
+          that enhances global coherence by encoding temporal dependencies from reference audio segments, and (4) a <strong>comprehensive
+          three-stream preprocessing pipeline</strong> that handles lyrics, style conditioning, and waveform processing simultaneously.
+        </p> -->
+
+        <!-- INSERT FIGURE 5.2: Data Cleaning Architecture Pipeline HERE -->
+<!--        <div class="model-diagram">-->
+<!--          <div class="diagram-container">-->
+<!--            <img src="images/data-preprocessing-pipeline.png" alt="Soundsation Data Preprocessing Pipeline" class="abstract-diagram">-->
+<!--          </div>-->
+<!--          <p class="diagram-caption">Data Pipeline: Parallel processing of lyrics (G2P), style (T5), and waveform (VAE) streams</p>-->
+<!--        </div>-->
+
+        <!-- <p class="abstract-text">
+          Through comprehensive evaluation with professional musicians from <strong>Yamaha Corporation</strong> and <strong>Bentley Music
+          Academy</strong>, Soundsation demonstrates superior performance across multiple dimensions: achieving
+          the lowest KL divergence (0.372) for distributional matching, highest CLaMP 3 score (0.240) for semantic
+          alignment, and exceptional Word Error Rate as low as 7.2% with our Adjusted Base Frequency conditioning.
+          The system successfully generates musically coherent compositions across 10 genres while maintaining
+          precise lyrical alignment and structural consistency throughout extended durations.
+        </p>
+
+        <p class="abstract-text">
+          In direct comparison with the current market's leading commercial models, Soundsation achieves
+          <strong>industry-competitive performance</strong> that positions it among the top-tier AI music generation
+          systems. Our framework <strong>outperforms Melodio</strong> (market's #3 ranked model) across all evaluated
+          metrics, demonstrates <strong>quality parity</strong> with <strong>Udio</strong> (market's #2 ranked model) in musical
+          coherence and lyrical intelligibility, and approaches the performance threshold of
+          <strong>Suno v4</strong> (current market leader), falling only marginally behind in specific edge cases
+          involving complex polyrhythmic structures. This achievement represents a significant milestone for
+          academic research in AI music generation, demonstrating that open research can compete directly with
+          proprietary commercial solutions while maintaining superior transparency and reproducibility.
+        </p>
+
+        <div class="collaboration-highlight">
+          <div class="partnership-banner">
+            <div class="partnership-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <div class="partnership-content">
+              <h3 class="partnership-title">Commercial Partnerships & Integrations</h3>
+              <p class="partnership-text">
+                <strong>Yamaha Music School</strong> has formally committed to integrating
+                Soundsation into their curriculum as an <strong>AI-powered composition tool</strong> for enhancing student
+                <strong>creativity and musical exploration</strong>, including <strong>orchestration capabilities</strong> for conductors to
+                envision possible outcomes for new and ongoing compositions. Additionally, <strong>Bentley Music School</strong>
+                has also entered into negotiations to incorporate Soundsation into their
+                educational framework, with implementation plans already underway for both composition tools and orchestration features.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Examples Section -->
+  <section class="examples-section section-spacing bg-grey">
+    <div class="container-custom">
+      <h2 class="section-title">Text-to-Music Generation</h2>
+
+      <!-- <section class="disclaimers-section">
+        <div class="disclaimers-container">
+          <div class="disclaimers-panel">
+            <div class="lyrics-disclaimer">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span class="disclaimer-title"><strong>Disclaimer:</strong></span>
+              <span class="disclaimer-text">
+                All music displayed and performed below are
+                generated for <strong>research and demonstration purposes</strong> and can be used freely.
+                They are created to showcase Soundsation's capability in Text-to-Music (TTM) synthesis.
+              </span>
+            </div>
+
+            <div class="audio-disclaimer">
+              <i class="fas fa-volume-up"></i>
+              <span class="disclaimer-title"><strong>Audio Quality</strong>:</span>
+              <span class="disclaimer-text">All generated music are produced at <strong>44.1kHz</strong>
+                sampling rate (<strong>Spotify, CDs, YouTube, and virtually all music we encounter in our daily lives</strong>,
+                one step below cinema's 48kHz professional standard).
+                We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+      <div class="music-showcase">
+        <!-- Rock Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Nightstreets</h3>
+            <span class="genre-tag main-style">Rock / Electronic</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length rock music with various play styles of multiple electronic instruments with muffled texturing and chopping effects.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/nightstreets.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Rock Fidelity:</strong> This piece features loud, overdriven synthesizers,
+              with strong backbeats, and tight rhythms with a mixture of syncopated melodies
+              accompanied by unsyncopated bass from percussion.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Chopping:</strong> We can hear rave-like synchronized speed up chopping effects from 0:41 to 0:53
+              to produce the "build up" effect for a strong drop for the melody at 0:54. This is later heard again from 2:31 to 2:42.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Muffled Texturing:</strong> The piece introduces utilizes muffled audio effects to evoke emotional tension and narrative flow. -
+              featuring low-pass filtering and reduced high-frequency presence on instruments, repeating its harmony later with the actual volume,
+              as heard from 0:28 to 0:40 (compared to its counterpart from 0:41 to 0:53),
+              from 1:50 to 2:03 with crescendo (compared to its counterpart from 2:03 to 2:17).
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Backbeat</span>
+            <span class="genre-tag-small">Electronica</span>
+            <span class="genre-tag-small">Distortion</span>
+            <span class="genre-tag-small">Panned Chops</span>
+            <span class="genre-tag-small">Rave</span>
+            <span class="genre-tag-small">Disco</span>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Flash Learns to Run</h3>
+            <span class="genre-tag main-style">Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating rock music that evokes imagery and an interpreted storytelling of the first run of DC Comics character "The Flash".
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/flash.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Onomatopoeic - Lightning Streaks:</strong> At key moments throughout the track, notably at 0:07, before the music starts (Flash starts running) at 0:11,
+              sharp, high-gain electric guitar stabs cut through the mix with sudden intensity. As Flash runs,
+              we hear clean strokes from 3:22 to 3:24, 3:29 to 3:31, 3:35 to 3:36, 3:37 to 3:43 (build up), 3:46, 3:48, 3:49, 3:52, 3:54, etc.
+              of guitar strums of similar effect with more intensified screeching with graduality blending into the melody.
+              These sonic bursts mimic the image of lightning cracking from the speed trail of Flash.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Ostinato:</strong> The piece follows a continuous ostinato foundation where the underlying
+              rhythmic patterns, particularly the drums, maintain consistent pulse cycles throughout the track.
+              Each section is distinctly framed and separated by recurring drum riff transitions (1:01-1:02, 1:27-1:28, 2:18-2:19, 2:44-2:45, 4:58-4:59, 5:24-5:25, and 6:21-6:22),
+              which act as section markers (details in "Interpreted Story"). Across these repetitions, the electric guitar introduces melodic, harmonic, and rhythmic
+              variations over the stable rhythmic base, progressively building energy and evolving the sonic landscape.
+              This brings new textures, reflecting Flash’s growth and increasing mastery.
+              <i>Ostinato means a musical phrase or rhythm that persistently repeats throughout a piece.</i>
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Interpreted Story:</strong> The piece opens with a slow, rising swell of synth and strings (0:00–0:07), like a scene fading in from black -
+              revealing Flash for the first time. At 0:07, a sharp electric guitar strikes through the air like a starter pistol, signaling the moment he's set in motion.
+              This first guitar hit resembles a sudden bolt of lightning - brief, powerful, and electrifying - setting the tone for Flash’s kinetic journey.
+              Then, at 0:11, the rhythm fully kicks in - Flash begins to run.
+
+              Between 0:34 and 0:37, a sweeping, Doppler-like “eeeeeeuuuhhh” mimics a race car streaking past from left to right,
+              evoking the speed and blur of movement from a viewer’s side perspective on Flash.
+              The guitar responds with clean, two-note phrases at 0:43–0:45, 0:49–0:50, and 0:55–0:56 - steady and intentional -
+              like rhythmic footfalls gaining precision. Each of these short electric bursts mirrors lightning arcs - sudden and bright -
+              becoming Flash's signature streaks across the sonic landscape.
+              After the final pair (0:55–0:56), these motifs grow more frequent, forming a buildup of momentum.
+
+              From 1:01 to 1:02, the drums break through with a punchy fill, launching a fuller, louder variation of the main groove.
+              From 1:23 to 2:17, the energy surges continuously in a gradual pattern - drums and guitar lock in, rising together in a smooth crescendo -
+              as if Flash hits his stride, accelerating into a powerful flow, the guitar trails sparking behind him like residual lightning.
+
+              A bold drum riff from 2:18 to 2:19 marks a clear shift. From 2:19 to 2:43, the backdrop quiets, giving the electric guitar full stage to deliver bright, melodic streaks -
+              now clearer and more defined, like Flash deliberately controlling his lightning, channeling it with precision.
+              Notably, 3-note motifs appear at 2:23–2:26, 2:29–2:33, and 2:35–2:39 - each ending with two familiar lightning-like zaps, echoing the earlier 2-note flashes.
+              It’s a symbolic evolution - Flash’s streaks are no longer instinctual; they’re calculated bursts of energy.
+
+              After the riff again from 2:44 to 2:45, from 2:45 to 3:21, the spotlight shifts back to a humbler drum section - a breath, a moment of composure -
+              before the lightning returns in flashes at 3:22–3:24, 3:28–3:30, and 3:35–3:37 - brief but vivid bolts across the track, teasing a storm ahead.
+              These clean strikes feel like sparks in the dark - Flash flickering with momentum, pushing his limits.
+
+              From 3:37 to 3:43, the clean strikes accelerate - each closer than the last, mirroring a rising current or electrical build-up.
+              Then, from 3:45 onward, the guitar stabs grow more frequent and insistent, layering intensity - like electrical charges compounding,
+              preparing for a lightning surge. A crucial shift begins at 4:00 - where the rhythmic pulses feel like a short-circuiting charge -
+              rapidly building into a flashpoint. At 4:10, a full electric state ignites - the lightning is no longer intermittent - it becomes constant, engulfing.
+
+              The guitar then roars forward from 4:31 to 4:58 with a relentless screaming with screeches - Flash fully unleashed, lightning coursing through every movement.
+              But at 4:59, everything clears: a clean drum break (4:58 - 4:59) slices through the chaos like a breath between gasps.
+              This marks a pivotal turning point - after all the prior buildup, trials, and explosive surges, the atmosphere settles.
+              The guitar drops out, frequencies sharpen, and in this sudden calm, it feels as if Flash has finally grasped complete control over his speed -
+              no longer pushing wildly, but mastering it. It’s not just a break in sound, but a moment of realization: Flash has learned how to truly run at his peak.
+
+              Then, like a returning force, the guitar reenters at 5:02 - renewed and resolute - delivering focused melodic strikes at 5:02, 5:04–5:06, 5:08, 5:10–5:12, and 5:15–5:18.
+              These aren’t just notes - they’re deliberate bolts of lightning, refined and sharp, signatures of Flash in adapted control.
+              But just as quickly, the current destabilizes - the guitar returns to screeching textures from 5:20–5:30 -
+              as if Flash is once again walking the line between control and overload. Gradually, the chaos fades, leaving only the drums - a grounded pulse -
+              Flash's internal rhythm holding steady.
+
+              The familiar double-note guitar motif returns at 6:02–6:03, 6:08–6:10, and 6:15–6:16 - like a recognizable electrical pattern, Flash’s theme encoded in sound.
+              The drums flutter with quick hi-hats from 6:17 to 6:22 before the final drum riffs and chord lands - Flash has achieved transcendence.
+              Then total silence from 6:22 to 6:45 - as if Flash has broken the sound barrier itself. We can no longer see or hear him -
+              he’s become pure light, pure motion.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Lightning</span>
+            <span class="genre-tag-small">Flash</span>
+            <span class="genre-tag-small">Leak</span>
+            <span class="genre-tag-small">Drumming</span>
+            <span class="genre-tag-small">Ostinato</span>
+            <span class="genre-tag-small">Story</span>
+            <span class="genre-tag-small">Onomatopoeic</span>
+          </div>
+        </div>
+
+        <!-- Classical Example -->
+<!--        <div class="music-card fade-in">-->
+<!--          <div class="music-header">-->
+<!--            <h3 class="music-title">Visiting Your Grandma</h3>-->
+<!--            <span class="genre-tag main-style">Classical</span>-->
+<!--          </div>-->
+<!--          <p class="music-description">-->
+<!--            Demonstrates capability of generating classical styles (specifically in this case, a romantic-era Chopin-like waltz) with strong piano accompaniment.-->
+<!--          </p>-->
+<!--          <audio controls class="audio-player">-->
+<!--            <source src="music/seeing_your_grandma.mp3" type="audio/mpeg">-->
+<!--            Your browser does not support the audio element.-->
+<!--          </audio>-->
+<!--          <div class="notable-performance-header">-->
+<!--            <i class="fas fa-music"></i>-->
+<!--            Notable Performance Analysis-->
+<!--          </div>-->
+<!--          <div class="performance-note">-->
+<!--            <p>-->
+<!--              <strong>Waltz Rhythm:</strong> The bass component of the piano features a distinctive "bass–chord–chord" waltz pattern in 3/4 time,-->
+<!--              with a strong downbeat followed by lighter harmonic pulses, creating a flowing,-->
+<!--              dance-like rhythm typical of Chopin's elegant style.-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="performance-note-2 border-curve">-->
+<!--            <p>-->
+<!--              <strong>Instrument Sandwiching:</strong> In between the piano melody, and the bass, we can hear the violin-->
+<!--              and trumpet playing accompaniment, filling up the void, while adding warmth and color-->
+<!--              without clouding the musicality.-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="genre-tags-section">-->
+<!--            <span class="genre-label">Style Tagging:</span>-->
+<!--            <span class="genre-tag-small">Classical</span>-->
+<!--            <span class="genre-tag-small">Waltz</span>-->
+<!--            <span class="genre-tag-small">Piano</span>-->
+<!--            <span class="genre-tag-small">Elegance</span>-->
+<!--            <span class="genre-tag-small">Trumpet</span>-->
+<!--            <span class="genre-tag-small">Chopin-style</span>-->
+<!--            <span class="genre-tag-small">Western Mid 1800s</span>-->
+<!--          </div>-->
+<!--        </div>-->
+
+        <!-- Relaxing Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Flying In A Balloon</h3>
+            <span class="genre-tag main-style">Classical / Pop / Relaxing</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length Baroque and Early-Classical era periods instrumental music with both clarity and resonance.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/flying_balloons.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Era Blending:</strong> The piece features a blend of Baroque Era (1600 - 1750s) piano mimicking
+              Johann Pachelbel's "Canon in C" with a modern Pop (mid-1950s) twist transition from 0:57 to 1:56,
+              with further piano strains from 3:30 to 3:42. Then by 3:43 we hear stronger synthesizer, and by 3:54,
+              it grows to include percussion, creating a fusion of classical and modern pop elements.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Pedal Articulation:</strong> We can hear strong mechanism noises from the Sustain/Damper pedal (Pedal Changing)
+              continuously at synchronized intervals throughout the piece (0:01, 0:02, 0:03, 0:04, 0:05, 0:06, 0:07, 0:08, 0:10, etc.).
+              These mechanical sounds, typically associated with piano performance,
+              are intentionally emphasized here to mimic the rhythmic pumping of a hot air balloon, perfectly aligning with the track’s title.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Baroque Style:</strong> At 2:07, we can hear a mordent (ornamentation) on the piano,
+              which is a characteristic feature of most Baroque Era music, as well as the early works of Mozart (from the Classical Era - 1750 to 1820)
+              Piano Sonata in C Major, K. 545 ("Facile"), Minuet in F Major, K. 2, and Piano Sonata in F Major, K. 280 (First Movement).
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Baroque</span>
+            <span class="genre-tag-small">Early-Classical</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Relaxing</span>
+            <span class="genre-tag-small">Piano</span>
+          </div>
+        </div>
+
+<!--        <div class="music-card fade-in">-->
+<!--          <div class="music-header">-->
+<!--            <h3 class="music-title">Chinatown</h3>-->
+<!--            <span class="genre-tag main-style">Relaxing / Classical</span>-->
+<!--          </div>-->
+<!--          <p class="music-description">-->
+<!--            Demonstrates capability of generating relaxing style with a blend of 80s-90s classical chinese style.-->
+<!--          </p>-->
+<!--          <audio controls class="audio-player">-->
+<!--            <source src="music/chinatown.mp3" type="audio/mpeg">-->
+<!--            Your browser does not support the audio element.-->
+<!--          </audio>-->
+<!--          <div class="notable-performance-header">-->
+<!--            <i class="fas fa-music"></i>-->
+<!--            Notable Performance Analysis-->
+<!--          </div>-->
+<!--          <div class="performance-note border-curve">-->
+<!--            <p>-->
+<!--              <strong>Harp-Style Arpeggiation:</strong> Throughout the piece, we can hear the piano accompaniment mimicking-->
+<!--              the sound of a harp, with arpeggiated chords and gentle melodies that create a soothing and relaxing atmosphere,-->
+<!--              like those found in Étude Op. 25 No. 1 (Aeolian Harp Etude).-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="genre-tags-section">-->
+<!--            <span class="genre-label">Style Tagging:</span>-->
+<!--            <span class="genre-tag-small">Relaxing</span>-->
+<!--            <span class="genre-tag-small">Classical</span>-->
+<!--            <span class="genre-tag-small">Arpeggios</span>-->
+<!--            <span class="genre-tag-small">Harp-Style</span>-->
+<!--          </div>-->
+<!--        </div>-->
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Joyful Rabbit Travelling</h3>
+            <span class="genre-tag main-style">Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length classical music telling an interpreted mini-story
+            of a rabbit joyfully hopping around and travelling to find a place to rest.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/missing_you.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Hopping:</strong> From 0:02 to 0:25, the piano accompaniment features light,
+              staccato patterns that mimic the rhythmic bounce of a rabbit hopping,
+              reinforcing the playful character suggested by the title itself.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Interpreted Story:</strong> The piece begins with playful piano staccatos mimicking a rabbit’s hop,
+              supported by gentle cello tones. As the cello takes over the melody,
+              the mood deepens with warmth and movement, showing the rabbit travelling joyfully.
+              In the final section, the cello silences, while the piano transitions to a smooth legato line,
+              ending with an arpeggio (3:46 - 3:50) and soft glissando (3:51) that suggests the rabbit settling into peaceful rest.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Cello</span>
+            <span class="genre-tag-small">Piano</span>
+            <span class="genre-tag-small">Story</span>
+          </div>
+        </div>
+
+<!--        <div class="music-card fade-in">-->
+<!--          <div class="music-header">-->
+<!--            <h3 class="music-title">Green Hills</h3>-->
+<!--            <span class="genre-tag main-style">Country</span>-->
+<!--          </div>-->
+<!--          <p class="music-description">-->
+<!--            Demonstrates capability of generating full-length instrumental and soothing folk music on nature with a guitar-lead composition.-->
+<!--          </p>-->
+<!--          <audio controls class="audio-player">-->
+<!--            <source src="music/silent_valleys.mp3" type="audio/mpeg">-->
+<!--            Your browser does not support the audio element.-->
+<!--          </audio>-->
+<!--          <div class="genre-tags-section">-->
+<!--            <span class="genre-label">Style Tagging:</span>-->
+<!--            <span class="genre-tag-small">Country</span>-->
+<!--            <span class="genre-tag-small">Folk</span>-->
+<!--            <span class="genre-tag-small">Instrumental</span>-->
+<!--            <span class="genre-tag-small">Relaxing</span>-->
+<!--            <span class="genre-tag-small">Guitar</span>-->
+<!--            <span class="genre-tag-small">Plucking</span>-->
+<!--            <span class="genre-tag-small">Indie</span>-->
+<!--          </div>-->
+<!--        </div>-->
+
+        <!-- Electronic Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Verdant Living</h3>
+            <span class="genre-tag main-style">Electronic / Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating full-length beat music tailored for marketing / advertisement purposes and as BGM for events.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/verdant_living.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note border-curve">
+            <p>
+              <strong>Marketing BGM Vibe:</strong> This composition evokes a modern, uplifting marketing vibe atmosphere, suitable and tailored
+              for industries like housing, real estate, or fashion showcases, emphasized through the tunes produced with woodwind instruments 0:30 to 1:01 (melody),
+              from 1:47 to 2:02 (melody), from 2:18 to 2:33 (melody), from 2:49 to 3:18 (harmony), and from 3:20 to 3:34 (melody).
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Dance Pop</span>
+            <span class="genre-tag-small">Upbeat</span>
+            <span class="genre-tag-small">Groove</span>
+            <span class="genre-tag-small">Positive</span>
+            <span class="genre-tag-small">High Energy</span>
+            <span class="genre-tag-small">Vibe</span>
+            <span class="genre-tag-small">Marketing</span>
+          </div>
+        </div>
+
+<!--        <div class="music-card fade-in">-->
+<!--          <div class="music-header">-->
+<!--            <h3 class="music-title">Soul Searching</h3>-->
+<!--            <span class="genre-tag main-style">Hip-Hop</span>-->
+<!--          </div>-->
+<!--          <p class="music-description">-->
+<!--            Demonstrates capability of generating full-length hip-hop music with a soulful, cyberpunk vibe,-->
+<!--            with multiple layers of instrumentation and vocal harmonies.-->
+<!--          </p>-->
+<!--          <audio controls class="audio-player">-->
+<!--            <source src="music/soul_searching.mp3" type="audio/mpeg">-->
+<!--            Your browser does not support the audio element.-->
+<!--          </audio>-->
+<!--          <div class="notable-performance-header">-->
+<!--            <i class="fas fa-music"></i>-->
+<!--            Notable Performance Analysis-->
+<!--          </div>-->
+<!--          <div class="performance-note">-->
+<!--            <p>-->
+<!--              <strong>Klangfarbenmelodie:</strong> At certain sections, the melody shifts across different instruments,-->
+<!--              especially in-->
+<!--              using tone color changes instead of pitch alone to shape the phrase, creating a fluid, textural variation in place of pitch continuity-->
+<!--              <i> This term is coined by Arnold Schoenberg (originated from his work Harmonielehre, 1911), which is-->
+<!--                German for the technique (“sound-color melody”).</i>-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="performance-note-2 border-curve">-->
+<!--            <p>-->
+<!--              <strong>Sforzando Jabs:</strong> Throughout the track, especially the synth stabs (0:02, 1:09), male dark vowel (1:02 - 1:04, 2:38 - 2:39,-->
+<!--              2:51 - 2:53 (lighter)),-->
+<!--              the echoed dry cough (1:39 - 1:40), the vocal slur (2:13 - 2:14),-->
+<!--              sudden high-pitched stabs punctuate the melodic flow.-->
+<!--              These sharp, syncopated bursts add rhythmic tension and tonal contrast,-->
+<!--              cutting through the mix while enhancing the track’s energy.-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="genre-tags-section">-->
+<!--            <span class="genre-label">Style Tagging:</span>-->
+<!--            <span class="genre-tag-small">Hip-Hop</span>-->
+<!--            <span class="genre-tag-small">Dance</span>-->
+<!--            <span class="genre-tag-small">Upbeat</span>-->
+<!--            <span class="genre-tag-small">Offbeat</span>-->
+<!--            <span class="genre-tag-small">Transient</span>-->
+<!--            <span class="genre-tag-small">Cyberpunk</span>-->
+<!--          </div>-->
+<!--        </div>-->
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples Section -->
+  <section class="examples-section section-spacing bg-white">
+    <div class="container-custom">
+      <h2 class="section-title">Lyrics-to-Song Generation</h2>
+
+      <!-- <section class="disclaimers-section">
+        <div class="disclaimers-container">
+          <div class="disclaimers-panel">
+            <div class="lyrics-disclaimer">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span class="disclaimer-title"><strong>Disclaimer:</strong></span>
+              <span class="disclaimer-text">
+                All music displayed and performed below are
+                generated for <strong>research and demonstration purposes</strong> and can be used freely.
+                They are created to showcase Soundsation's capability in Text-to-Music (TTM) synthesis.
+              </span>
+            </div>
+
+            <div class="audio-disclaimer">
+              <i class="fas fa-volume-up"></i>
+              <span class="disclaimer-title"><strong>Audio Quality</strong>:</span>
+              <span class="disclaimer-text">
+                All generated songs are produced at <strong>44.1kHz</strong>
+                sampling rate (<strong>Spotify, CDs, YouTube, and virtually all music we encounter in our daily lives</strong>,
+                one step below cinema's 48kHz professional standard).
+                We recommend using speakers or headphones up to quality to fully appreciate all frequency ranges and musical details.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+      <div class="music-showcase">
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">University of Nottingham</h3>
+            <span class="genre-tag main-style">Rock / Jazz / Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating multiple style arrangements for a personal tribute to University of Nottingham's School of Computer Science.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #FF6D00, #FFD600); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Metal Rock Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals with a militant, patriotic tone, supplemented with bass and accompaniment arrangements similar to the scores by Steve Jablonsky.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/university_of_nottingham5.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Jazz Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Female vocals with a sustained staccato tone, accompanied by a jazz ensemble with a Bossa Nova rhythm.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/university_of_nottingham2.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Opera Classical Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals in a expressive gothic style with a strong operatic tone with vocal fry.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/university_of_nottingham3.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Polyrhythmic Drum Riff:</strong> From 1:33 to 1:37 (Rock version), the percussion section showcases a beautiful rapid,
+              syncopated drumming where offbeat hits are emphasized with equal rhythmic and tonal weight as the on-beats.
+              These offbeats carry melodic character through tuned elements and varied theme that blurs rhythm and melody within the beat itself.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Dissonant Tonality:</strong> The piece (Opera Classical version) is built around persistent use of minor and diminished harmonies,
+              establishing a tense tonal foundation. Vocally, it echoes the style of Schubert’s Erlkönig (1815),
+              making the opera's atmosphere gothic, yet serious and emotional. Pronounced ones are from
+              1:37 - 1:39, 1:46 to 1:49 (chromatic with monotone), 2:31 - 2:33 (chromatic back to tonic), 2:50 to 2:56 (chromatic - last note prolonged),
+            </p>
+          </div>
+          <div class="performance-note-3">
+            <p>
+              <strong>Vibrato:</strong> The model is able to generate vocal (Opera Classical version) delivery that features sustained pitches with wide,
+              resonant vibrato, a common technique in operas, where each held note pulses with weight.
+            </p>
+          </div>
+          <div class="performance-note-4 border-curve">
+            <p>
+              <strong>Metallic Tone:</strong> The Rock version demonstrates metal-style screaming. Remarkably, across all [Chorus]s (except for the final first half),
+              it balances intensity while maintaining clear lyrical expression. Moreover, at 2:53, the track abruptly recovers from a quiet,
+              soft-sung passage and slams back into full-volume instrumentation and vocals.
+              For example, the word “on” (2:55) is delivered with exaggerated open-vowel resonance, mimicking a guttural “ahh”-like scream,
+              heightening emotional aggression. While throughout the [Bridge] and [Outro],
+              the singer employs echo effects to further amplify the expressions.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Patriotic</span>
+            <span class="genre-tag-small">Militant</span>
+            <span class="genre-tag-small">Drum Work</span>
+            <span class="genre-tag-small">Metal</span>
+            <span class="genre-tag-small">Jazz</span>
+            <span class="genre-tag-small">Bosa Nova</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Traditional</span>
+            <span class="genre-tag-small">Opera</span>
+            <span class="genre-tag-small">Mystery</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-classical5">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-classical5">
+              <div class="lyrics-text">
+                [Verse]
+                In Nottingham's halls where knowledge takes flight,
+                Where algorithms dance in the digital night,
+                School of Computer Science, you opened the door,
+                To worlds of code that I'd never seen before.
+
+                [Chorus]
+                University of Nottingham, you shaped my mind,
+                School of Computer Science, where dreams align,
+                From freshman fears to graduate pride,
+                You've been my home, my faithful guide.
+
+                [Verse]
+                Through Python and Java, through data and logic,
+                The lessons you taught me were truly magic,
+                In labs filled with servers and screens that glow,
+                You helped my passion for coding to grow.
+
+                [Chorus]
+                University of Nottingham, you shaped my mind,
+                School of Computer Science, where dreams align,
+                From freshman fears to graduate pride,
+                You've been my home, my faithful guide.
+
+                [Bridge]
+                From Jubilee Campus to the library's height,
+                Studying through dawn, coding through night,
+                University of Nottingham, School of Computer Science true,
+                Every line of code I write, I owe to you.
+
+                [Chorus]
+                University of Nottingham, forever in my heart,
+                School of Computer Science, you gave me my start,
+                When I look back on these golden days,
+                I'll remember you in countless ways.
+
+                [Outro]
+                In the world of tech where futures are made,
+                University of Nottingham, your mark will never fade,
+                School of Computer Science, you taught me to believe,
+                In the power of code and what we can achieve.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Professor Dr. Tan Chye Cheah</h3>
+            <span class="genre-tag main-style">Country / Pop / Electronic / Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating multiple style arrangements for a personal tribute to Professor Dr. Tan Chye Cheah.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #FF6D00, #FFD600); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Country Gospel Pop Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Emotional and soft pop singing accompanied by acoustic string and percussion.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/tan_chye_cheah5.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                High BPM Electronic Pop Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">High-pitched male vocals backed with High BPM accompaniment.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/tan_chye_cheah6.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Rock Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals with a coarse metallic tone.</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/tan_chye_cheah3.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Context Recognition:</strong> Both the Rock and Electronic versions intelligently detects and musically
+              elevate the subject of the song, in this case (Rock Version), words related to "Professor Dr. Tan Chye Cheah" across all [Verse]s, [Bridge], and [Outro].
+              Such as from 0:24 to 0:30, 1:08 to 1:13, 1:55 to 1:57, 2:16 to 2:20, 2:46 to 2:50, 2:57 to 3:03 the arrangement intensifies with pre-chorus-level vocal and instrumental dynamics
+              compared to their default tones before at 0:23, 1:07, 1:54, 2:15, 2:45, and 2:56 and after at 0:31, 1:14, 1:58, 2:21, 2:51, and 3:04 respectively.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Chromatic Scales:</strong> The Rock (likewise found in Electronic) version, the words "way" (0:33 to 0:35) "...bye" (0:45 to 0:46, 1:30, 1:31), "might" (1:18 to 1:19), "fall" (2:02 to 2:03),
+              "...closed" (2:55 to 2:57) are slurred with chromatic ornament shifts,
+              incorporating semitone shifts that temporarily step outside the diatonic key. This technique introduces momentary dissonance (from augmented and diminished intervals),
+              effective in a rock context, where dense instrumentation and harmonic saturation can obscure traditional melodic contours.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Kadenzironie:</strong> For the Electronic version, from 1:06 to 1:07, and from 1:54 to 1:55,
+              we can hear the harmony emphasizing a leading-tone resolution (to the tonic) motion to add coloristic but less conclusive tonal closure.
+              This subtle instrumental resolution is meant to complete the vocal lines, which often end on a chromatic run without resolving,
+              <i>The word Kadenzironie (german) means lyrical openness and harmonic closure.</i>
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Gospel</span>
+            <span class="genre-tag-small">Emotional</span>
+            <span class="genre-tag-small">Acoustic Guitar</span>
+            <span class="genre-tag-small">High BPM</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Metal</span>
+            <span class="genre-tag-small">Power Metal</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rock10">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rock10">
+              <div class="lyrics-text">
+                [Verse]
+                In lecture halls where wisdom flows like streams,
+                You built the bridge between reality and dreams,
+                Professor Dr. Tan Chye Cheah,
+                You lit the path when I had lost my way.
+
+                [Chorus]
+                Professor Dr. Tan Chye Cheah,
+                Your teachings echo in everything I say,
+                From first hello to final goodbye,
+                You gave me wings to learn and fly.
+
+                [Verse]
+                When research felt like climbing mountains high,
+                You taught me how to reach beyond the sky,
+                Professor Dr. Tan Chye Cheah,
+                Your patience turned my struggles into might.
+
+                [Chorus]
+                Professor Dr. Tan Chye Cheah,
+                Your teachings echo in everything I say,
+                From first hello to final goodbye,
+                You gave me wings to learn and fly.
+
+                [Bridge]
+                Years from now when I'm standing tall,
+                I'll remember who believed through it all,
+                Professor Dr. Tan Chye Cheah,
+                The mentor who never let me fall.
+
+                Professor Dr. Tan Chye Cheah,
+                Your legacy lives on each passing day,
+                A teacher, mentor, friend so true,
+                Professor, this one's all for you.
+
+                [Outro]
+                In the symphony of learning that you composed,
+                Professor Dr. Tan Chye Cheah,
+                Your name forever in my heart enclosed,
+                Professor Dr. Tan Chye Cheah...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rock Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Formula 1</h3>
+            <span class="genre-tag main-style">Rock</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating rock music with a blend of gritty forceful tunes with certain
+            performance in revving sounds, alongside strong baselines and aggressive vocals.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/break_my_record.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Theatrical Intro Flair:</strong> The track begins with a sultry,
+              roleplayed voiceover from 0:04 - 0:16,
+              echoing the provocative pre-race hype often heard in motorsport scenes.
+              This spoken segment sets a bold, adrenaline-fueled tone before the music launches. The same style was later
+              enhanced with instrumentation from 0:52 to 1:04.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Glissando Ornaments:</strong> Strong sliding pitch transitions are used, noticeable for the word "three" at 0:10,
+              the word "me" at 0:16, the word "vroom" at 0:18 - 0:19, 1:05, and 1:53, the word "not" at 0:20, 1:07, and 1:54 - 1:55, the word "bang" at 0:25, 1:12, 1:59,
+              and in between the word "domination" from 1:49 - 1:52,
+              with upward or downward glissandi emulating the screech and grip of tires on track.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>A Cappella Bursts:</strong> The vocals break free with solo, sustained
+              crescendos on single words ending their respective lines, from 0:29 to 0:31 ("lightning"), and from 2:04 to 2:07 ("one"),
+              as well as intentional lazy dragging on words from 0:15 to 0:17 ("me"), from 1:03 to 1:04 ("pain"),
+              both mimicking the throttle surges of a race car.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rock</span>
+            <span class="genre-tag-small">Gritty Electronic</span>
+            <span class="genre-tag-small">Revving</span>
+            <span class="genre-tag-small">Slurs</span>
+            <span class="genre-tag-small">Theatrical</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rock">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rock">
+              <div class="lyrics-text">
+                [Verse]
+                Gentlemen, please start your engines
+                We’ll go on the count of three
+                Buckle up, get ready for action
+                Do you think you can keep up with me?
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, sounds so frightening
+                I’m striking faster than Texas lightning
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Verse]
+                If you don’t like the heat, leave the kitchen
+                If you can’t keep the pace, switch lanes
+                I’m the leader of a no fail mission
+                Do you think you can handle the pain?
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, fire that pistol
+                I’m driving faster than Dale at Bristol
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Bridge]
+                Boy, you look dumbstruck
+                by my full scale invasion
+                Boy, this ain’t dumb luck
+                This is total domination
+
+                [Chorus]
+                Vroom, vroom, vroom, ready or not
+                Pedal to the metal, give it all you got
+                Bang, bang, bang, shoot that gun
+                One of us is losing and I ain’t the one
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                You might be quick, but honey I’m quicker
+                The track is slick, but baby I’m slicker
+                My tank is full and the flag is checkered
+                And ain’t nobody gonna break my record
+
+                [Outro]
+                I said ain’t nobody gonna break my record
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Country Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Riddle Me This</h3>
+            <span class="genre-tag main-style">Country / Electronic / Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating country music with a blend of pop elements,
+            featuring strong genre performance and crisps jamming of the melody from the instruments.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/riding_the_wind.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note border-curve">
+            <p>
+              <strong>Offbeat / Downbeat Development:</strong> The piece first begins with the main instrumental tune introduced cleanly at 0:00 – 0:19,
+              setting the foundational motif in a stripped-back form. Following [Chorus] (0:47 – 0:58),
+              offbeat rhythmic elements are subtly introduced, accompanied by light background vocals that gently reinforce the groove.
+              After the [Chorus 2] (1:36 – 1:48), both the offbeat pattern and backing vocals become more prominent. By the [Chorus 3] (2:24 - 2:47),
+              the main theme is presented with richer sounds of the backup singers, with ostinato (one repetition) before ending.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Country</span>
+            <span class="genre-tag-small">Country-Pop</span>
+            <span class="genre-tag-small">Undertone</span>
+            <span class="genre-tag-small">Uplifting</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-country">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-country">
+              <div class="lyrics-text">
+                [Verse]
+                I walk through the fire I don't even flinch
+                Turn the heat up higher make the shadows twitch
+                They whisper my name like a secret spell
+                Some call me mimetic but I raise some hell
+
+                [Chorus]
+                I'm a mirror breaking truth and a little sin
+                Got a heart like a storm and a wicked grin
+                You can call me trouble if you dare to play
+                But you'll never forget when I walk away
+
+                [Verse]
+                I ride the wind like a stolen kiss
+                Leave a trail of sparks that they can’t resist
+                They say I’m a riddle a rebel flame
+                Some call me mimetic but I own my name
+
+                [Chorus]
+                I'm a mirror breaking truth and a little sin
+                Got a heart like a storm and a wicked grin
+                You can call me trouble if you dare to play
+                But you'll never forget when I walk away
+
+                [Bridge]
+                I’m the smoke in your lungs the taste of the wild
+                A runaway train with a devilish smile
+                I’m the fire in the dark the thrill in the fight
+                A fleeting shadow gone before the light
+
+                [Chorus]
+                I'm a mirror breaking truth and a little sin
+                Got a heart like a storm and a wicked grin
+                You can call me trouble if you dare to play
+                But you'll never forget when I walk away
+              </div>
+            </div>
+          </div>
+        </div>
+
+<!--        <div class="music-card fade-in">-->
+<!--          <div class="music-header">-->
+<!--            <h3 class="music-title">Carolina</h3>-->
+<!--            <span class="genre-tag main-style">Country</span>-->
+<!--          </div>-->
+<!--          <p class="music-description">-->
+<!--            Demonstrates warm, mellow country pop with sentimental, bittersweet lyrics and heartfelt vocals expressing love, longing, and pastoral themes.-->
+<!--          </p>-->
+<!--          <audio controls class="audio-player">-->
+<!--            <source src="music/carolina.mp3" type="audio/mpeg">-->
+<!--            Your browser does not support the audio element.-->
+<!--          </audio>-->
+<!--          <div class="notable-performance-header">-->
+<!--            <i class="fas fa-music"></i>-->
+<!--            Notable Performance Analysis-->
+<!--          </div>-->
+<!--          <div class="performance-note">-->
+<!--            <p>-->
+<!--              <strong>Solos:</strong> Features a strong use of solely guitar for the build-up during [Bridge] from 2:29 to 2:52,-->
+<!--              and from 4:40 [Outro] to 5:08, where the guitar solos (purely instrumental only) through over the harmony,-->
+<!--              demonstrating the model's ability to generate instrumental solos.-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="performance-note-2 border-curve">-->
+<!--            <p>-->
+<!--              <strong>Cantabile:</strong> From 5:09 to 5:59, we can hear the guitar "singing" (instrumental lyrics) the main melody of the song,-->
+<!--              mimicking the vocal line with a guitar, creating a faint effect that adds depth to the composition before eventually-->
+<!--              fading from 5:36 to 5:59. <i>Cantabile is an Italian musical term meaning "singable" or "song-like",-->
+<!--              often used to describe a lyrical playing by instruments.</i>-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="genre-tags-section">-->
+<!--            <span class="genre-label">Style Tagging:</span>-->
+<!--            <span class="genre-tag-small">Country</span>-->
+<!--            <span class="genre-tag-small">Instrumental</span>-->
+<!--            <span class="genre-tag-small">Guitar</span>-->
+<!--            <span class="genre-tag-small">Solos</span>-->
+<!--          </div>-->
+<!--          <div class="lyrics-section">-->
+<!--            <button class="lyrics-toggle" data-target="lyrics-country2">-->
+<!--              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>-->
+<!--              <i class="fas fa-chevron-down chevron-icon"></i>-->
+<!--            </button>-->
+<!--            <div class="lyrics-content" id="lyrics-country2">-->
+<!--              <div class="lyrics-text">-->
+<!--                [Verse]-->
+<!--                Carolina, five foot five-->
+<!--                Bright blue hair and big brown eyes-->
+<!--                Sleeping neath the neon signs-->
+<!--                Of some old two street town tonight-->
+
+<!--                We don’t need to talk things through-->
+<!--                Or you can cry the whole way too-->
+<!--                Whatever feels alright to you-->
+<!--                Cause you got baggage, I got-->
+<!--                room baby-->
+
+<!--                [Chorus]-->
+<!--                Singing Carolina oh-->
+<!--                It’s a long and winding road-->
+<!--                Ou but if you’re ever lonely-->
+<!--                You don’t have to ride alone-->
+<!--                Saying Carolina child-->
+<!--                You been walking now for miles-->
+<!--                Put your head down on my shoulder-->
+<!--                Carolina-->
+<!--                Let me drive ya-->
+<!--                For a while-->
+
+<!--                [Verse]-->
+<!--                I been down the road before-->
+<!--                You seen trouble, I seen more-->
+<!--                I burned the bridge, I closed the door-->
+<!--                Yeah I been rich and I been poor-->
+
+<!--                So we don’t have to go too fast-->
+<!--                Lemme make this highway last-->
+<!--                Don’t need time, we don’t need cash-->
+<!--                Just let them city lights go past-->
+
+<!--                [Bridge]-->
+<!--                Stars are out and the moon's so bright-->
+<!--                Let's chase our dreams through this endless night-->
+<!--                Roll the windows down, feel the breeze-->
+<!--                In this moment, we’re wild and free-->
+
+<!--                [Chorus]-->
+<!--                Singing Carolina oh-->
+<!--                It’s a long and winding road-->
+<!--                Ou but if you’re ever lonely-->
+<!--                You don’t have to ride alone-->
+<!--                Saying Carolina child-->
+<!--                You been walking now for miles-->
+<!--                Put your head down on my shoulder-->
+<!--                Carolina-->
+
+<!--                [Bridge]-->
+<!--                And when the sunrise paints the sky-->
+<!--                We'll find peace as we say goodbye-->
+<!--                Carolina, you'll always know-->
+<!--                You’ve got a friend wherever you go-->
+
+<!--                [Chorus]-->
+<!--                Singing Carolina oh-->
+<!--                It’s a long and winding road-->
+<!--                Ou but if you’re ever lonely-->
+<!--                You don’t have to ride alone-->
+<!--                Saying Carolina child-->
+<!--                You been walking now for miles-->
+<!--                Put your head down on my shoulder-->
+<!--                Carolina-->
+<!--                Let me drive ya-->
+<!--                For a while-->
+
+<!--                [Bridge]-->
+<!--                The dawn breaks but our hearts stay light-->
+<!--                On this journey, we hit our stride-->
+<!--                Feel the warmth of the rising sun-->
+<!--                In this car, we’re still on the run-->
+
+<!--                [Chorus]-->
+<!--                Singing Carolina oh-->
+<!--                It’s a long and winding road-->
+
+<!--                [Chorus]-->
+<!--                Ou but if you’re ever lonely-->
+<!--                You don’t have to ride alone-->
+<!--                Saying Carolina child-->
+<!--                You been walking now for miles-->
+<!--                Put your head down on my shoulder-->
+<!--                Carolina-->
+
+<!--                [Outro]-->
+<!--                [instrumental]-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Built From The Dust</h3>
+            <span class="genre-tag main-style">Country</span>
+          </div>
+          <p class="music-description">
+            Demonstrates traditional Americana and Texan country song with harmonious vocals, acoustic guitar, and a nostalgic, heartfelt theme.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/built_from_dust.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Accent Accuracy:</strong> Throughout, the vocal delivery features a distinct Texan accent, marked by drawn-out vowels, twang-inflected consonants,
+              and natural diphthong shifts. Pronounced ones are words like "by" (0:22), "glue" (0:26), "boots" (0:27), "winding" (0:40), "roots" (1:00), "dust", (1:03), "ain't" (1:09), etc.
+              as well as especially words with "a", "e", "i", "o", and "u" vowels, "r" sounds and those ending in "-ing" or "-ed" endings.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Boom-Chick Rhythm:</strong> The track maintains a steady boom-chick rhythm throughout,
+              characterized by alternating strong bass hits (“boom”) on the downbeats (1, and 3) and lighter strums (“chick”) on the offbeats (2, and 4).
+              This provides a danceable pulse often found in country and Americana styles. Pronounced one are at 1:29 where the 2nd line of the 2nd [Verse] begins,
+              and then at the word "...on't al..." at 1:31 (middle of the second phrase of the line), its tune was emphasized both by the accompaniment and vocal.
+              <i>Contrasted with common Pop using four-on-the-floor beats instead.</i>
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Country</span>
+            <span class="genre-tag-small">Folk</span>
+            <span class="genre-tag-small">Americana</span>
+            <span class="genre-tag-small">Texan</span>
+            <span class="genre-tag-small">Guitar</span>
+            <span class="genre-tag-small">Harmony Vocals</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-country3">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-country3">
+              <div class="lyrics-text">
+                [Verse]
+                I was raised where the dirt road meets the sky,
+                Where the porch light’s on and the stars swing by.
+                Mama’s words were soft, but they stuck like glue,
+                “Keep your boots on the ground, let your heart stay true.”
+
+                That old truck’s still parked by the leaning shed,
+                Full of memories and things we left unsaid.
+                I’ve been chasing dreams down a winding line,
+                But the map in my soul points to back home signs.
+
+                [Chorus]
+                And I’ve been runnin’ like the river, wild and free,
+                But I carry this place in every part of me.
+                Through the highs and the hurt, I still believe,
+                There’s strength in the quiet, and roots in the breeze.
+                Yeah, I’m built from the dust of this old town's song,
+                And no matter how far, I ain’t ever gone.
+
+                [Verse]
+                There’s a ring of rust where the rain once fell,
+                Like the stories we tell but don’t always tell well.
+                First kiss under that fairground light,
+                Fireflies watched us dance through the summer night.
+
+                Life rolls on like a freight train sound,
+                Sometimes you fly, sometimes you hit the ground.
+                But I learned from the fields and the chapel bells,
+                To stand back up when nothing else helps.
+
+                [Chorus]
+                And I’ve been runnin’ like the river, wild and free,
+                But I carry this place in every part of me.
+                Through the highs and the hurt, I still believe,
+                There’s strength in the quiet, and roots in the breeze.
+                Yeah, I’m built from the dust of this old town's song,
+                And no matter how far, I ain’t ever gone.
+
+                [Bridge]
+                You can take the boots out the red clay soil,
+                But the soul stays stitched to that hometown toil.
+                A thousand miles don’t mean I’m lost,
+                Just a little more road, just a little more cost.
+
+                [Outro]
+                So when the sky turns gold and the day winds down,
+                I hear that front porch voice, still callin’ me now.
+                Might be gone for a while, but it won’t be long,
+                ‘Cause my heart never left where I first belonged.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Concrete Fireflies</h3>
+            <span class="genre-tag main-style">Country / Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates modernized British country pop with a blend of multiple ranges of vocals.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/concrete_fireflies.wav" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">British Country</span>
+            <span class="genre-tag-small">Modern Country</span>
+            <span class="genre-tag-small">Folk</span>
+            <span class="genre-tag-small">Pitches</span>
+            <span class="genre-tag-small">Harmony Vocals</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-country4">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-country4">
+              <div class="lyrics-text">
+                [Verse 1]
+                Sidewalk’s buzzing under busted shoes
+                Broken payphones, midnight news
+                We lit a spark behind the mall
+                Spray-paint dreams on concrete walls
+
+                [Pre-Chorus]
+                Laughin’ loud like we own the sky
+                Tires screech as we fly by
+                No curfew holds this kind of light
+                We’re chasing down the edge of night
+
+                [Chorus]
+                We’re concrete fireflies, burnin’ fast
+                Moments made too wild to last
+                Smoke in our lungs, hearts in our hands
+                Running with ghosts across the land
+                The city breathes, we come alive
+                Concrete fireflies in overdrive
+
+                [Verse 2]
+                Someone’s mixtape, speakers cracked
+                Beneath the bridge, we made our pact
+                To never fold, to never break
+                To always ride the risk we take
+
+                [Pre-Chorus]
+                Buzzing lights and static skies
+                Truth don’t matter when you’re high
+                On freedom, fear, and cherry smoke
+                We laugh until the morning broke
+
+                [Chorus]
+                We’re concrete fireflies, burnin’ fast
+                Moments made too wild to last
+                Smoke in our lungs, hearts in our hands
+                Running with ghosts across the land
+                The city breathes, we come alive
+                Concrete fireflies in overdrive
+
+                [Bridge]
+                Streetlights flicker like a warning sign
+                But we were gods for one short time
+                Memories loud, then out of frame
+                Only the night remembers our names
+
+                [Final Chorus]
+                We’re concrete fireflies, burnin’ fast
+                Fleeting kids who couldn’t last
+                Still feel the thrum beneath my skin
+                Those nights, those hearts, those secret sins
+                The city sleeps, but we survived
+                Concrete fireflies… still alive
+
+                [Outro]
+                Still alive...
+                Still alive...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metal Example -->
+        <!--        <div class="music-card fade-in">-->
+        <!--          <div class="music-header">-->
+        <!--            <h3 class="music-title">Step Back</h3>-->
+        <!--            <span class="genre-tag main-style">Electronic</span>-->
+        <!--          </div>-->
+        <!--          <p class="music-description">-->
+        <!--            Demonstrates aggressive vocals and complex guitar riffs characteristic of metalcore and thrash metal genres.-->
+        <!--          </p>-->
+        <!--          <audio controls class="audio-player">-->
+        <!--            <source src="music/step_back.metal.mp3" type="audio/mpeg">-->
+        <!--            Your browser does not support the audio element.-->
+        <!--          </audio>-->
+        <!--          <div class="genre-tags-section">-->
+        <!--            <span class="genre-label">Style Tagging:</span>-->
+        <!--            <span class="genre-tag-small">Bass</span>-->
+        <!--            <span class="genre-tag-small">Metalcore</span>-->
+        <!--            <span class="genre-tag-small">Thrash Metal</span>-->
+        <!--            <span class="genre-tag-small">Furious</span>-->
+        <!--            <span class="genre-tag-small">Bright Vocal</span>-->
+        <!--            <span class="genre-tag-small">Male</span>-->
+        <!--            <span class="genre-tag-small">Angry</span>-->
+        <!--            <span class="genre-tag-small">Aggressive Vocal</span>-->
+        <!--            <span class="genre-tag-small">Guitar</span>-->
+        <!--          </div>-->
+        <!--          <div class="lyrics-section">-->
+        <!--            <button class="lyrics-toggle" data-target="lyrics-metal">-->
+        <!--              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>-->
+        <!--              <i class="fas fa-chevron-down chevron-icon"></i>-->
+        <!--            </button>-->
+        <!--            <div class="lyrics-content" id="lyrics-metal">-->
+        <!--              <div class="lyrics-text">-->
+        <!--                [Verse]-->
+        <!--                Step back cause I'll ignite-->
+        <!--                Won't quit without a fight-->
+        <!--                No escape, gear up, it's a fierce fight-->
+        <!--                Brace up, raise your hands up and light-->
+        <!--                Fear the might. Step back cause I'll ignite-->
+        <!--                Won't back down without a fight-->
+        <!--                It keeps going and going, the heat is on-->
+
+        <!--                [Chorus]-->
+        <!--                Hot flame. Hot flame.-->
+        <!--                Still here, still holding aim-->
+        <!--                I don't care if I'm bright or dim: nah-->
+        <!--                I've made it clear, I'll make it again-->
+        <!--                All I want is my crew and my gain-->
+        <!--                I'm feeling wild, got a bit of rebel style-->
+        <!--                Locked inside my mind, hot flame-->
+
+        <!--                [Outro]-->
+        <!--                Hot blaze. Hot blaze.-->
+        <!--                Still here, still holding aim-->
+        <!--              </div>-->
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </div>-->
+
+        <!-- Electronic Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Peace in Motion</h3>
+            <span class="genre-tag main-style">Hip-Hop / Rap</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating multiple style arrangements for a laidback hip-hop track.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Multi Gender Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Mixture of Female and Male vocals with relaxing ambient lo-fi beats</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/peace_in_motion.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Detroit Rap Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Female vocals with light rapping and clean percussion beats</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/peace_in_motion2.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Hook-Based Chorus:</strong> Rather than introducing a bold shift or heightened energy like in most conventional songs,
+              the [Chorus] sections in both versions of this piece subtly evolve from the [Verse]s.
+              Treated more as a hook, the instrumental layers, rhythm, and harmonic textures remain closely aligned -
+              offering continuity rather than contrast. This choice preserves the track’s laid-back, introspective mood, reinforcing the lo-fi hip-hop aesthetic of gentle progression over dramatic escalation.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Detroit-Style Rap:</strong> Uniquely, across all [Chorus] sections of the Detroit Rap version,
+              the Hip-Hop track seamlessly incorporates Detroit rap characteristics - marked by rapid-fire delivery and a
+              laid-back yet punchy cadence, demonstrating the model’s flexibility in blending subgenre elements
+              to enrich the track.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Hip-Hop</span>
+            <span class="genre-tag-small">R&B</span>
+            <span class="genre-tag-small">Ambience</span>
+            <span class="genre-tag-small">Soul-Trap</span>
+            <span class="genre-tag-small">Noir</span>
+            <span class="genre-tag-small">Lo-Fi</span>
+            <span class="genre-tag-small">Detroit Rap</span>
+            <span class="genre-tag-small">Laidback</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-hiphop">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-hiphop">
+              <div class="lyrics-text">
+                [Intro]
+                Bass hums low...
+                Leather seats, slow glow...
+                Midnight talks, we don’t need to go home.
+
+                [Verse]
+                Engine’s warm, city fades in the rear,
+                She leans in close, whispers clear.
+                No ghosts, just vibes in the air,
+                Hands trace lines like they always been there.
+
+                Ride slow, let the night unfold,
+                Got a mind full of fire and a heart not cold.
+                She don’t rush, just moves on beat,
+                In this calm, even silence speaks.
+
+                [Chorus]
+                This the kind of night you don’t forget,
+                Windows down, no regrets.
+                Let the bassline talk, we don’t speak,
+                Feelin’ everything, cruisin’ these streets.
+                No drama, no fear, just time,
+                You and me - in rhythm, in rhyme.
+
+                [Verse]
+                Cruisin’ past lights, got the world on mute,
+                What we got? That honest truth.
+                No pressure, no script, no spin,
+                She smiles slow, lets the calm sink in.
+
+                Touch like a song, flowin’ in time,
+                Late night tempo, perfectly aligned.
+                This ain’t lust, it’s deeper than thrill,
+                It’s peace in motion - it’s time standin’ still.
+
+                [Chorus]
+                This the kind of night you don’t forget,
+                Windows down, no regrets.
+                Let the bassline talk, we don’t speak,
+                Feelin’ everything, cruisin’ these streets.
+                No drama, no fear, just time,
+                You and me - in rhythm, in rhyme.
+
+                [Outro]
+                Headlights dance, we ride real slow...
+                Midnight drive, and we just let go.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Cry with Me</h3>
+            <span class="genre-tag main-style">Hip-Hop / Electronic</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating hip-hop and R&B song with use of electronic elements,
+            with features of sharp dry vocals and syncopated rhythms.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/cry_with_me.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note border-curve">
+            <p>
+              <strong>Theaterical Drama:</strong> At 2:34 to 2:47 [Breakdown], the music transitions into a cinematic,
+              dramatic section with string elements, while exiting at 2:47 with a portal-like sound effect,
+              before moving to the [Verse 3] at 2:48, creating a sense of emotional depth and fantasy.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Hip-Hop</span>
+            <span class="genre-tag-small">R&B</span>
+            <span class="genre-tag-small">Electronic</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Syncopated</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-electronic">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-electronic">
+              <div class="lyrics-text">
+                [Intro]
+                Oh baby, cry for me
+                Ah baby, cry for me
+                Baby, baby, cry with me
+                One last time, baby cry with me
+
+                [Verse]
+                I feel so lonely,
+                Don’t even know the reason
+                Maybe ‘cause you’re gone
+                When I need you the most
+                City lights are blurry
+                Like tears I never showed
+                Your voice is static
+                In the headphones of my broken soul
+
+                [Pre-Chorus]
+                Oohh baby, cry for me
+                Ahhh baby, cry for me
+                If I fall, then fall with me
+                Don’t let them bury me
+
+                [Chorus]
+                Cry with me
+                One last time, cry with me
+                Don’t pretend it’s fine
+                Let the pain become your biggest melody
+                Cry with me
+                Stay with me
+                Don’t just fade into memory
+                One last time, baby, baby cry with me
+
+                [Verse]
+                I miss your breathing
+                Like a song stuck in rewind
+                We danced in shadows
+                Now I can’t find mine
+                Run with me -
+                Through these empty streets
+                Drink with me -
+                'Til the night repeats
+
+                [Bridge]
+                Never let me go
+                Oh baby
+                You don’t even know
+
+                But baby, please
+                Never let me go
+                I will never let
+                You
+                Go
+
+                Cry with me
+                Drink with me
+                But never let me go
+
+<!--                [Breakdown]-->
+                ahhh baby...
+                ahhh baby... cry... with... me... with... me...
+
+                [Verse]
+                I carved your name in these last lines,
+                songs you’ll never recognize but maybe,
+                just maybe, baby,
+                you’ll cry with me - one last time, and maybe even right now
+                through lyrics left unsaid,
+                through chords I’ve never played,
+                hold me, baby,
+                like shadows hold the night
+                i don’t wanna go..
+                don’t let me be just echo
+                cry with me,
+                in the static between our calls baby, please...
+                can you hear me now?
+                can you hear me, please?
+
+                [Chorus]
+                Cry for me
+                Scream with me
+                Dream with me
+                Be With Me
+                Flipping Be With Me
+                Be Me Baby
+                Cry with me...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Losing our Minds</h3>
+            <span class="genre-tag main-style">Electronic / Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating electronic pop music with a mild-drunken singing and
+            ethereal soundscape via aspirate voicing and agogic rhythms.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/waves_on_the_ocean.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Aspirate Voicing & Agogic Rhythm:</strong> The vocals throughout are delivered with a light, breathy tone.
+              This airy quality gives the performance a sense of emotional fragility.
+              Moreover, phrases are rhythmically stretched using slight delays behind the beat (agogic displacement),
+              creating a subtle drag that mimics a state of dizziness or detachment, reinforcing the song’s theme of losing control.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Elision:</strong> In all [Verse] sections, at the end of lines and mid-line pauses (commas),
+              the vocalist frequently articulates only the initial portion of longer words, truncating final syllables or consonants softened or entirely dropped.
+              In contrast, the [Chorus] sections feature more defined enunciation, where words are fully pronounced and projected with greater clarity.
+              This legato-styled detachment in the [Verse] sections and enhances the track’s disoriented atmosphere.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Smeared Diction:</strong> Pronounced ones are heard between the words "ocean" and "We" (0:24 - 0:25),
+              "caution" and "Our" (0:44 - 0:45), the vocalist connects adjacent words using soft,
+              smeared diction, allowing the consonant or lip movement from the first word to transition directly into the next without rearticulation.
+              This aphonic ending creates a slurred, reinforcing hazy detached tone.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Electronic</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Synthwave</span>
+            <span class="genre-tag-small">Lo-Fi</span>
+            <span class="genre-tag-small">Disco</span>
+            <span class="genre-tag-small">Funk</span>
+            <span class="genre-tag-small">Phonk Beat</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-electronic2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-electronic2">
+              <div class="lyrics-text">
+                [Verse]
+                We’re dancing again, no care, no direction
+                Staring again in the coldest reflection
+                Your kiss heals the pain I don’t let them see
+                You’re all that I need - you’re the air that I breathe
+
+                [Chorus]
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We lit a spark, now nothing can stop us
+                Our love’s on fire - no way to drop us
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We burned too bright, no need for caution
+                Our love’s a flame, too wild to wash in
+
+                [Verse]
+                I’d run through the night, tear my shoes to the bone
+                They tried to save me, but I felt alone
+                Then you came around - the only one real
+                Only your fire could teach me to feel
+
+                [Chorus]
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We lit a spark, now nothing can stop us
+                Our love’s on fire - no way to drop us
+                We lost our minds, can’t stop this emotion
+                We’re flying high, like waves on the ocean
+                We burned too bright, no need for caution
+                Our love’s a flame, too wild to wash in
+
+                [Bridge]
+                We’re dancing again, through winter and silence
+                Staring like strangers, but hearts full of violence
+                Your touch is my light, when I’m lost in the night
+                You’re all that I need, when nothing feels right
+
+                [Outro]
+                [Instrumental]
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Fifteen Floors Up</h3>
+            <span class="genre-tag main-style">Indie / Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating an indie pop song with a dreamy, ethereal soundscape and introspective lyrics.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/fifteen_floors_up.wav" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Hype</span>
+            <span class="genre-tag-small">Indie</span>
+            <span class="genre-tag-small">Emotional</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-indie">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-indie">
+              <div class="lyrics-text">
+                [Intro – Instrumental]
+                (Reverberated guitar with tremolo effect, slow build with distant snare rolls)
+
+                [Verse 1]
+                Your keys are still on the marble tray,
+                But your voice hasn’t echoed in days.
+                Coffee’s cold, the skyline’s warm,
+                And silence comes in perfect form.
+
+                [Pre-Chorus]
+                You watch planes, I watch you,
+                Both waiting for something to move.
+                Fifteen floors up,
+                We’re barely in view.
+
+                [Chorus]
+                We’re just shadows in a window,
+                Flickering on a midnight show.
+                Nothing breaks, nothing grows—
+                We just breathe and let it go.
+                From way up high, the city’s slow,
+                But between us, the traffic won’t flow.
+                Fifteen floors up,
+                And still falling below.
+
+                [Verse 2]
+                Tried talking loud through a paper wall,
+                But your quiet answers say it all.
+                We dance in separate time zones now,
+                Feet on the same floor, hearts underground.
+
+                [Pre-Chorus]
+                You blink twice, I blink back,
+                Like headlights crossing on parallel tracks.
+                And it all plays out—
+                But never turns back.
+
+                [Chorus]
+                We’re just shadows in a window,
+                On a loop we forgot to know.
+                Nothing wrong, nothing right,
+                Just the drone of a sleepless night.
+                City breathes while we plateau,
+                Drifting through the afterglow.
+                Fifteen floors up,
+                And nothing below.
+
+                [Bridge – Instrumental with Slow Solo + Echoing Vocals]
+                (Single-note guitar solo with rising delay, soft harmonics)
+                “Can we fall without the sound?”
+                “Do we land or just spin around?”
+
+                [Final Chorus – Softer, then crescendo]
+                We’re just shadows in a window,
+                Watching dreams we didn’t grow.
+                Words unspoken, love on hold—
+                Neon bright but distant cold.
+                The city moves, the stories flow—
+                But ours just froze, long ago.
+                Fifteen floors up,
+                But nowhere to go.
+
+                [Outro – Instrumental]
+                (Faint city noise sample fades in, guitars decay slowly, heartbeat-like kick fades out)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pop / Acoustic Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Siren Calling</h3>
+            <span class="genre-tag main-style">Pop / Acoustic Pop</span>
+          </div>
+          <p class="music-description">
+            Demonstrates capability of generating multiple style arrangements for a pop song with A Cappella vocals.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Pop Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Female vocals with strong stamina and sustained high notes</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/siren_calling.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Acoustic Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Male vocals with minimal acoustic arrangement</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/siren_calling_male.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Vocal Stamina:</strong> The Pop version demonstrates exceptional breath control with sustained high-pitch vocals throughout,
+              featuring breath changes at 0:11 (begin singing), 1:35 (after ~1 min 24 sec), 1:53 (after ~18 sec), 3:55 (after ~2 min 2 sec),
+              and 4:01 (after ~6 sec). showcasing the singer's impressive stamina. <i>Most actual singers would even struggle to maintain such long vocals for even half the length without breaks -
+              with few exceptions, most notably Barbra Streisand’s live rendition of “My Man,”
+              which is regarded for the longest breath-held vocal phrase over multiple changing words in pop music performance history.</i>
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Phonetic Vocal Glide:</strong> The singer (Pop version) maintains a continuous breath and
+              vocal tone while transitioning from “...ohhhhhhhh” to “You’re...” - specifically from 1:47 to 1:49,
+              executing a smooth legato articulation across a distant interval, without any breath break.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Sirenic Mimicry:</strong> In the Pop version,
+              the female vocalist consistently delivers smooth, sustained high-pitch melodies throughout the piece,
+              embodying the ethereal and alluring quality suggested by the title, flowing with a siren-like resonance,
+              evoking the mythical imagery of a siren’s call across the sea.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Acoustic-Pop</span>
+            <span class="genre-tag-small">Vocals</span>
+            <span class="genre-tag-small">Legato</span>
+            <span class="genre-tag-small">Progressive</span>
+            <span class="genre-tag-small">Soothing</span>
+            <span class="genre-tag-small">A Cappella</span>
+            <span class="genre-tag-small">High Pitch</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-siren">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-siren">
+              <div class="lyrics-text">
+                [Verse]
+                I'm finding it harder to get by
+                Finding it harder to try
+                Can't tell me why
+                Can't give me a reason
+
+                [Chorus]
+                Ooooooh
+                Why lie?
+                Ehhhhhhhh
+                Why try?
+                Ohhhhhhh
+                So hard...
+
+                [Verse]
+                Can't get you out of here
+                Every day it's a fight
+                Trying to light my way back home
+                I'm so alone, but your with me inside
+                ooooooooh
+                ohhhhhhhh
+
+                [Chorus]
+                You're a lighthouse
+                You're seeing me
+                You're lighting me
+                You're guiding my way home
+                I know the siren calling
+                I'm aloneee
+
+                [Bridge]
+                But I still try
+                Sailors sail by
+                I can't say goodbye
+                Without a sight to see
+
+                [Chorus]
+                Can't get you out of here
+                Every day it's another year
+                I hold back a tear
+                ehhhhhhhh
+                Trying to light my way back home
+                I'm so alone, but your with me inside
+                ooooooooh
+
+                [Outro]
+                ohhhhhhhh
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">My Piano</h3>
+            <span class="genre-tag main-style">Pop / Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates a blend of western classical music with modern pop percussion and singing, featuring a strong emotional narrative through Sprechgesang and a dreamy vocal style.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/give_me_back_my_piano.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Classical Blending:</strong> From 0:00 to 1:02, we hear a strong clarity of an
+              adaptation of the accompaniment found in Beethoven's Piano Sonata No. 14 (Moonlight Sonata),
+              with gradual intersection of violin, drums, guitars as the song progresses.
+              During the speech at the end, we can also see the piano using minor and augmented chord
+              harmonies to stress the sadness of speech at the right tunes.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Sprechgesang (Staccato Singing):</strong> We can hear a staccato-like singing mimicking a speech-like conversation
+              from 1:40 to 1:57 at the Bridge section. <i>Sprechgesang is German musical term for "spoken singing" and is a vocal style that combines elements of speech and song.</i>
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Speech:</strong> We can hear a monologue taking place beginning at
+              3:15 to 3:47 as a custom touch to the mood of the song,
+              demonstrating the singer's seriousness in her mourning and longing for the singer's piano.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Pop</span>
+            <span class="genre-tag-small">Beethoven</span>
+            <span class="genre-tag-small">Sprechgesang</span>
+            <span class="genre-tag-small">Instrumental</span>
+            <span class="genre-tag-small">Augmented Harmony</span>
+            <span class="genre-tag-small">Dreamy</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-pop">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-pop">
+              <div class="lyrics-text">
+                [Verse]
+                Tired eyes, another day,
+                Same old mask, a different way.
+                Smiles I wear, they look so real,
+                But underneath, I barely feel.
+
+                [Chorus]
+                They say I'm strong, they say I'm light,
+                But they don't see my silent fight.
+                Each morning breaks me piece by piece,
+                I play the part, I find no peace.
+
+                [Verse]
+                And all these trophies on my shelf
+                Can’t tell the truth I hide from self.
+
+                [Chorus]
+                Please… give me my piano,
+                Just a room and the rain outside.
+                Let me breathe with every note,
+                Let these tears no longer hide.
+                I am tired of the masks I’ve worn,
+                Let me be the one I’ve mourned.
+                Give me silence, give me space-
+                Let me find my real face.
+
+                [Bridge]
+                They clap and call me “beautiful,”
+                But I just feel so small, so full
+                Of aching truths I’ve never said,
+                Of dreams that cry inside my head.
+
+                I write these songs to save my soul,
+                But every chord still takes its toll.
+                My fingers know the keys by heart-
+                A symphony of broken parts.
+
+                I’m not afraid of tears no more,
+                They’re all that’s real behind this door.
+
+                [Chorus]
+                Please… give me my piano,
+                Let the music make me whole.
+                Let me fall into the sound,
+                Let it echo through my soul.
+                I am tired of the roles I play,
+                Let me cry, let me stay-
+                Just a girl with her melody,
+                Drowning masks in harmony.
+
+                [Verse]
+                I don’t need applause tonight,
+                Just a dim and quiet light.
+                Let me play La Valse again,
+                Feel the freedom in the rain.
+                Let the keys breathe out my name-
+                Not for glory, not for fame.
+
+                [Speech]
+                Can you hear me?
+                I hear you…
+                No more masks, just something true.
+                Love…
+                You.
+
+                My piano has seen more honesty
+                than the people who see me every day.
+                Please, give me back my piano.
+                Give me back myself.
+                I’ve played enough.
+                Now, please-
+                just give me back my piano.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classical Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">What Once Has Been</h3>
+            <span class="genre-tag main-style">Classical</span>
+          </div>
+          <p class="music-description">
+            Demonstrates a soft and romantic story show lore between a couple longing one another.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/whispers_of_time.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Instruments:</strong> The piece begins with clear and dynamic piano melodies, with incrementing volumes of
+              harmonies from strings instruments, creating a rich orchestral texture.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Rhythm Phrasing:</strong> We can hear a build up of the first instrumental section from 0:00 to 0:59.
+              With a slight pause between 0:59 to 1:00, the piece then continues with a repeating section from 1:01 to 1:20,
+              which then prepares for the lyrics to commence at 1:21.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Classical</span>
+            <span class="genre-tag-small">Romance</span>
+            <span class="genre-tag-small">Emotional</span>
+            <span class="genre-tag-small">Mournful</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-pop2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-pop2">
+              <div class="lyrics-text">
+                <!--                [Intro]-->
+                [Instrumental]
+
+                [Verse]
+                Crystal moments caught in light
+                Like dewdrops on a spider's thread
+                Too beautiful to hold for long
+                Yet precious beyond compare
+
+                In your eyes I saw forever
+                In your smile, my heart found home
+                Though the world kept turning faster
+                We carved our space in time
+
+                [Chorus]
+                Some memories burn like stars
+                Long after the light has gone
+                Some love endures the dark
+                When everything else is done
+
+                Like whispers carried on the wind
+                Like echoes of a song
+                The beauty of what once has been
+                In silence carries on
+
+                [Verse]
+                I gave you all I had to give
+                My future and my past
+                A sacrifice that felt like flight
+                A letting go that felt like gain
+
+                The path we walked has disappeared
+                Beneath the shifting sands
+                But in these hands I hold the warmth
+                Of moments that remain
+
+                [Bridge]
+                If I could capture just one day
+                And live within its bounds
+                I'd choose the one where you and I
+                Found truth in simpler sounds
+
+                But time flows on, relentless tide
+                It asks not what we need
+                So I release what cannot stay
+                And keep what never leaves
+
+                [Chorus]
+                Some memories burn like stars
+                Long after the light has gone
+                Some love endures the dark
+                When everything else is done
+
+                Like whispers carried on the wind
+                Like echoes of a song
+                The beauty of what once has been
+                Forever carries on
+
+                [Outro]
+                In silence... carries on
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rap Example -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Breaking New Ground</h3>
+            <span class="genre-tag main-style">Rap / Electronic</span>
+          </div>
+          <p class="music-description">
+            Demonstrates strong rhythmic flow and complex rhyme schemes of rap music.
+          </p>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #FF6D00, #FFD600); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Clean Rap Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Normal rapping by a cultured auto-tuned vocalized man with clean accompaniment</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/breaking_new_ground.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Electronic Rap Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">
+                Quick rap with electronic accompaniment and auto-tuned vocals
+                </span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/breaking_new_ground2.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <span style="background: linear-gradient(135deg, #2196f3, #00bcd4); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                Aggressive Rap Version
+              </span>
+              <span style="color: #718096; font-size: 0.9rem;">Aggressive rap with a full pre-verse section generated by the model, without prompting</span>
+            </div>
+            <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+              <source src="music/breaking_new_ground3.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Style Intuition:</strong> “yeah” (0:02, 0:04) and “eh” (0:07) at the start of the Electronic Rap version demonstrate genre-aware phrasing,
+              capturing the vocal cues of rap performance. Additionally, for Clean and Electronic versions, it repeats the [Chorus] once before transitioning to the next verse,
+              showcasing awareness of modern rap flow, where hooks help the listener maintain familiarity.
+            </p>
+          </div>
+          <div class="performance-note-2 border-curve">
+            <p>
+              <strong>Ad Libitum - Pre-Verse Construction:</strong> From 0:03 to 0:20
+              a full pre-verse section (Aggressive Rap version) is generated ahead of the first [Verse],
+              completely <strong>unprompted</strong>, mirroring momentum builds.
+              This preparatory passage sets attitude, showcasing the model’s
+              grasp of genre conventions and its ability to enhance lyrical pacing with natural flow progression.
+              <i>Ad Libitum is the Latin musical term for improvisation to one's pleasure.</i>
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rap</span>
+            <span class="genre-tag-small">Ambience</span>
+            <span class="genre-tag-small">Quick Rap</span>
+            <span class="genre-tag-small">Auto Tune</span>
+            <span class="genre-tag-small">Rhyme</span>
+            <span class="genre-tag-small">Beats</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rap">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rap">
+              <div class="lyrics-text">
+                [Verse]
+                I came from the dust, now I'm brushing off fear,
+                Had a dream in my pocket, now I'm shifting the gear.
+                They told me “stay quiet,” I just learned how to steer,
+                Now I'm climbing these heights, atmosphere getting clear.
+
+                No silver spoon, just a notebook and pen,
+                Every setback a lesson, I would rewrite again.
+                From the bottom of the map to the top with my friends,
+                Every line is a step, every chorus ascends.
+
+                [Chorus]
+                I was built from the ground, no handouts, no crown,
+                Only vision in my mind when nobody was around.
+                Now the beat is my path, and my voice is the sound,
+                Of a heart that won't quit, yeah, I'm breaking new ground.
+
+                [Verse]
+                They talk about luck, but I crafted my fate,
+                Turned late nights and stress into something that’s great.
+                Didn’t beg for a seat, I just built my own gate,
+                Put my soul in the rhythm, now the world resonates.
+
+                No need to flex, the work’s on display,
+                Consistency my armor when the sky turned gray.
+                Truth in my verse, yeah I rap what I pray,
+                And I walk it like a path through the trials each day.
+
+                [Chorus]
+                I was built from the ground, no handouts, no crown,
+                Only vision in my mind when nobody was around.
+                Now the beat is my path, and my voice is the sound,
+                Of a heart that won't quit, yeah, I'm breaking new ground.
+
+                [Bridge]
+                I don’t need gold to know I’m rich with soul,
+                Don’t need a script, just let my purpose unfold.
+                From the coldest nights to the fire in my goals,
+                I'm the author of a life that refuses control.
+
+                [Verse]
+                For the ones still trying, this one’s for you,
+                Keep your head to the stars, keep your steps staying true.
+                Every "no" that you hear just means you’re breaking through,
+                Let the rhythm of your heart be the proof in the view.
+
+                [Chorus]
+                I was built from the ground, no handouts, no crown,
+                Only vision in my mind when nobody was around.
+                Now the beat is my path, and my voice is the sound,
+                Of a heart that won't quit, yeah, I'm breaking new ground.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">The Quiet Forge</h3>
+            <span class="genre-tag main-style">Rap</span>
+          </div>
+          <p class="music-description">
+            Demonstrates the ability to generate a rap song with a rhyme scheme and a narrative flow with coarse male vocals,
+            and a natural instrumental coda outro subtly without a hard stop.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/the_quiet_forge2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+            <div class="notable-performance-header">
+                <i class="fas fa-music"></i>
+                Notable Performance Analysis
+            </div>
+          <div class="performance-note border-curve">
+            <p>
+              <strong>Instrumental Coda:</strong> Remarkably, despite the lyrics concluding at the [Bridge] without a defined [Outro],
+              the model autonomously generates an instrumental coda. This natural post-bridge extension demonstrates the model’s capability to musically resolve the piece,
+              providing a seamless and satisfying closure without any explicit structural instructions.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Rap</span>
+            <span class="genre-tag-small">Rhyme</span>
+            <span class="genre-tag-small">Coarse</span>
+            <span class="genre-tag-small">Beats</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-rap2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-rap2">
+              <div class="lyrics-text">
+                [Verse]
+                I was raised in the echoes where the doubt would stay,
+                But I painted my future in a brighter gray.
+                Took the weight of the past, made it part of the way,
+                Now I carry the lessons like a verse I replay.
+
+                Didn't come with a spotlight or silver stage,
+                Had to carve every rhyme through a silent page.
+                Now the mic is my torch and the beat is my cage,
+                Where I break every bar with a poet's rage.
+
+                [Chorus]
+                This is soul, this is sweat, this is dreams unsaid,
+                This is writing your name when the ink runs red.
+                Every line is a step that I chose instead,
+                Of the noise and the doubt that they fed in my head.
+
+                [Verse]
+                I’ve been low like the bass in a midnight hum,
+                Felt the chill of the fall when the crowds went numb.
+                But I danced with the dark, let the silence drum,
+                Now my story's a song and the best is to come.
+
+                Kept my roots in the ground, but my aim in the sky,
+                Every no that I heard only sharpened my why.
+                Now I walk through the flames with my head held high,
+                ‘Cause I learned how to rise without needing to try.
+
+                [Chorus]
+                This is soul, this is sweat, this is dreams unsaid,
+                This is writing your name when the ink runs red.
+                Every line is a step that I chose instead,
+                Of the noise and the doubt that they fed in my head.
+
+                [Bridge]
+                No fame can define what the heart creates,
+                No fear can erase what the soul translates.
+                I’m the calm in the storm, I’m the shift in the plates,
+                Built a world out of words that the silence relates.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--        <div class="music-card fade-in">-->
+        <!--          <div class="music-header">-->
+        <!--            <h3 class="music-title">This is My Life</h3>-->
+        <!--            <span class="genre-tag main-style">Rap</span>-->
+        <!--          </div>-->
+        <!--          <p class="music-description">-->
+        <!--            Urban rap composition with strong beats and motivational lyrics about perseverance and success.-->
+        <!--          </p>-->
+        <!--          <audio controls class="audio-player">-->
+        <!--            <source src="music/this_is_my_life_rap.mp3" type="audio/mpeg">-->
+        <!--            Your browser does not support the audio element.-->
+        <!--          </audio>-->
+        <!--          <div class="genre-tags-section">-->
+        <!--            <span class="genre-label">Style Tagging:</span>-->
+        <!--            <span class="genre-tag-small">Rap</span>-->
+        <!--            <span class="genre-tag-small">Piano</span>-->
+        <!--            <span class="genre-tag-small">Street</span>-->
+        <!--            <span class="genre-tag-small">Tough</span>-->
+        <!--            <span class="genre-tag-small">Piercing Vocal</span>-->
+        <!--            <span class="genre-tag-small">Hip-Hop</span>-->
+        <!--            <span class="genre-tag-small">Synthesizer</span>-->
+        <!--            <span class="genre-tag-small">Clear Vocal</span>-->
+        <!--            <span class="genre-tag-small">Male</span>-->
+        <!--          </div>-->
+        <!--          <div class="lyrics-section">-->
+        <!--            <button class="lyrics-toggle" data-target="lyrics-rap">-->
+        <!--              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>-->
+        <!--              <i class="fas fa-chevron-down chevron-icon"></i>-->
+        <!--            </button>-->
+        <!--            <div class="lyrics-content" id="lyrics-rap">-->
+        <!--              <div class="lyrics-text">-->
+        <!--                [Verse]-->
+        <!--                Woke up in the morning, sun is shining bright-->
+        <!--                Chasing all my dreams, gotta get my mind right-->
+        <!--                City lights are fading, but my vision's clear-->
+        <!--                Got my team beside me, no room for fear-->
+        <!--                Walking through the streets, beats inside my head-->
+        <!--                Every step I take, closer to the bread-->
+        <!--                People passing by, they don't understand-->
+        <!--                Building up my future with my own two hands-->
+
+        <!--                [Chorus]-->
+        <!--                This is my life, and I'm aiming for the top-->
+        <!--                Never gonna quit, no, I'm never gonna stop-->
+        <!--                Through the highs and lows, I'mma keep it real-->
+        <!--                Living out my dreams with this mic and a deal-->
+
+        <!--                [Verse]-->
+        <!--                Late nights grinding, writing down these rhymes-->
+        <!--                Clock is ticking fast, can't afford to waste time-->
+        <!--                Haters gonna hate, but I brush it off-->
+        <!--                Turn the negativity into something strong-->
+        <!--                Mama working hard, wanna make her proud-->
+        <!--                Echoes of her prayers cutting through the crowd-->
+        <!--                Friends turned strangers, but it's all good-->
+        <!--                Focused on my path like I always knew I would-->
+
+        <!--                [Chorus]-->
+        <!--                This is my journey, and I'm running this race-->
+        <!--                Heart full of fire, you can see it in my face-->
+        <!--                Obstacles ahead, but I got no fear-->
+        <!--                Victory is close, yeah, it's almost here-->
+
+        <!--                [Bridge]-->
+        <!--                They said I couldn't do it, said I'd never rise-->
+        <!--                But now I'm soaring high, reaching for the skies-->
+        <!--                Lessons that I learned made me who I am-->
+        <!--                Standing tall now, I don't give a damn-->
+
+        <!--                [Verse]-->
+        <!--                Echoes in the alley, music's getting loud-->
+        <!--                Feeling the adrenaline pumping through the crowd-->
+        <!--                Spotlights on me, it's my time to shine-->
+        <!--                Living in the moment, everything's aligned-->
+        <!--                Looking back now at the roads I've crossed-->
+        <!--                Every single battle, every line I've tossed-->
+        <!--                Made me stronger, wiser, ready for what's next-->
+        <!--                Writing my own story, turning pages of the text-->
+
+        <!--                [Chorus]-->
+        <!--                This is my song, and I'm singing it proud-->
+        <!--                Voices united, hear us shout out loud-->
+        <!--                From the underground straight into the stars-->
+        <!--                Carving out my name, leaving all these scars-->
+
+        <!--                [Outro]-->
+        <!--                Yeah, this is for the dreamers, the ones who never quit-->
+        <!--                Keep your head up high, and don't you ever submit-->
+        <!--                Life is what you make it, so make it something great-->
+        <!--                Step into your purpose, go and seize your fate-->
+        <!--              </div>-->
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </div>-->
+
+        <!--        <div class="music-card fade-in">-->
+        <!--          <div class="music-header">-->
+        <!--            <h3 class="music-title">Last Love</h3>-->
+        <!--            <span class="genre-tag main-style">Rap / Hip-Hop</span>-->
+        <!--          </div>-->
+        <!--          <p class="music-description">-->
+        <!--            Urban rap composition with strong beats and motivational lyrics about perseverance and success.-->
+        <!--          </p>-->
+        <!--          <audio controls class="audio-player" controlsList="nodownload">-->
+        <!--            <source src="music/last_love.mp3" type="audio/mpeg">-->
+        <!--            Your browser does not support the audio element.-->
+        <!--          </audio>-->
+        <!--          <div class="notable-performance-header">-->
+        <!--            <i class="fas fa-music"></i>-->
+        <!--            Notable Performance Analysis-->
+        <!--          </div>-->
+        <!--          <div class="performance-note">-->
+        <!--            <p>-->
+        <!--              <strong>Gender Switch:</strong> From the beginning to 0:39 [Intro - Verse 1], we hear a male voice singing, and then switches-->
+        <!--              to a female singer at 0:40 to 0:59 [Chorus 1], and then to multiple female voices singing together from 1:03 to 1:19 (voice layering) [Chorus 1 - Part 2],-->
+        <!--              before finally switching back to the male voice at 1:21 to 1:47 [Verse 2], then back to the female from 1:48 to 2:06 [Chorus 2],-->
+        <!--              then voice layering once again at 1:49 to 2:25 [Chorus 2 - Part 2],-->
+        <!--            </p>-->
+        <!--          </div>-->
+        <!--          <div class="performance-note-2">-->
+        <!--            <p>-->
+        <!--              <strong>Voice Layering:</strong> From 1:03 to 1:19, we can hear backup singers (multiple voices)-->
+        <!--              singing in synchronization with each other to create a richer vocal emphasis texture on that section of lyrics,-->
+        <!--            </p>-->
+        <!--          </div>-->
+        <!--          <div class="performance-note-3 border-curve">-->
+        <!--            <p>-->
+        <!--              <strong>Imperfect Cadence (Intentional):</strong> At the very end, the song demonstrated an abrupt ending-->
+        <!--              using an imperfect cadence - playing only the last chord of the song (the Dominant note / chord) without resolving it-->
+        <!--              (back to the tonic note / chord), which is sometimes used in rap music to create a sense of-->
+        <!--              anticipation or to leave the listener wanting more. (We can tell its intentional from the final male voice singing-->
+        <!--              the words "Last Love", as a finale to the song).-->
+        <!--            </p>-->
+        <!--          </div>-->
+        <!--          <div class="genre-tags-section">-->
+        <!--            <span class="genre-label">Style Tagging:</span>-->
+        <!--            <span class="genre-tag-small">Rap</span>-->
+        <!--            <span class="genre-tag-small">2000s</span>-->
+        <!--            <span class="genre-tag-small">Hip-Hop</span>-->
+        <!--            <span class="genre-tag-small">Boom Bap</span>-->
+        <!--            <span class="genre-tag-small">Detroit Rap</span>-->
+        <!--            <span class="genre-tag-small">Male and Female</span>-->
+        <!--            <span class="genre-tag-small">Multi Voices</span>-->
+        <!--          </div>-->
+        <!--          <div class="lyrics-section">-->
+        <!--            <button class="lyrics-toggle" data-target="lyrics-rap2">-->
+        <!--              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>-->
+        <!--              <i class="fas fa-chevron-down chevron-icon"></i>-->
+        <!--            </button>-->
+        <!--            <div class="lyrics-content" id="lyrics-rap2">-->
+        <!--              <div class="lyrics-text">-->
+        <!--                [Intro]-->
+        <!--                Aha.-->
+        <!--                Last Love-->
+        <!--                Last Love-->
+        <!--                Pinch Me-->
+        <!--                Laugh Shack-->
+        <!--                Last Love-->
+
+        <!--                [Verse 1]-->
+        <!--                You’re crying again, smoke on your lips,-->
+        <!--                Waited for me, drunk, stumbling in at six.-->
+        <!--                Swore I'd love you till I die - what a lie,-->
+        <!--                I'm a rapper, babe, my words ain't worth a dime.-->
+
+        <!--                I’m a cheater, a liar, a toxic piece,-->
+        <!--                A gaslighter, abuser - yeah, that’s me.-->
+        <!--                Your mama hates me? Well, I don’t give a f***,-->
+        <!--                How many chances you gon’ hand me? That’s enough.-->
+
+        <!--                We ain't built for love, just for war and nights,-->
+        <!--                Ashes on the sheets, baby, kill the lights.-->
+        <!--                Throw my s*** out the window, say goodbye,-->
+        <!--                This ain’t love, it’s just the last time we try.-->
+
+        <!--                [Chorus 1]-->
+        <!--                Last love, ashes in the bed-->
+        <!--                Take my things, throw ‘em out instead-->
+        <!--                Last love, tears I just ignore-->
+        <!--                You won’t believe in love anymore-->
+
+        <!--                Gave back gifts, blocked me on the ‘Gram-->
+        <!--                Same old script, yeah, I know the scam-->
+        <!--                Last love, now you're dead inside-->
+        <!--                And you’ll never trust another guy-->
+
+        <!--                [Verse 2]-->
+        <!--                You did that classic breakup thing,-->
+        <!--                Actin’ like that heals anything.-->
+        <!--                I’ll leave you scarred, girl, mark my word,-->
+        <!--                You just wanted a man like your father - absurd.-->
+
+        <!--                Tell your friends I'm trash, I know that line,-->
+        <!--                But ask ‘em why they all still text mine.-->
+        <!--                Girls love bad boys, that’s the rule,-->
+        <!--                But I ain't bad - I'm just cruel.-->
+
+        <!--                Tried to change, but I’m built this way,-->
+        <!--                Born a f***-up, ain't no love to stay.-->
+        <!--                So... sorry.-->
+
+        <!--                [Chorus 2]-->
+        <!--                Last love, ashes in the bed-->
+        <!--                Take my things, throw ‘em out instead-->
+        <!--                Last love, tears I just ignore-->
+        <!--                You won’t believe in love anymore-->
+
+        <!--                Last love-->
+        <!--                You won’t believe in love anymore-->
+        <!--                Last love-->
+        <!--                You won’t believe in love anymore-->
+        <!--                Last love-->
+        <!--                Last love-->
+
+        <!--                [Outro]-->
+        <!--                last love-->
+        <!--              </div>-->
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </div>-->
+
+        <!-- Jazz Examples -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Back In The Day</h3>
+            <span class="genre-tag main-style">Jazz</span>
+          </div>
+          <p class="music-description">
+            Demonstrates strong Jazz style piece with a playful and humorous tone among piano and multiple brass instruments.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/back_in_the_day.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Lyrics Comprehension:</strong> At the end of each strong lyrics phrase, we can hear
+              short yet quick tunes by various instruments that complements the lyrics in an "affirming" manner,
+              demonstrating the model's ability to not only catch the rhythm and tone of the instruments,
+              but also when does a phrase ends.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Articulate Instrumentation:</strong> Throughout the song, we can hear a clear articulation
+              of the instruments throughout the Jazz, especially in the brass section,
+              with good intersections between different instruments with a smooth connection,
+              adding a lively and dynamic feel to the piece.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Mimicking:</strong> For each [Instrument] section, they properly mimic the lyrics in
+              a way that complements the tone of the song,
+              with Jazz-like augmentations to exaggerate playfulness.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Jazz</span>
+            <span class="genre-tag-small">Lo-fi</span>
+            <span class="genre-tag-small">Melodic</span>
+            <span class="genre-tag-small">Playful</span>
+            <span class="genre-tag-small">Piano</span>
+            <span class="genre-tag-small">Trombone</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-jazz2">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-jazz2">
+              <div class="lyrics-text">
+                [Instrumental]
+
+                [Verse]
+                Back in the day, when jazz was just a baby,
+                Trumpets blared and trombones got a little crazy.
+                Piano keys were tickled, drums began to chatter,
+                Everybody wondered, "Is this music or just a clatter?"
+
+                [Chorus]
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
+
+                [Verse]
+                Cats in bow ties, with hair slicked back,
+                Dancing to rhythms that didn’t quite keep track.
+                Saxophones wailing, making folks grin,
+                That jazzy noise was a brand-new sin!
+
+                [Chorus]
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
+
+                [Instrumental]
+
+                [Bridge]
+                They said, "What’s that racket? Sounds like a fight!"
+                But soon everyone was groovin' all night.
+                From New Orleans streets to Harlem’s bright lights,
+                Jazz took flight on those crazy nights.
+
+                [Chorus]
+                Oh, snap your fingers, tap your toes,
+                Jazz was born in smoky shows.
+                A little wild, a little free,
+                The sound that set our spirits free!
+
+                [Instrumental]
+
+                [Outro]
+                So here’s to jazz, that rambunctious kid,
+                Making music from chaos, like it always did.
+                Keep on swingin’, keep it snappy,
+                Jazz is the sound that makes life happy!
+
+                [Instrumental]
+<!--                [Fade]-->
+<!--                [End]-->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--        <div class="music-card fade-in">-->
+        <!--          <div class="music-header">-->
+        <!--            <h3 class="music-title">Quiet Evening</h3>-->
+        <!--            <span class="genre-tag main-style">Jazz</span>-->
+        <!--          </div>-->
+        <!--          <p class="music-description">-->
+        <!--            Smooth jazz composition featuring romantic themes with piano and guitar accompaniment.-->
+        <!--          </p>-->
+        <!--          <audio controls class="audio-player">-->
+        <!--            <source src="music/quiet_evening_jazz.mp3" type="audio/mpeg">-->
+        <!--            Your browser does not support the audio element.-->
+        <!--          </audio>-->
+        <!--          <div class="genre-tags-section">-->
+        <!--            <span class="genre-label">Style Tagging:</span>-->
+        <!--            <span class="genre-tag-small">Female</span>-->
+        <!--            <span class="genre-tag-small">Blues</span>-->
+        <!--            <span class="genre-tag-small">Airy Vocal</span>-->
+        <!--            <span class="genre-tag-small">Bright Vocal</span>-->
+        <!--            <span class="genre-tag-small">Piano</span>-->
+        <!--            <span class="genre-tag-small">Sad</span>-->
+        <!--            <span class="genre-tag-small">Romantic</span>-->
+        <!--            <span class="genre-tag-small">Guitar</span>-->
+        <!--            <span class="genre-tag-small">Jazz</span>-->
+        <!--          </div>-->
+        <!--          <div class="lyrics-section">-->
+        <!--            <button class="lyrics-toggle" data-target="lyrics-jazz">-->
+        <!--              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>-->
+        <!--              <i class="fas fa-chevron-down chevron-icon"></i>-->
+        <!--            </button>-->
+        <!--            <div class="lyrics-content" id="lyrics-jazz">-->
+        <!--              <div class="lyrics-text">-->
+        <!--                [Verse]-->
+        <!--                In the quiet of the evening, shadows start to fall-->
+        <!--                Whispers of the night wind echo through the hall-->
+        <!--                Lost within the silence, I hear your gentle voice-->
+        <!--                Guiding me back homeward, making my heart rejoice-->
+
+        <!--                [Chorus]-->
+        <!--                Don't let this moment fade, hold me close tonight-->
+        <!--                With you here beside me, everything's alright-->
+        <!--                Can't imagine life alone, don't want to let you go-->
+        <!--                Stay with me forever, let our love just flow-->
+
+        <!--                [Verse]-->
+        <!--                Moonlight paints a picture upon your lovely face-->
+        <!--                Every glance between us fills the empty space-->
+        <!--                Time stands still around us when you're in my arms-->
+        <!--                Nothing else can matter, safe from any harm-->
+
+        <!--                [Chorus]-->
+        <!--                Don't let this moment fade, hold me close tonight-->
+        <!--                With you here beside me, everything's alright-->
+        <!--                Can't imagine life alone, don't want to let you go-->
+        <!--                Stay with me forever, let our love just flow-->
+
+        <!--                [Bridge]-->
+        <!--                Every touch ignites a fire, burning deep within-->
+        <!--                Every smile you give to me makes my head spin-->
+        <!--                Promise me you'll stay awhile, don't ever say goodbye-->
+        <!--                Together we'll chase every star across the sky-->
+
+        <!--                [Chorus]-->
+        <!--                Don't let this moment fade, hold me close tonight-->
+        <!--                With you here beside me, everything's alright-->
+        <!--                Can't imagine life alone, don't want to let you go-->
+        <!--                Stay with me forever, let our love just flow-->
+
+        <!--                [Outro]-->
+        <!--                Stay with me forever, let our love just flow-->
+        <!--              </div>-->
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </div>-->
+
+        <!-- Blues Examples -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Feel The Blues</h3>
+            <span class="genre-tag main-style">Blues / Electronic</span>
+          </div>
+          <p class="music-description">
+            Demonstrates Blues style with use of only minimal instrumentation of double leads of singer, electronic guitar, and a percussion drum
+            as well as speech and laughter emulations.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/feel_the_blues.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note">
+            <p>
+              <strong>Solos:</strong> Throughout the piece, it boasts with only the use of bass guitar for the bass,
+              electronic guitar for rhythmic substitute of the lead, high-hatted drum percussion, and a lead singer.
+              Especially the electronic guitar leading from 1:41 to 2:04.
+            </p>
+          </div>
+          <div class="performance-note-2">
+            <p>
+              <strong>Vocal Emulation:</strong> The piece begins with (0:00 to 0:02) the lead electronic guitar
+              mimicking a vocal laughter which is found at 2:27 later, before soothing in with the song harmony.
+            </p>
+          </div>
+          <div class="performance-note-3 border-curve">
+            <p>
+              <strong>Laughter and Speech:</strong> From 2:27 to 2:45, we hear a male laughter followed by a speech conversation,
+              then a Sprechgesang (German musical term for speak-singing) of the singer from 2:46 to 2:47 (music returns at 2:43), before finally returning to the [Chorus] (final).
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Blues</span>
+            <span class="genre-tag-small">Electronic Guitar</span>
+            <span class="genre-tag-small">Instrumental Lead</span>
+            <span class="genre-tag-small">Solos</span>
+            <span class="genre-tag-small">Sprechgesang</span>
+            <span class="genre-tag-small">High-Hatted Drumming</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-blues">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-blues">
+              <div class="lyrics-text">
+                [Verse]
+                Smokey bar sharp guitar
+                Playing under neon light
+                Stardust falls round us all
+                Echoes turning into night
+
+                [Verse 2]
+                Whiskey glass slanted song
+                Broken dreams they whisper low
+                Every chord rough and torn
+                Strumming heartache slow to show
+
+                [Chorus]
+                Feel the blues in the air
+                Feel the blues everywhere
+                Lonely crowd broken sound
+                Here I am just hanging around
+
+                [Verse 3]
+                Fingers bleed from the strain
+                Sing my soul into pain
+                Dust of stars falling far
+                Just a dream left in this jar
+
+                [Bridge]
+                Eyes in crowd ghosts of light
+                Flicker softly in the glow
+                Listen close hear the tear
+                See the stories shadows know
+
+                [Chorus]
+                Feel the blues in the air
+                Feel the blues everywhere
+                Lonely crowd broken sound
+                Here I am just hanging around
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reggae Examples -->
+        <div class="music-card fade-in">
+          <div class="music-header">
+            <h3 class="music-title">Storms and Shade</h3>
+            <span class="genre-tag main-style">Reggae</span>
+          </div>
+          <p class="music-description">
+            Demonstrates Reggae style with a laid-back rhythm, smooth vocals, and a focus on social, cultural, and authentic themes.
+          </p>
+          <audio controls loop controlsList="nodownload noplaybackrate" class="audio-player">
+            <source src="music/storms_and_shades.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="notable-performance-header">
+            <i class="fas fa-music"></i>
+            Notable Performance Analysis
+          </div>
+          <div class="performance-note border-curve">
+            <p>
+              <strong>Authenticity:</strong> The track opens (0:00 - 0:14) with culturally rooted reggae instrumentation (and further maintained throughout),
+              syncopated upstrokes, deep offbeat bass, and laid-back percussion, establishing authentic relaxed, island-inspired setting.
+              evidencing the model's ability to generate songs that captures the essence of Reggae culture.
+            </p>
+          </div>
+          <div class="genre-tags-section">
+            <span class="genre-label">Style Tagging:</span>
+            <span class="genre-tag-small">Reggae</span>
+            <span class="genre-tag-small">Social</span>
+            <span class="genre-tag-small">Authentic</span>
+            <span class="genre-tag-small">Cultural</span>
+          </div>
+          <div class="lyrics-section">
+            <button class="lyrics-toggle" data-target="lyrics-reggae">
+              <span><i class="fas fa-file-text"></i>&nbsp;&nbsp;View Lyrics</span>
+              <i class="fas fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="lyrics-content" id="lyrics-reggae">
+              <div class="lyrics-text">
+                [Verse]
+                Yeah, I move with the silence, but the vision is loud,
+                Built a dream in the shadows, now I stand in the crowd.
+                Used to scribble in notebooks when the thunder would growl,
+                Now my name’s in the wind, and it’s shaking the clouds.
+
+                Every scar that I carry is a map of the fight,
+                Turned the pain into ink, turned the dark into light.
+                Kept the truth in my chest, now I’m letting it bite,
+                A flame under pressure that’s learning to write.
+
+                [Chorus]
+                I don't fold, I don't fake, I don't chase what fades,
+                I just carve out a path in the storms and the shades.
+                Every wall that I hit, I just turn to a blade,
+                Cut through fear, now I rise from the weight I obeyed.
+
+                [Verse]
+                They said, “Stay in your lane,” but I built my own street,
+                With no map, just a heart that refused to retreat.
+                Every failure was fuel, every doubt was a beat,
+                Now I rap with a purpose that no one can delete.
+
+                Eyes on the summit, but my soul’s in the dirt,
+                I know worth ain’t in gold, it’s the lessons that hurt.
+                Every line is a seed from the pain I convert,
+                And the growth is the sound of a voice that's alert.
+
+                [Chorus]
+                I don't fold, I don't fake, I don't chase what fades,
+                I just carve out a path in the storms and the shades.
+                Every wall that I hit, I just turn to a blade,
+                Cut through fear, now I rise from the weight I obeyed.
+
+                [Bridge]
+                Let the silence speak, let the rhythm know,
+                I’m the storm they missed when the winds were slow.
+                I was forged in the quiet, now I boldly glow,
+                Like a lighthouse born from the undertow.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Techniques Section -->
+  <!--  <section class="techniques-section section-spacing bg-grey">-->
+  <!--    <div class="container-custom">-->
+  <!--      <h2 class="section-title">Advanced Vocals</h2>-->
+  <!--      <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 2rem;">-->
+  <!--        Showcasing sophisticated vocal performances that demonstrate years of professional training-->
+  <!--      </p>-->
+
+  <!--      <div class="techniques-grid">-->
+  <!--        <div class="technique-card fade-in">-->
+  <!--          <h3 class="technique-title">-->
+  <!--            <i class="fas fa-microphone technique-icon"></i>-->
+  <!--            Scatting-->
+  <!--          </h3>-->
+  <!--          <p class="technique-description">-->
+  <!--            Vocal jazz improvisation using wordless vocables and nonsense syllables,-->
+  <!--            demonstrating the model's ability to generate complex melodic variations.-->
+  <!--          </p>-->
+  <!--          <audio controls class="audio-player">-->
+  <!--            <source src="music/quiet_evening.scat.mp3" type="audio/mpeg">-->
+  <!--            Your browser does not support the audio element.-->
+  <!--          </audio>-->
+  <!--        </div>-->
+
+  <!--        <div class="technique-card fade-in">-->
+  <!--          <h3 class="technique-title">-->
+  <!--            <i class="fas fa-users technique-icon"></i>-->
+  <!--            A Cappella-->
+  <!--          </h3>-->
+  <!--          <p class="technique-description">-->
+  <!--            Vocal-only arrangements showcasing harmonic complexity and rhythmic precision-->
+  <!--            without instrumental accompaniment.-->
+  <!--          </p>-->
+  <!--          <audio controls class="audio-player">-->
+  <!--            <source src="music/hamilton.acappella.mp3" type="audio/mpeg">-->
+  <!--            Your browser does not support the audio element.-->
+  <!--          </audio>-->
+  <!--        </div>-->
+
+  <!--        <div class="technique-card fade-in">-->
+  <!--          <h3 class="technique-title">-->
+  <!--            <i class="fas fa-fire technique-icon"></i>-->
+  <!--            Death Growl-->
+  <!--          </h3>-->
+  <!--          <p class="technique-description">-->
+  <!--            Extreme metal vocal technique featuring low-frequency, distorted vocals-->
+  <!--            while maintaining lyrical intelligibility.-->
+  <!--          </p>-->
+  <!--          <audio controls class="audio-player">-->
+  <!--            <source src="music/moon.death_metal.mp3" type="audio/mpeg">-->
+  <!--            Your browser does not support the audio element.-->
+  <!--          </audio>-->
+  <!--        </div>-->
+
+  <!--        <div class="technique-card fade-in">-->
+  <!--          <h3 class="technique-title">-->
+  <!--            <i class="fas fa-chart-line technique-icon"></i>-->
+  <!--            Riffs & Runs-->
+  <!--          </h3>-->
+  <!--          <p class="technique-description">-->
+  <!--            Complex melodic embellishments and vocal agility demonstrations,-->
+  <!--            featuring rapid note progressions and sustained powerful belting.-->
+  <!--          </p>-->
+  <!--          <audio controls class="audio-player">-->
+  <!--            <source src="music/dawn2.mp3" type="audio/mpeg">-->
+  <!--            Your browser does not support the audio element.-->
+  <!--          </audio>-->
+  <!--        </div>-->
+  <!--      </div>-->
+  <!--    </div>-->
+  <!--  </section>-->
+
+  <!-- Research Team Section -->
+  <!-- <section class="researchers-section section-spacing bg-grey fade-in">
+    <div class="container-custom">
+      <h2 class="section-title fade-in">Researchers</h2>
+      <p style="text-align: center; color: #718096; font-size: 1.1rem; margin-bottom: 2rem;" class="fade-in">
+        Team research between the supervisor and supervisee for Final Year Dissertation
+      </p> -->
+
+      <!-- <div class="techniques-grid"> -->
+        <!-- Supervisor -->
+        <!-- <div class="technique-card fade-in">
+          <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-user-tie technique-icon" style="font-size: 2rem; color: white;"></i>
+          </div>
+          <h3 class="technique-title" style="justify-content: center;">
+            Professor Dr. Tan Chye Cheah
+          </h3>
+          <p style="color: #667eea; font-weight: 600; margin-bottom: 1rem; font-size: 1rem; text-align: center;">Project Supervisor and Researcher</p>
+          <p class="technique-description" style="text-align: center;">
+            <span class="university-name">University of Nottingham</span>
+            <span class="school-name">School of Computer Science</span>
+            Leading and supervising the research direction for this innovative AI music generation project.
+          </p>
+        </div> -->
+
+        <!-- Researcher -->
+        <!-- <div class="technique-card fade-in">
+          <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-user-graduate technique-icon" style="font-size: 2rem; color: white;"></i>
+          </div>
+          <h3 class="technique-title" style="justify-content: center;">
+            Joseph Emmanuel Chay Huan Qin
+          </h3>
+          <p style="color: #667eea; font-weight: 600; margin-bottom: 1rem; font-size: 1rem; text-align: center;">Researcher</p>
+          <p class="technique-description" style="text-align: center;">
+            <span class="university-name">University of Nottingham</span>
+            <span class="school-name">School of Computer Science</span>
+            Conducting research under supervision and implementing the Soundsation framework.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section> -->
+</main>
+
+<div class="orientation-message">
+  <div class="orientation-content">
+    <div class="orientation-icon">📱</div>
+    <h2>Please Rotate Your Device</h2>
+    <p>For the best experience, please turn your device to landscape mode</p>
+    <div class="rotation-animation">↻</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
